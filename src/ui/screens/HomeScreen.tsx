@@ -85,7 +85,8 @@ interface HomeScreenProps {
   /** The picture across the top of the Practice test tile (decorative). */
   heroPicture?: PictureEntry | null;
   /** The number of questions in each test (data/test-rules.json); the first is shown on the Study tile. */
-  questionCounts?: ReadonlyArray<{ version: CivicsTestVersion; count: number }>;
+  /** The test the Study tiles open, and the number of questions Study shows for it (once known). */
+  questionCounts?: ReadonlyArray<{ version: CivicsTestVersion; count?: number }>;
   /** The number of 65/20 questions (the starred ones). */
   specialCount?: number;
   /** Open Study on a version, the 65/20 questions, or "Go to question number". */
@@ -309,7 +310,7 @@ export function HomeScreen({
         {onStudy !== undefined && (
           <ActionCard
             className={`home-tile home-tile--bank${studyAt !== undefined ? " home-tile--tall" : ""}`}
-            {...(mainCount !== undefined ? { figure: mainCount.count } : {})}
+            {...(mainCount?.count !== undefined ? { figure: mainCount.count } : {})}
             {...(collage.length >= 4
               ? {
                   media: (

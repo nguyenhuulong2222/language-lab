@@ -5,13 +5,16 @@
  * filter chips, the one primary button "Study from question 1", then the cards. A card opens the
  * question (Detail). The first 24 cards are shown, "Show more questions" adds 24.
  *
- * Cards: a picture card (federal picture or diagram, cropped, the number on a white chip); every
- * 7th picture card (the 1st, 8th, 15th... of the current list) is a feature card across two
- * columns; a question with no picture, or only an AI illustration (it needs its visible label,
- * which only Detail shows), is a tinted card with its number. Pictures are decorative (alt=""):
+ * Cards: a picture card (federal picture or diagram, cropped, the number on a white chip); a feature
+ * card across two columns (and two rows from 720px); a question with no picture, or only an AI
+ * illustration (it needs its visible label, which only Detail shows), is a tinted card with its
+ * number. The 1st, 8th, 15th... picture card is a feature card only where it starts in the grid's
+ * first column and the cells beside it will be filled; otherwise the next picture card is tried. So
+ * the cards stay in number order and no cell is left empty (cardKinds follows the grid's placement). Pictures are decorative (alt=""):
  * the card's name is "Question {n}: {question}". Nothing is stored.
  */
 import { useEffect, useId, useRef, useState } from "react";
+import { useSettings } from "../settings";
 import type { CivicsAnswerEntry } from "../../engine/civics-answer-key";
 import type { PictureEntry } from "../../engine/question-images";
 import type { CivicsTestVersion } from "../../engine/version-selector";
@@ -40,15 +43,82 @@ export const PAGE_SIZE = 24;
 
 export type CardKind = "picture" | "feature" | "plain";
 
-/** The kind of each card: every 7th picture card (the 1st, 8th, 15th...) is a feature card. */
-export function cardKinds(items: readonly LibraryItem[]): CardKind[] {
+/**
+ * The kind of each card in a grid of `columns` columns. It follows the grid's own placement (in
+ * order, no dense packing): a feature card is 2 columns wide, and 2 rows tall with 4 columns. The
+ * 1st, 8th, 15th... picture card asks for a feature card; it gets one only where it starts in the
+ * first column and enough cards follow to fill the cells beside it; otherwise the next picture card
+ * is tried. One column: no feature cards.
+ */
+export function cardKinds(items: readonly LibraryItem[], columns: number): CardKind[] {
+  if (columns < 2) return items.map((item) => (item.picture === null ? "plain" : "picture"));
+  const tall = columns >= 4 ? 2 : 1;
+  const taken = new Set<string>();
+  const free = (r: number, c: number) => !taken.has(`${r},${c}`);
+  let row = 0;
+  let col = 0;
   let pictures = 0;
-  return items.map((item) => {
-    if (item.picture === null) return "plain";
-    const kind: CardKind = pictures % 7 === 0 ? "feature" : "picture";
-    pictures++;
+  let wanted = false;
+  return items.map((item, i) => {
+    while (!free(row, col)) {
+      col++;
+      if (col >= columns) {
+        col = 0;
+        row++;
+      }
+    }
+    let kind: CardKind = item.picture === null ? "plain" : "picture";
+    if (item.picture !== null) {
+      if (pictures % 7 === 0) wanted = true;
+      pictures++;
+      // The cells beside the feature card, on each of its rows, must be filled by the cards after it.
+      const following = items.length - i - 1;
+      if (wanted && col === 0 && following >= (columns - 2) * tall) {
+        kind = "feature";
+        wanted = false;
+      }
+    }
+    const width = kind === "feature" ? 2 : 1;
+    const height = kind === "feature" ? tall : 1;
+    for (let dr = 0; dr < height; dr++) for (let dc = 0; dc < width; dc++) taken.add(`${row + dr},${col + dc}`);
+    col += width;
+    if (col >= columns) {
+      col = 0;
+      row++;
+    }
     return kind;
   });
+}
+
+/**
+ * The columns of the card grid now, by the same rules as StudyLibrary.css: 4 from 720px; 1 at 360px
+ * and narrower, and with large or extra large text up to 480px; 2 otherwise.
+ */
+export function gridColumns(matches: (query: string) => boolean, largeText: boolean): number {
+  if (matches("(min-width: 720px)")) return 4;
+  if (matches("(max-width: 360px)") || (largeText && matches("(max-width: 480px)"))) return 1;
+  return 2;
+}
+
+const COLUMN_QUERIES = ["(min-width: 720px)", "(max-width: 360px)", "(max-width: 480px)"];
+
+function useGridColumns(): number {
+  const { textSize } = useSettings();
+  const largeText = textSize !== "normal";
+  const matches = (query: string) => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(query).matches;
+  const [columns, setColumns] = useState(() => gridColumns(matches, largeText));
+  useEffect(() => {
+    const update = () => setColumns(gridColumns(matches, largeText));
+    update();
+    if (typeof window.matchMedia !== "function") return;
+    const lists = COLUMN_QUERIES.map((q) => window.matchMedia(q));
+    for (const list of lists) list.addEventListener?.("change", update);
+    return () => {
+      for (const list of lists) list.removeEventListener?.("change", update);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [largeText]);
+  return columns;
 }
 
 interface StudyLibraryProps {
@@ -64,6 +134,8 @@ interface StudyLibraryProps {
   starCount: number | null;
   /** The 65/20 filter is on: how many designated questions are left out (answers that change), of how many. */
   special: { leftOut: number; bank: number } | null;
+  /** The questions of the whole test that are left out (answers that change), of how many. */
+  leftOut: { count: number; bank: number };
   query: string;
   onQuery: (query: string) => void;
   /** Open a question by its number in the whole test; false when there is no such number. */
@@ -89,6 +161,7 @@ export function StudyLibrary({
   onFilter,
   starCount,
   special,
+  leftOut,
   query,
   onQuery,
   onGoTo,
@@ -119,8 +192,9 @@ export function StudyLibrary({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const columns = useGridColumns();
   const visible = items.slice(0, shown);
-  const kinds = cardKinds(visible);
+  const kinds = cardKinds(visible, columns);
   let plain = 0;
   const yearLabel = t("study.lib.version", { year: version });
 
@@ -149,6 +223,12 @@ export function StudyLibrary({
               {t("study.lib.title", { count: total })}
             </h1>
             <p className="study-lib__lead">{t("study.lib.lead")}</p>
+            {/* The questions not listed, and why. With the 65/20 filter the note below says it. */}
+            {special === null && leftOut.count > 0 && (
+              <p className="study-lib__left-out">
+                <LegalText messageKey="study.special.dynamic" params={{ count: leftOut.count, bank: leftOut.bank }} />
+              </p>
+            )}
           </div>
         </div>
         {mosaic.length >= 5 && (

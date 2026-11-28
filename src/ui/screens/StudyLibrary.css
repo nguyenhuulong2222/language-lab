@@ -337,3 +337,10 @@
     align-self: flex-start;
   }
 }
+/* The questions not listed (answers that change): a smaller line on the navy panel. */
+.study-lib__left-out {
+  font-size: var(--fs-meta);
+  color: var(--on-accent-2);
+  /* The uscis.gov address is one long word; let it break on narrow screens. */
+  overflow-wrap: anywhere;
+}

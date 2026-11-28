@@ -444,7 +444,7 @@ async function checkConfiguration(cdp, size, lang) {
     await sleep(150);
     await record("study-library-more");
     // A question with a picture (the first feature card): Detail with the picture at the top.
-    await cdp.evaluate(`window.scrollTo(0, 0); document.querySelector(".study-card--feature").click()`);
+    await cdp.evaluate(`window.scrollTo(0, 0); document.querySelector(".study-card--feature, .study-card--picture").click()`);
     await waitFor(() => cdp.evaluate(loadedPicture(".question-hero__image")), "the picture of a Study question");
     await sleep(150);
     await record("study-detail-picture");

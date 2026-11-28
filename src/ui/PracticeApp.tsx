@@ -246,11 +246,26 @@ export function Screen({
   const ownNameOffered = env.content.profiles.some((p) => p.id === OWN_NAME_SCRIPT.baseProfileId);
   // The 65/20 practice, when this build offers it (verified rules and the designated list).
   const specialRules = specialConsiderationOffered(env) ? env.specialRules!() : null;
-  // Home tiles: the size of each question bank (data/test-rules.json), the 2025 test first.
-  const questionCounts = useMemo(
-    () => (["2025", "2008"] as const).map((version) => ({ version, count: env.civicsRules(version).questionPoolSize.value })),
-    [env]
-  );
+  // The Study tile: the number of questions Study shows for the 2025 test (the static ones, as in the
+  // library), known once that answer key has arrived; no number until then.
+  const studyCount = useCallback(() => {
+    const loaded = env.answerKey("2025");
+    return loaded.status === "ready" ? studyQuestions(loaded.key).length : undefined;
+  }, [env]);
+  const [count2025, setCount2025] = useState<number | undefined>(() => (civicsLockedInBuild ? undefined : studyCount()));
+  useEffect(() => {
+    if (civicsLockedInBuild || count2025 !== undefined) return;
+    let live = true;
+    void (env.prepareCivics?.("2025") ?? Promise.resolve())
+      .catch(() => {})
+      .then(() => {
+        if (live) setCount2025(studyCount());
+      });
+    return () => {
+      live = false;
+    };
+  }, [env, civicsLockedInBuild, count2025, studyCount]);
+  const questionCounts = useMemo(() => [{ version: "2025" as const, ...(count2025 === undefined ? {} : { count: count2025 }) }], [count2025]);
   // The Practice test tile's picture: the U.S. Capitol, a federal photo already in the bank.
   const heroPicture = useMemo(() => PICTURE_MANIFEST.images.find((p) => p.id === "us-capitol-1875") ?? null, []);
   // The Study tile's collage: four pictures of 2025 questions, spread evenly across the bank so they

@@ -290,6 +290,7 @@ export function StudyScreen({
       }}
       starCount={designated !== undefined && starTotal > 0 ? starTotal : null}
       special={designatedIds === null ? null : { leftOut: designatedIds.length - starTotal, bank: designatedIds.length }}
+      leftOut={{ count: key.size - allItems.length, bank: key.size }}
       query={query}
       onQuery={(q) => {
         setQuery(q);

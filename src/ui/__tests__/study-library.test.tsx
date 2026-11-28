@@ -18,7 +18,7 @@ import { I18nProvider } from "../../i18n/react";
 import { AppProviders } from "../AppProviders";
 import { PracticeApp } from "../PracticeApp";
 import { PartReportScreen } from "../screens/PartReportScreen";
-import { cardKinds, PAGE_SIZE, type LibraryItem } from "../screens/StudyLibrary";
+import { cardKinds, gridColumns, PAGE_SIZE, type LibraryItem } from "../screens/StudyLibrary";
 import { findQuestions, libraryItems, questionIndexFor, searchable, StudyScreen, studyQuestions } from "../screens/StudyScreen";
 import { SettingsProvider } from "../settings";
 
@@ -117,12 +117,85 @@ describe("helpers", () => {
     for (const bad of ["0", "91", "-1", "1.5", "abc", "", "1e2"]) expect(questionIndexFor(bad, 90), bad).toBeNull();
   });
 
-  it("every 7th picture card (the 1st, 8th, 15th...) is a feature card; no picture is plain", () => {
-    const items: LibraryItem[] = static2008.slice(0, 20).map((entry, i) => ({ entry, number: i + 1, picture: i % 3 === 2 ? null : PHOTO, star: false }));
-    const kinds = cardKinds(items);
-    const pictureKinds = kinds.filter((k) => k !== "plain");
-    pictureKinds.forEach((k, i) => expect(k, `picture card ${i + 1}`).toBe(i % 7 === 0 ? "feature" : "picture"));
-    items.forEach((item, i) => expect(kinds[i] === "plain").toBe(item.picture === null));
+  /** Lay the cards out as the grid does (in order, no dense packing); the filled cells of each row. */
+  function layout(kinds: readonly string[], columns: number): number[] {
+    const tall = columns >= 4 ? 2 : 1;
+    const taken = new Set<string>();
+    let row = 0;
+    let col = 0;
+    for (const kind of kinds) {
+      while (taken.has(`${row},${col}`)) {
+        col++;
+        if (col >= columns) {
+          col = 0;
+          row++;
+        }
+      }
+      const w = kind === "feature" ? 2 : 1;
+      const h = kind === "feature" ? tall : 1;
+      expect(col + w, "a card does not run past the last column").toBeLessThanOrEqual(columns);
+      for (let dr = 0; dr < h; dr++) for (let dc = 0; dc < w; dc++) taken.add(`${row + dr},${col + dc}`);
+      col += w;
+      if (col >= columns) {
+        col = 0;
+        row++;
+      }
+    }
+    const rows: number[] = [];
+    for (const cell of taken) {
+      const r = Number(cell.split(",")[0]);
+      rows[r] = (rows[r] ?? 0) + 1;
+    }
+    return rows;
+  }
+  /** Question lists with pictures in different places (some with none at all). */
+  const patterns: Array<(i: number) => boolean> = [
+    () => true,
+    (i) => i % 3 !== 2,
+    (i) => i % 2 === 1,
+    (i) => i % 5 === 0,
+    (i) => i > 3,
+    () => false,
+  ];
+  const listOf = (hasPicture: (i: number) => boolean, length: number): LibraryItem[] =>
+    static2025.slice(0, length).map((entry, i) => ({ entry, number: i + 1, picture: hasPicture(i) ? PHOTO : null, star: false }));
+
+  it("a feature card starts in the first column; at 2 and 4 columns no cell is left empty before the last row", () => {
+    for (const columns of [2, 4]) {
+      for (const [p, hasPicture] of patterns.entries()) {
+        for (const length of [1, 5, 9, 24, 48, 120]) {
+          const items = listOf(hasPicture, length);
+          const kinds = cardKinds(items, columns);
+          const rows = layout(kinds, columns);
+          rows.slice(0, -1).forEach((filled, r) => expect(filled, `${columns} columns, pattern ${p}, ${length} cards, row ${r}`).toBe(columns));
+          // Number order: a card is never placed before an earlier one (no dense packing is used).
+          items.forEach((item, i) => expect(kinds[i] === "plain").toBe(item.picture === null));
+        }
+      }
+    }
+  });
+
+  it("the 1st, 8th, 15th... picture card asks for a feature card; one that cannot start a row gives way to the next", () => {
+    // Every card has a picture: the 1st is a feature card; with 2 columns the 8th starts a row too.
+    const all = cardKinds(listOf(() => true, 24), 2);
+    expect(all[0]).toBe("feature");
+    expect(all.filter((k) => k === "feature").length).toBeGreaterThanOrEqual(3);
+    // The first picture is card 2, which would start in the second column: card 3 (first column) takes it.
+    const second = cardKinds(listOf((i) => i >= 1, 10), 2);
+    expect(second[1]).toBe("picture");
+    expect(second[2]).toBe("feature");
+    // Four columns: a feature card needs four more cards beside it, so none in a list of four.
+    expect(cardKinds(listOf(() => true, 4), 4)).not.toContain("feature");
+    expect(cardKinds(listOf(() => true, 5), 4)[0]).toBe("feature");
+  });
+
+  it("one column (320px with extra large text): no feature cards", () => {
+    for (const hasPicture of patterns) expect(cardKinds(listOf(hasPicture, 30), 1)).not.toContain("feature");
+    expect(gridColumns((q) => q === "(max-width: 360px)", false)).toBe(1);
+    expect(gridColumns((q) => q === "(max-width: 480px)", true)).toBe(1);
+    expect(gridColumns((q) => q === "(max-width: 480px)", false)).toBe(2);
+    expect(gridColumns((q) => q === "(min-width: 720px)", true)).toBe(4);
+    expect(gridColumns(() => false, false)).toBe(2);
   });
 
   it("filters: all, with pictures, 65/20; the search applies on top", () => {
@@ -131,6 +204,29 @@ describe("helpers", () => {
     expect(libraryItems(all, "pictures", "").every((i) => i.picture !== null)).toBe(true);
     expect(libraryItems(all, "star", "").map((i) => i.entry.id)).toEqual(special2025.map((e) => e.id));
     expect(libraryItems(all, "all", "SENATOR").every((i) => searchable(i.entry.questionText).includes("senator"))).toBe(true);
+  });
+});
+
+describe("counts match", () => {
+  it("the Home Study tile shows the number of questions Study shows (not the full bank)", async () => {
+    render(
+      <AppProviders>
+        <PracticeApp now={() => "2026-11-28T10:00:00.000Z"} seed={() => 7} />
+      </AppProviders>
+    );
+    await waitFor(() => expect(document.querySelector(".home-tile--bank .action-card__figure")?.textContent).toBe(String(static2025.length)));
+    expect(static2025.length).toBeLessThan(key2025.size);
+  });
+
+  it("the library says how many questions are left out and why; hidden with the 65/20 filter", async () => {
+    await study("2025");
+    const leftOut = key2025.size - static2025.length;
+    const line = () => document.querySelector(".study-lib__left-out");
+    expect(line()!.textContent).toContain(`${leftOut} of the ${key2025.size} questions have answers that change`);
+    fireEvent.click(chip(EN["home.tile.star"]));
+    expect(line()).toBeNull();
+    // The 65/20 note says it for the starred questions, once.
+    expect(document.body.textContent!.split("questions have answers that change").length - 1).toBe(1);
   });
 });
 
