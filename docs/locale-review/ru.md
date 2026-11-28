@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | Смотрите результат |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | Вы увидите, засчитан ли ответ и что потренировать дальше. |
 | `home.full.title` | Practice test | Пробный экзамен |
-| `home.full.text` | Answer out loud like the real interview. | Отвечайте вслух, как на настоящем собеседовании. |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | Тренируйте собеседование по N-400 с ИИ-тренером |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | Тренер задаёт дополнительный вопрос, как мог бы сотрудник, и даёт советы по вашему английскому. По желанию. |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | Работает на Claude (Anthropic) |
 | `home.parts.title` | Or practice one part | Или потренируйте одну часть |
 | `home.part.n400.title` | N-400 interview | Собеседование по форме N-400 |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | Отвечайте на вопросы о форме N-400. Без оценки. |
 | `home.part.n400.badge` | AI | ИИ |
 | `home.part.reading.title` | Reading | Чтение |
-| `home.part.reading.text` | Read sentences out loud. | Читайте предложения вслух. |
 | `home.part.writing.title` | Writing | Письмо |
-| `home.part.writing.text` | Listen and type the sentence. | Слушайте и вводите предложение. |
 | `home.part.civics.title` | Civics | Обществоведение |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | Отвечайте на вопросы об истории и правительстве США. Проверяется по официальным ответам. |
 | `setup.title` | Set up your practice | Подготовьте практику |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | Выберите один ответ в каждой группе. Здесь ничего не спрашивают о вас. |
 | `report.home` | Back to home | На главную |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Выберите язык |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | Другие языки проходят проверку. Они появятся здесь, когда их проверит человек. |
 | `home.study.title` | Study | Учить |
-| `home.study.text` | See each question with its answers and a picture. No score. | Каждый вопрос с ответами и картинкой. Без оценки. |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Просматривайте вопросы по обществоведению по одному. К каждому показаны официальные ответы. Ничего не оценивается и не сохраняется. |
 | `study.version.legend` | Which civics test do you want to study? | Какой тест по обществоведению вы хотите изучить? |
 | `study.version.2008` | 2008 civics test | Тест по обществоведению 2008 года |
@@ -426,6 +418,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | Перейти к вопросу номер |
 | `study.go.submit` | Go | Перейти |
 | `study.go.invalid` | Type a number from 1 to {total}. | Введите число от 1 до {total}. |
+| `aiNotice.short` | App text translated by AI | Текст приложения переведён ИИ |
+| `home.tile.seeAll` | See all | Смотреть все |
+| `home.tile.random` | Random question | Случайный вопрос |
+| `home.tile.goTo` | Go to # | К вопросу № |
+| `home.tile.coach` | AI coach | ИИ-тренер |
 
 ## Lines marked ⚠ (meaning differs a little)
 

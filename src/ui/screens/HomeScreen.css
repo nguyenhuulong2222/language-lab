@@ -19,7 +19,7 @@
   align-self: stretch;
   justify-content: center;
   min-height: var(--tap-min);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-2);
   border-radius: var(--radius-md);
   background: var(--surface-2);
 }
@@ -171,4 +171,67 @@
   .home-tile--hero .action-card__title {
     font-size: 2.2223rem; /* 40px */
   }
+}
+
+/* ---- Pass 1b: pictures, icons, less text ---- */
+.action-card__media {
+  display: flex;
+}
+/* The Study tile: a 2 x 2 collage of thumbnails above the count. */
+.home-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  width: 100%;
+}
+.home-collage .question-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 12px;
+}
+/* Part tiles: a 32px line icon and the title. */
+.home-tile__icon {
+  width: 2rem;
+  height: 2rem;
+}
+.home-tile--part .action-card__title {
+  font-size: var(--fs-lg);
+}
+.home-tile--pink .home-tile__icon {
+  color: var(--pink);
+}
+.home-tile--pair .home-tile__icon {
+  color: var(--blue);
+}
+.home-tile--part:not(.home-tile--pink, .home-tile__inner) .home-tile__icon {
+  color: var(--accent);
+}
+/* The random question: the cover picture across the top of the tile. */
+.home-tile--random .question-cover {
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0;
+  width: calc(100% + 2 * var(--space-2));
+}
+/* Half-width tiles: a little less padding and a smaller arrow, so "See all" stays on one line. */
+.home-tile--tall.action-card,
+.home-tile--small.action-card {
+  padding: var(--space-4);
+}
+.home-tile .action-card__arrow {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.home-tile--part.action-card {
+  padding: var(--space-4);
+}
+.home-tile--pair .home-tile__inner.action-card {
+  padding: var(--space-3);
+}
+:is(.home-tile, .home-tile__inner) .action-card__go {
+  gap: var(--space-1);
+  padding-inline: var(--space-2);
+}
+.home-tile__inner .action-card__arrow {
+  width: 1.1rem;
+  height: 1.1rem;
 }

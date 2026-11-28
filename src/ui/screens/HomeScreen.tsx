@@ -21,7 +21,9 @@ import { ActionCard } from "../components/ActionCard";
 import { Disclaimer } from "../components/Disclaimer";
 import { Bilingual } from "../components/EnglishLine";
 import { EnglishNotice } from "../components/EnglishNotice";
-import { CalendarIcon, PersonIcon, ReviewIcon, StarIcon } from "../components/icons";
+import { BookIcon, CalendarIcon, CapitolIcon, ChatIcon, PencilIcon, PersonIcon, ReviewIcon, StarIcon } from "../components/icons";
+import { QuestionCover, QuestionThumb } from "../components/QuestionPicture";
+import type { PictureEntry } from "../../engine/question-images";
 import { HowItWorks } from "../components/HowItWorks";
 import { LanguageMenu } from "../components/LanguageMenu";
 import { EXCEPTIONS_URL } from "../components/SpecialConsiderationNote";
@@ -48,6 +50,8 @@ export interface RandomQuestion {
   total: number;
   questionText: string;
   answers: readonly string[] | null;
+  /** The question's picture (the tile picks only questions that have one). */
+  picture: PictureEntry;
 }
 
 /** Gives the random question tile a question, or null when there is none (answer key locked or not loaded). */
@@ -85,6 +89,8 @@ interface HomeScreenProps {
   onStudyAt?: (open: StudyOpen) => void;
   /** A random question for its tile. */
   randomQuestion?: RandomQuestionSource;
+  /** Four pictures for the collage on the Study tile (decorative). */
+  collage?: readonly PictureEntry[];
 }
 
 /** A random question from the bank, in English, with its official answers on request. */
@@ -93,40 +99,34 @@ function RandomQuestionTile({ load }: { load: RandomQuestionSource }) {
   const [question, setQuestion] = useState<RandomQuestion | null>(null);
   const [shown, setShown] = useState(false);
   const answersId = useId();
-  const next = () => {
-    void load().then((q) => {
-      setQuestion(q);
-      setShown(false);
-    });
-  };
-  useEffect(next, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const labelId = useId();
+  useEffect(() => {
+    void load().then(setQuestion);
+  }, [load]);
   if (question === null) return null;
   return (
-    <section className="tile home-tile home-tile--random" aria-label={t("civics.count", { current: question.number, total: question.total })}>
-      <p className="label-caps">{t("civics.count", { current: question.number, total: question.total })}</p>
+    <section className="tile home-tile home-tile--random" aria-labelledby={labelId}>
+      <QuestionCover picture={question.picture} />
+      <p id={labelId} className="label-caps">
+        {t("home.tile.random")}
+      </p>
       <p className="home-tile__question" lang="en">
         {question.questionText}
       </p>
       {shown && question.answers !== null && (
-        <div id={answersId} className="home-tile__answers">
-          <h3 className="panel__title">{t("civics.official")}</h3>
-          <ul className="answer-list" lang="en">
-            {question.answers.map((line, i) => (
-              <li key={i}>{line}</li>
-            ))}
-          </ul>
-        </div>
+        <ul id={answersId} className="answer-list home-tile__answers" lang="en">
+          {question.answers.map((line, i) => (
+            <li key={i}>{line}</li>
+          ))}
+        </ul>
       )}
-      <div className="btn-row">
-        {question.answers !== null && (
+      {question.answers !== null && (
+        <div className="btn-row">
           <button type="button" className="btn btn--secondary" aria-expanded={shown} aria-controls={answersId} onClick={() => setShown((v) => !v)}>
             {t("study.mode.see")}
           </button>
-        )}
-        <button type="button" className="btn btn--secondary" onClick={next}>
-          {t("civics.next")}
-        </button>
-      </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -153,11 +153,18 @@ function HomeLanguage() {
     </section>
   );
 }
-const PARTS: ReadonlyArray<{ mode: Exclude<PracticeMode, "full">; title: MessageKey; text: MessageKey }> = [
-  { mode: "n400", title: "home.part.n400.title", text: "home.part.n400.text" },
-  { mode: "reading", title: "home.part.reading.title", text: "home.part.reading.text" },
-  { mode: "writing", title: "home.part.writing.title", text: "home.part.writing.text" },
-  { mode: "civics", title: "home.part.civics.title", text: "home.part.civics.text" },
+/** The line icon of each part tile. */
+const PART_ICONS: Record<Exclude<PracticeMode, "full">, (p: { className?: string }) => ReactElement> = {
+  n400: ChatIcon,
+  reading: BookIcon,
+  writing: PencilIcon,
+  civics: CapitolIcon,
+};
+const PARTS: ReadonlyArray<{ mode: Exclude<PracticeMode, "full">; title: MessageKey }> = [
+  { mode: "n400", title: "home.part.n400.title" },
+  { mode: "reading", title: "home.part.reading.title" },
+  { mode: "writing", title: "home.part.writing.title" },
+  { mode: "civics", title: "home.part.civics.title" },
 ];
 export function HomeScreen({
   civicsLocked,
@@ -173,6 +180,7 @@ export function HomeScreen({
   specialCount,
   onStudyAt,
   randomQuestion,
+  collage = [],
 }: HomeScreenProps) {
   const t = useT();
   const whoTitleId = useId();
@@ -227,11 +235,12 @@ export function HomeScreen({
   );
   const partCard = (mode: Exclude<PracticeMode, "full">, className: string) => {
     const part = PARTS.find((p) => p.mode === mode)!;
+    const Icon = PART_ICONS[mode];
     return (
       <ActionCard
-        className={className}
+        className={`${className} home-tile--part`}
+        media={<Icon className="home-tile__icon" />}
         title={t(part.title)}
-        text={t(part.text)}
         verb={t("home.go.start")}
         onClick={() => onChoose(mode)}
         {...(exempt && (mode === "reading" || mode === "writing") ? { meta: t("home.part.notRequired", { exception: who }) } : {})}
@@ -270,7 +279,6 @@ export function HomeScreen({
             primary
             className="home-tile home-tile--hero"
             title={t("home.full.title")}
-            text={t("home.full.text")}
             verb={t("home.go.start")}
             onClick={() => onChoose("full")}
           />
@@ -278,10 +286,20 @@ export function HomeScreen({
         {onStudy !== undefined && (
           <ActionCard
             className={`home-tile home-tile--bank${studyAt !== undefined ? " home-tile--tall" : ""}`}
-            {...(mainCount !== undefined ? { figure: mainCount.count, meta: t(mainCount.version === "2008" ? "study.version.2008" : "study.version.2025") } : {})}
+            {...(mainCount !== undefined ? { figure: mainCount.count } : {})}
+            {...(collage.length >= 4
+              ? {
+                  media: (
+                    <span className="home-collage">
+                      {collage.slice(0, 4).map((picture) => (
+                        <QuestionThumb key={picture.id} picture={picture} />
+                      ))}
+                    </span>
+                  ),
+                }
+              : {})}
             title={t("home.study.title")}
-            text={t("home.study.text")}
-            verb={t("home.go.open")}
+            verb={t("home.tile.seeAll")}
             onClick={onStudy}
           />
         )}
@@ -297,8 +315,7 @@ export function HomeScreen({
         {studyAt !== undefined && (
           <ActionCard
             className="home-tile home-tile--small"
-            figure="#"
-            title={t("study.go.label")}
+            title={t("home.tile.goTo")}
             verb={t("home.go.open")}
             onClick={() => studyAt({ version: mainCount!.version, goTo: true })}
           />
@@ -313,9 +330,9 @@ export function HomeScreen({
         {!civicsLocked && partCard("civics", "home-tile home-tile--wide")}
         {onChooseCoach !== undefined && (
           <ActionCard
-            className="home-tile home-tile--wide home-tile--pink"
-            title={t("home.coach.title")}
-            text={t("home.coach.text")}
+            // No icon or artwork on the coach tile (no brand artwork: ai-coach.test).
+            className="home-tile home-tile--wide home-tile--pink home-tile--part"
+            title={t("home.tile.coach")}
             meta={t("coach.poweredBy")}
             verb={t("home.go.start")}
             onClick={onChooseCoach}

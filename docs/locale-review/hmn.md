@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | Saib qhov tshwm sim |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | Koj yuav pom tias koj cov lus teb puas suav, thiab yuav xyaum dab tsi tom ntej. |
 | `home.full.title` | Practice test | Xeem xyaum |
-| `home.full.text` | Answer out loud like the real interview. | Teb kom nrov ib yam li qhov kev xam phaj tiag. |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | Xyaum kev xam phaj N-400 nrog AI tus kws qhia |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | Tus kws qhia nug ib lo lus nug ntxiv zoo li tus neeg ua haujlwm yuav nug thiab qhia koj txog koj cov lus Askiv. Yog koj xav tau. |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | Ua los ntawm Claude (Anthropic) |
 | `home.parts.title` | Or practice one part | Los yog xyaum ib ntu |
 | `home.part.n400.title` | N-400 interview | Kev xam phaj txog N-400 |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | Teb cov lus nug txog daim ntawv N-400. Tsis muaj qhab nia. |
 | `home.part.n400.badge` | AI | AI |
 | `home.part.reading.title` | Reading | Nyeem ntawv |
-| `home.part.reading.text` | Read sentences out loud. | Nyeem cov kab lus tawm suab. |
 | `home.part.writing.title` | Writing | Sau ntawv |
-| `home.part.writing.text` | Listen and type the sentence. | Mloog thiab ntaus kab lus. |
 | `home.part.civics.title` | Civics | Kev kawm txog pej xeem |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | Teb cov lus nug txog keeb kwm thiab tsoom fwv Asmeskas. Muab piv rau cov lus teb raug cai. |
 | `setup.title` | Set up your practice | Npaj koj txoj kev xyaum |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | Xaiv ib lo lus teb hauv txhua pawg. Ntawm no tsis nug txog koj. |
 | `report.home` | Back to home | Rov qab mus tsev |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Xaiv ib hom lus |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | Tseem muaj lwm yam lus tab tom tshuaj xyuas. Lawv yuav tshwm ntawm no tom qab muaj neeg tshuaj xyuas lawm. |
 | `home.study.title` | Study | Kawm |
-| `home.study.text` | See each question with its answers and a picture. No score. | Saib txhua lo lus nug nrog cov lus teb thiab ib daim duab. Tsis muaj qhab nia. |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Saib cov lus nug txog pej xeem ib qho zuj zus. Txhua qhov qhia cov lus teb raug cai. Tsis muab qhab nia thiab tsis khaws dab tsi. |
 | `study.version.legend` | Which civics test do you want to study? | Koj xav kawm qhov kev xeem txog pej xeem twg? |
 | `study.version.2008` | 2008 civics test | Kev xeem txog pej xeem xyoo 2008 |
@@ -426,6 +418,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | Mus rau lo lus nug zaj |
 | `study.go.submit` | Go | Mus |
 | `study.go.invalid` | Type a number from 1 to {total}. | Ntaus ib tus lej txij 1 txog {total}. |
+| `aiNotice.short` | App text translated by AI | AI txhais cov ntawv hauv app |
+| `home.tile.seeAll` | See all | Saib tag nrho |
+| `home.tile.random` | Random question | Lo lus nug random |
+| `home.tile.goTo` | Go to # | Mus rau tus lej |
+| `home.tile.coach` | AI coach | Tus kws qhia AI |
 
 ## Lines marked ⚠ (meaning differs a little)
 

@@ -29,7 +29,7 @@ import { EnglishNotice } from "../components/EnglishNotice";
 import { CheckIcon, ReviewIcon } from "../components/icons";
 import { useModalDialog } from "../components/use-modal-dialog";
 import { useTWithEnglish } from "../components/with-english";
-import { QuestionIllustration, QuestionPicture } from "../components/QuestionPicture";
+import { QuestionIllustration, QuestionPicture, QuestionThumb } from "../components/QuestionPicture";
 import { SpeakButton } from "../components/SpeakButton";
 import { ActionCard } from "../components/ActionCard";
 import { TakeHeader } from "../components/TakeHeader";
@@ -302,7 +302,7 @@ function StudyQuestion({
       <TakeHeader stage="home" title={t("home.study.title")} focusKey={null} />
       <EnglishNotice />
       <div className="screen__body">
-        <StudyNavigator questions={questions} index={index} onGo={go} focusNumber={focusGoTo} />
+        <StudyNavigator questions={questions} index={index} onGo={go} focusNumber={focusGoTo} pictureFor={pictureFor} />
         {/* With the 65/20 filter on, the 65/20 line below already says it. */}
         {interpreterNote && index === 0 && special === null && (
           <p className="note">
@@ -430,15 +430,19 @@ function StudyNavigator({
   index,
   onGo,
   focusNumber = false,
+  pictureFor,
 }: {
   questions: readonly CivicsAnswerEntry[];
   index: number;
   onGo: (index: number) => void;
   focusNumber?: boolean;
+  pictureFor: (questionId: string) => PictureEntry | null;
 }) {
   const t = useT();
   const list = useModalDialog(LIST_STATE);
   const [query, setQuery] = useState("");
+  // The rows (and their thumbnails) exist only while the list is open.
+  const [listOpen, setListOpen] = useState(false);
   const [typed, setTyped] = useState("");
   const [invalid, setInvalid] = useState(false);
   const titleId = useId();
@@ -467,6 +471,7 @@ function StudyNavigator({
           aria-haspopup="dialog"
           onClick={(event) => {
             setQuery("");
+            setListOpen(true);
             list.open(event.currentTarget);
           }}
         >
@@ -515,7 +520,7 @@ function StudyNavigator({
           {invalid ? ` ${t("study.go.invalid", { total: questions.length })}` : ""}
         </p>
       </form>
-      <dialog ref={list.dialogRef} className="study-list" aria-labelledby={titleId} onClick={list.onDialogClick}>
+      <dialog ref={list.dialogRef} className="study-list" aria-labelledby={titleId} onClick={list.onDialogClick} onClose={() => setListOpen(false)}>
         <div className="study-list__bar">
           <button ref={list.closeRef} type="button" className="btn btn--primary study-list__close" onClick={() => list.close()}>
             {t("study.list.close")}
@@ -536,7 +541,7 @@ function StudyNavigator({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        {found.length === 0 ? (
+        {!listOpen ? null : found.length === 0 ? (
           <p className="status" role="status">
             {t("study.list.none")}
           </p>
@@ -550,7 +555,22 @@ function StudyNavigator({
                   aria-current={number - 1 === index ? "true" : undefined}
                   onClick={() => jump(number - 1)}
                 >
-                  <span className="study-list__number">{number}.</span> <span lang="en">{entry.questionText}</span>
+                  {/* A thumbnail when the question has a picture (decorative: the question is beside it). */}
+                  {(() => {
+                    const picture = pictureFor(entry.id);
+                    return picture === null ? (
+                      <>
+                        <span className="study-list__number">{number}.</span> <span lang="en">{entry.questionText}</span>
+                      </>
+                    ) : (
+                      <>
+                        <QuestionThumb picture={picture} />
+                        <span className="study-list__q">
+                          <span className="study-list__number--plain">{number}.</span> <span lang="en">{entry.questionText}</span>
+                        </span>
+                      </>
+                    );
+                  })()}
                 </button>
               </li>
             ))}

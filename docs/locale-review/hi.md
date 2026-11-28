@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | नतीजा देखें |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | आप देखेंगे कि आपका उत्तर गिना गया या नहीं, और आगे किसका अभ्यास करें। |
 | `home.full.title` | Practice test | अभ्यास परीक्षा |
-| `home.full.text` | Answer out loud like the real interview. | असली इंटरव्यू की तरह ज़ोर से उत्तर दें। |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | AI कोच के साथ N-400 इंटरव्यू का अभ्यास करें |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | कोच किसी अधिकारी की तरह एक और प्रश्न पूछता है और आपकी अंग्रेज़ी पर सुझाव देता है। वैकल्पिक। |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | Claude (Anthropic) द्वारा संचालित |
 | `home.parts.title` | Or practice one part | या एक भाग का अभ्यास करें |
 | `home.part.n400.title` | N-400 interview | N-400 इंटरव्यू |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | N-400 फ़ॉर्म के बारे में प्रश्नों के उत्तर दें। कोई अंक नहीं। |
 | `home.part.n400.badge` | AI | AI |
 | `home.part.reading.title` | Reading | पढ़ना |
-| `home.part.reading.text` | Read sentences out loud. | वाक्य ज़ोर से पढ़ें। |
 | `home.part.writing.title` | Writing | लिखना |
-| `home.part.writing.text` | Listen and type the sentence. | वाक्य सुनें और टाइप करें। |
 | `home.part.civics.title` | Civics | नागरिक शास्त्र |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | अमेरिका के इतिहास और सरकार के बारे में प्रश्नों के उत्तर दें। आधिकारिक उत्तरों से जाँचा जाता है। |
 | `setup.title` | Set up your practice | अपना अभ्यास तैयार करें |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | हर समूह में एक उत्तर चुनें। यहाँ आपके बारे में कुछ नहीं पूछा जाता। |
 | `report.home` | Back to home | होम पर वापस जाएँ |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | भाषा चुनें |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | और भाषाएँ समीक्षा में हैं। किसी व्यक्ति के जाँच लेने के बाद वे यहाँ दिखाई देंगी। |
 | `home.study.title` | Study | पढ़ाई करें |
-| `home.study.text` | See each question with its answers and a picture. No score. | हर प्रश्न उसके उत्तरों और एक चित्र के साथ देखें। कोई अंक नहीं। |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | नागरिक शास्त्र के प्रश्न एक-एक करके देखें। हर प्रश्न के साथ आधिकारिक उत्तर दिखते हैं। कुछ भी स्कोर या सहेजा नहीं जाता। |
 | `study.version.legend` | Which civics test do you want to study? | आप नागरिक शास्त्र की कौन-सी परीक्षा पढ़ना चाहते हैं? |
 | `study.version.2008` | 2008 civics test | 2008 की नागरिक शास्त्र परीक्षा |
@@ -426,3 +418,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | प्रश्न संख्या पर जाएँ |
 | `study.go.submit` | Go | जाएँ |
 | `study.go.invalid` | Type a number from 1 to {total}. | 1 से {total} तक की कोई संख्या लिखें। |
+| `aiNotice.short` | App text translated by AI | ऐप का पाठ AI से अनुवादित है |
+| `home.tile.seeAll` | See all | सभी देखें |
+| `home.tile.random` | Random question | कोई भी प्रश्न |
+| `home.tile.goTo` | Go to # | क्रमांक पर जाएँ |
+| `home.tile.coach` | AI coach | AI कोच |

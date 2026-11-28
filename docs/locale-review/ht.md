@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | Gade rezilta a |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | Ou wè si repons ou konte, ak sa pou w pratike apre. |
 | `home.full.title` | Practice test | Egzamen pratik |
-| `home.full.text` | Answer out loud like the real interview. | Reponn byen fò tankou nan vrè entèvyou a. |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | Pratike antrevi N-400 a ak yon antrenè AI |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | Antrenè a poze yon lòt kesyon tankou yon ofisye ta ka fè l epi li ba ou konsèy sou angle ou. Si ou vle. |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | Ak teknoloji Claude (Anthropic) |
 | `home.parts.title` | Or practice one part | Oswa pratike yon sèl pati |
 | `home.part.n400.title` | N-400 interview | Entèvyou sou N-400 |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | Reponn kesyon sou fòm N-400 la. Pa gen nòt. |
 | `home.part.n400.badge` | AI | AI |
 | `home.part.reading.title` | Reading | Lekti |
-| `home.part.reading.text` | Read sentences out loud. | Li fraz yo byen fò. |
 | `home.part.writing.title` | Writing | Ekriti |
-| `home.part.writing.text` | Listen and type the sentence. | Koute epi tape fraz la. |
 | `home.part.civics.title` | Civics | Edikasyon sivik |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | Reponn kesyon sou istwa ak gouvènman Etazini. Yo tcheke yo ak repons ofisyèl yo. |
 | `setup.title` | Set up your practice | Prepare pratik ou |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | Chwazi yon repons nan chak gwoup. Anyen isit la pa mande sou ou. |
 | `report.home` | Back to home | Tounen nan akèy |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Chwazi yon lang |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | Gen plis lang k ap revize. Y ap parèt isit la apre yon moun fin tcheke yo. |
 | `home.study.title` | Study | Etidye |
-| `home.study.text` | See each question with its answers and a picture. No score. | Gade chak kesyon ak repons li yo ak yon foto. Pa gen nòt. |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Gade kesyon edikasyon sivik yo youn apre lòt. Chak kesyon montre repons ofisyèl yo. Anyen pa jwenn nòt ni pa sove. |
 | `study.version.legend` | Which civics test do you want to study? | Ki tès edikasyon sivik ou vle etidye? |
 | `study.version.2008` | 2008 civics test | Tès edikasyon sivik 2008 |
@@ -426,3 +418,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | Ale nan kesyon nimewo |
 | `study.go.submit` | Go | Ale |
 | `study.go.invalid` | Type a number from 1 to {total}. | Tape yon nimewo ant 1 ak {total}. |
+| `aiNotice.short` | App text translated by AI | AI tradui tèks aplikasyon an |
+| `home.tile.seeAll` | See all | Wè tout |
+| `home.tile.random` | Random question | Kesyon o aza |
+| `home.tile.goTo` | Go to # | Ale nan # |
+| `home.tile.coach` | AI coach | Antrenè AI |

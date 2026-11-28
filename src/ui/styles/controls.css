@@ -368,3 +368,29 @@ html:has(.action-bar) {
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
+/* "Questions to review" rows (Report, part reports): a thumbnail or a marker, then the question. */
+.review-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.review-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+}
+.review-row__icon {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline: var(--space-3);
+  color: var(--status-attention);
+}
+.review-row__text {
+  min-width: 0;
+  font-weight: 600;
+}

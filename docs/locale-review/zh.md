@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | 查看結果 |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | 您會看到回答是否算數，以及接下來要練習什麼。 |
 | `home.full.title` | Practice test | 模擬考試 |
-| `home.full.text` | Answer out loud like the real interview. | 像真正的面試一樣大聲回答。 |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | 和 AI 教練一起練習 N-400 面試 |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | 教練會像面談人員可能做的那樣追問一個問題，並給您英語方面的建議。可選。 |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | 由 Claude（Anthropic）提供技術支援 |
 | `home.parts.title` | Or practice one part | 或練習其中一部分 |
 | `home.part.n400.title` | N-400 interview | N-400 面談 |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | 回答關於 N-400 表格的問題。不評分。 |
 | `home.part.n400.badge` | AI | AI |
 | `home.part.reading.title` | Reading | 閱讀 |
-| `home.part.reading.text` | Read sentences out loud. | 大聲朗讀句子。 |
 | `home.part.writing.title` | Writing | 書寫 |
-| `home.part.writing.text` | Listen and type the sentence. | 聽句子並輸入。 |
 | `home.part.civics.title` | Civics | 公民常識 |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | 回答關於美國歷史和政府的問題。以官方答案核對。 |
 | `setup.title` | Set up your practice | 設定您的練習 |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | 每一組選一個答案。這裡不會問關於您的事。 |
 | `report.home` | Back to home | 回到首頁 |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | 選擇語言 |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | 还有更多语言正在审核中。有人检查后，它们会出现在这里。 |
 | `home.study.title` | Study | 學習 |
-| `home.study.text` | See each question with its answers and a picture. No score. | 看每個問題、答案和圖片。不評分。 |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | 一次看一道公民常識題目。每題都會顯示官方答案。不計分，也不儲存任何內容。 |
 | `study.version.legend` | Which civics test do you want to study? | 您想學習哪一種公民常識測驗？ |
 | `study.version.2008` | 2008 civics test | 2008 年公民常識測驗 |
@@ -426,3 +418,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | 前往第幾題 |
 | `study.go.submit` | Go | 前往 |
 | `study.go.invalid` | Type a number from 1 to {total}. | 請輸入 1 到 {total} 之間的數字。 |
+| `aiNotice.short` | App text translated by AI | 介面文字由 AI 翻譯 |
+| `home.tile.seeAll` | See all | 查看全部 |
+| `home.tile.random` | Random question | 隨機問題 |
+| `home.tile.goTo` | Go to # | 前往第幾題 |
+| `home.tile.coach` | AI coach | AI 教練 |

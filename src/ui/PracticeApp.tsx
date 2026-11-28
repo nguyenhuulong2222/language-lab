@@ -43,6 +43,7 @@ import { CivicsScreen } from "./screens/CivicsScreen";
 import { EnglishScreen } from "./screens/EnglishScreen";
 import { HomeScreen, type RandomQuestion, type StudyOpen, type Who } from "./screens/HomeScreen";
 import { officialAnswerLines } from "../engine/official-answer-text";
+import { pictureForQuestion, QUESTION_IMAGES, type PictureEntry } from "../engine/question-images";
 import { IntroScreen } from "./screens/IntroScreen";
 import { N400Screen } from "./screens/N400Screen";
 import { PartReportScreen } from "./screens/PartReportScreen";
@@ -242,6 +243,20 @@ export function Screen({
     () => (["2025", "2008"] as const).map((version) => ({ version, count: env.civicsRules(version).questionPoolSize.value })),
     [env]
   );
+  // The Study tile's collage: four pictures of 2025 questions, spread evenly across the bank so they
+  // differ (decorative).
+  const collage = useMemo(() => {
+    const seen = new Set<string>();
+    const all: PictureEntry[] = [];
+    for (const id of Object.keys(QUESTION_IMAGES.questions).filter((q) => q.startsWith("2025-")).sort()) {
+      const picture = pictureForQuestion(id);
+      if (picture === null || seen.has(picture.id) || picture.kind === "diagram") continue;
+      seen.add(picture.id);
+      all.push(picture);
+    }
+    if (all.length < 4) return all;
+    return [0, 1, 2, 3].map((i) => all[Math.floor(((i + 0.5) * all.length) / 4)]!);
+  }, []);
   // The random question tile: a static question of the 2025 test, in English, with its official answers.
   const randomQuestion = useCallback(async (): Promise<RandomQuestion | null> => {
     if (civicsLockedInBuild) return null;
@@ -250,11 +265,22 @@ export function Screen({
       const loaded = env.answerKey("2025");
       if (loaded.status !== "ready") return null;
       const questions = studyQuestions(loaded.key);
-      if (questions.length === 0) return null;
+      // Only questions that have a picture (a federal picture or a reviewed diagram).
+      const withPicture = questions.flatMap((entry, i) => {
+        const picture = pictureForQuestion(entry.id);
+        return picture === null ? [] : [{ entry, number: i + 1, picture }];
+      });
+      if (withPicture.length === 0) return null;
       // Not the practice's seed: this tile is not part of a practice, and must not change its officer or questions.
-      const index = Math.floor(Math.random() * questions.length);
-      const entry = questions[index]!;
-      return { id: entry.id, number: index + 1, total: questions.length, questionText: entry.questionText, answers: officialAnswerLines("2025", entry.id) };
+      const pick = withPicture[Math.floor(Math.random() * withPicture.length)]!;
+      return {
+        id: pick.entry.id,
+        number: pick.number,
+        total: questions.length,
+        questionText: pick.entry.questionText,
+        answers: officialAnswerLines("2025", pick.entry.id),
+        picture: pick.picture,
+      };
     } catch {
       return null;
     }
@@ -276,6 +302,7 @@ export function Screen({
           questionCounts={questionCounts}
           {...(specialRules !== null && env.designated !== undefined ? { specialCount: env.designated("2025").length } : {})}
           randomQuestion={randomQuestion}
+          collage={collage}
           onChoose={(mode) => {
             onCoachEntry("choice");
             // The exception chosen on Home: setup starts with it chosen (it applies to parts with civics).
@@ -386,20 +413,36 @@ export function Screen({
       );
 
     case "report": {
-      if (state.partReport !== null) return <PartReportPage report={state.partReport} restart={restart} />;
+      // Review rows show the question's thumbnail: the picture of the question with that English text.
+      const version = state.setup?.version ?? null;
+      const loaded = version === null ? null : env.answerKey(version);
+      const byText = new Map<string, string>();
+      if (loaded !== null && loaded.status === "ready") for (const entry of loaded.key.values()) byText.set(entry.questionText, entry.id);
+      const pictureForText = (text: string) => {
+        const id = byText.get(text);
+        return id === undefined ? null : pictureForQuestion(id);
+      };
+      if (state.partReport !== null) return <PartReportScreen report={state.partReport} onHome={restart} pictureForText={pictureForText} />;
       const session = engine.buildSession(state);
       if (session === null) return null;
-      return <ReportPage session={session} restart={restart} exception={state.setup?.exception ?? "none"} />;
+      return <ReportPage session={session} restart={restart} exception={state.setup?.exception ?? "none"} pictureForText={pictureForText} />;
     }
   }
 }
 
-function PartReportPage({ report, restart }: { report: NonNullable<PracticeState["partReport"]>; restart: () => void }) {
-  return <PartReportScreen report={report} onHome={restart} />;
-}
 
 /** The full report with the N-400 note and a way back. Focus starts on the report heading. */
-function ReportPage({ session, restart, exception }: { session: InterviewSession; restart: () => void; exception: AgeException }) {
+function ReportPage({
+  session,
+  restart,
+  exception,
+  pictureForText,
+}: {
+  session: InterviewSession;
+  restart: () => void;
+  exception: AgeException;
+  pictureForText: (questionText: string) => PictureEntry | null;
+}) {
   const t = useT();
   const container = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -407,7 +450,7 @@ function ReportPage({ session, restart, exception }: { session: InterviewSession
   }, []);
   return (
     <div className="screen" ref={container}>
-      <ReportScreen session={session} />
+      <ReportScreen session={session} pictureForText={pictureForText} />
       {/* The choice made on Home or in setup, by name: "Practice as 55/15". */}
       {exception !== "none" && <p className="progress-line report__exception">{t("report.exception", { exception })}</p>}
       <p className="note"><LegalText messageKey="report.n400Note" /></p>

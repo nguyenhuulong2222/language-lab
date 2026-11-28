@@ -67,7 +67,7 @@ const expectNoLeak = (text: string) => {
 describe("the setup card", () => {
   it("offers 'Use my name' after the three sample people, and asks only for the name", async () => {
     app();
-    fireEvent.click(button(EN["home.coach.title"]));
+    fireEvent.click(button(EN["home.tile.coach"]));
     const radios = [...document.querySelectorAll<HTMLInputElement>('input[name="profile"]')];
     expect(radios).toHaveLength(4);
     expect(radios.at(-1)!.value).toBe("own-name");
@@ -87,7 +87,7 @@ describe("the setup card", () => {
   });
   it("keeps Start off until the name is valid", async () => {
     app();
-    fireEvent.click(button(EN["home.coach.title"]));
+    fireEvent.click(button(EN["home.tile.coach"]));
     fireEvent.click(ownRadio()!);
     const start = button(EN["intro.start"]);
     expect(start.getAttribute("aria-disabled")).toBe("true");
@@ -103,7 +103,7 @@ describe("the setup card", () => {
 describe("a practice with my name and the AI coach on", () => {
   it("greets me by name on the device, sends only the sample name, and keeps nothing after a reload", async () => {
     app();
-    fireEvent.click(button(EN["home.coach.title"]));
+    fireEvent.click(button(EN["home.tile.coach"]));
     fireEvent.click(ownRadio()!);
     fireEvent.change(nameBox()!, { target: { value: NAME } });
     fireEvent.click(button(EN["intro.start"]));
@@ -148,7 +148,7 @@ describe("a practice with my name and the AI coach on", () => {
     cleanup();
     app();
     expectNoLeak(document.body.textContent ?? "");
-    fireEvent.click(button(EN["home.coach.title"]));
+    fireEvent.click(button(EN["home.tile.coach"]));
     expect(ownRadio()!.checked).toBe(false);
     fireEvent.click(ownRadio()!);
     expect(nameBox()!.value).toBe("");

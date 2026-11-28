@@ -55,7 +55,7 @@ async function startSetup(cardText: string, { profile = false, filed }: { profil
 describe("the AI coach from the home card (REQ-C18, REQ-C19)", () => {
   it("home card → notice; Cancel → the choice; No → the first question; nothing is fetched", async () => {
     app();
-    await startSetup(EN["home.coach.title"], { profile: true });
+    await startSetup(EN["home.tile.coach"], { profile: true });
     fireEvent.click(button(EN["intro.start"]));
     expect(await screen.findByText(EN["coach.notice.title"])).toBeTruthy();
     expect(has(EN["coach.notice.confirm"])).toBe(true);
@@ -74,7 +74,7 @@ describe("the AI coach from the home card (REQ-C18, REQ-C19)", () => {
       new Response(JSON.stringify({ status: "ok", reply: { followUp: "Have you used any other names?", feedback: "understood", tip: "Good, a full sentence." } }), { status: 200 })
     );
     app();
-    await startSetup(EN["home.coach.title"], { profile: true });
+    await startSetup(EN["home.tile.coach"], { profile: true });
     fireEvent.click(button(EN["intro.start"]));
     await screen.findByText(EN["coach.notice.title"]);
     expect(fetchSpy).not.toHaveBeenCalled();

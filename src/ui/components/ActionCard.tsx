@@ -22,13 +22,15 @@ interface ActionCardProps {
   row?: boolean;
   /** Something after the title on the same line (the "AI" word badge). */
   badge?: ReactNode;
+  /** A picture or icon above the title (Home tiles). Decorative: hidden from screen readers. */
+  media?: ReactNode;
   /** A big number under the title (Home tiles: the questions in a test). Part of the description. */
   figure?: ReactNode;
   className?: string;
   ref?: Ref<HTMLButtonElement>;
 }
 
-export function ActionCard({ title, text, meta, verb, onClick, primary = false, row = false, badge, figure, className, ref }: ActionCardProps) {
+export function ActionCard({ title, text, meta, verb, onClick, primary = false, row = false, badge, figure, media, className, ref }: ActionCardProps) {
   const titleId = useId();
   const textId = useId();
   const verbId = useId();
@@ -48,6 +50,11 @@ export function ActionCard({ title, text, meta, verb, onClick, primary = false, 
       onClick={onClick}
     >
       <span className="action-card__body">
+        {media !== undefined && (
+          <span className="action-card__media" aria-hidden="true">
+            {media}
+          </span>
+        )}
         <span id={titleId} className="action-card__title">
           {title}
           {badge}

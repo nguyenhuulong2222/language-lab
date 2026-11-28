@@ -3,6 +3,7 @@
  * a text label (visible or screen-reader-only) so status never relies on the
  * icon or its color alone.
  */
+import type { ReactNode } from "react";
 
 interface IconProps {
   className?: string;
@@ -130,5 +131,46 @@ export function MagnifierIcon({ className }: IconProps) {
       <circle cx="10.5" cy="10.5" r="6.5" />
       <path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" strokeLinecap="round" />
     </svg>
+  );
+}
+
+/** The part tiles on Home: 24px line icons drawn at 32px. Decorative; the tile has its title. */
+function LineIcon({ className, children }: IconProps & { children: ReactNode }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      {children}
+    </svg>
+  );
+}
+/** A speech bubble: the N-400 interview. */
+export function ChatIcon({ className }: IconProps) {
+  return (
+    <LineIcon {...(className === undefined ? {} : { className })}>
+      <path d="M4 5h16v11H9l-5 4z" />
+    </LineIcon>
+  );
+}
+/** An open book: reading. */
+export function BookIcon({ className }: IconProps) {
+  return (
+    <LineIcon {...(className === undefined ? {} : { className })}>
+      <path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z" />
+    </LineIcon>
+  );
+}
+/** A pencil: writing. */
+export function PencilIcon({ className }: IconProps) {
+  return (
+    <LineIcon {...(className === undefined ? {} : { className })}>
+      <path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3" />
+    </LineIcon>
+  );
+}
+/** A building with columns: civics. */
+export function CapitolIcon({ className }: IconProps) {
+  return (
+    <LineIcon {...(className === undefined ? {} : { className })}>
+      <path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" />
+    </LineIcon>
   );
 }

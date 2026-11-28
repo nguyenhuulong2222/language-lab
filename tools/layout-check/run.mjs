@@ -590,7 +590,7 @@ async function specialPass({ cdp, lab, js, click, record, L }) {
  * nothing is ever sent. Runs last: the next configuration reloads the page.
  */
 async function homeCoachPass({ cdp, lab, js, click, record, L }) {
-  await click(L("home.coach.title"));
+  await click(L("home.tile.coach"));
   await record("setup-coach");
   await cdp.evaluate(`document.querySelector('input[name="profile"]').click()`);
   await click(L("intro.start"));

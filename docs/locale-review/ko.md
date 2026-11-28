@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | 결과 보기 |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | 답이 점수에 포함되는지, 다음에 무엇을 연습할지 볼 수 있습니다. |
 | `home.full.title` | Practice test | 모의 시험 |
-| `home.full.text` | Answer out loud like the real interview. | 실제 인터뷰처럼 소리 내어 답하세요. |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | AI 코치와 함께 N-400 면접 연습하기 |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | 코치가 심사관처럼 후속 질문을 하고 영어에 대한 팁을 줍니다. 선택 사항입니다. |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | Claude (Anthropic) 기반 |
 | `home.parts.title` | Or practice one part | 또는 한 부분만 연습하기 |
 | `home.part.n400.title` | N-400 interview | N-400 인터뷰 |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | N-400 서류에 대한 질문에 답하세요. 점수 없음. |
 | `home.part.n400.badge` | AI | AI |
 | `home.part.reading.title` | Reading | 읽기 |
-| `home.part.reading.text` | Read sentences out loud. | 문장을 소리 내어 읽습니다. |
 | `home.part.writing.title` | Writing | 쓰기 |
-| `home.part.writing.text` | Listen and type the sentence. | 문장을 듣고 입력합니다. |
 | `home.part.civics.title` | Civics | 시민 상식 |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | 미국 역사와 정부에 대한 질문에 답하세요. 공식 답과 비교해 확인합니다. |
 | `setup.title` | Set up your practice | 연습 준비 |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | 각 그룹에서 하나씩 고르세요. 여기서는 본인에 대해 묻지 않습니다. |
 | `report.home` | Back to home | 홈으로 돌아가기 |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | 언어를 선택하세요 |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | 더 많은 언어가 검토 중입니다. 사람이 확인한 뒤에 여기에 표시됩니다. |
 | `home.study.title` | Study | 공부하기 |
-| `home.study.text` | See each question with its answers and a picture. No score. | 질문마다 답과 그림을 봅니다. 점수 없음. |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | 시민 상식 질문을 한 번에 하나씩 살펴보세요. 질문마다 공식 답이 나옵니다. 채점하거나 저장하지 않습니다. |
 | `study.version.legend` | Which civics test do you want to study? | 어떤 시민 상식 시험을 공부하시겠어요? |
 | `study.version.2008` | 2008 civics test | 2008년 시민 상식 시험 |
@@ -426,6 +418,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | 질문 번호로 이동 |
 | `study.go.submit` | Go | 이동 |
 | `study.go.invalid` | Type a number from 1 to {total}. | 1부터 {total}까지의 숫자를 입력하세요. |
+| `aiNotice.short` | App text translated by AI | 앱 문구는 AI가 번역했습니다 |
+| `home.tile.seeAll` | See all | 모두 보기 |
+| `home.tile.random` | Random question | 무작위 질문 |
+| `home.tile.goTo` | Go to # | 번호로 이동 |
+| `home.tile.coach` | AI coach | AI 코치 |
 
 ## Lines marked ⚠ (meaning differs a little)
 

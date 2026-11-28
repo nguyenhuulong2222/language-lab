@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | Veja o resultado |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | Você vê se sua resposta conta e o que praticar depois. |
 | `home.full.title` | Practice test | Teste de prática |
-| `home.full.text` | Answer out loud like the real interview. | Responda em voz alta como na entrevista real. |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | Pratique a entrevista do N-400 com um treinador de IA |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | O treinador faz uma pergunta extra como um entrevistador poderia fazer e dá dicas sobre o seu inglês. Opcional. |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | Com tecnologia Claude (Anthropic) |
 | `home.parts.title` | Or practice one part | Ou pratique uma parte |
 | `home.part.n400.title` | N-400 interview | Entrevista sobre o N-400 |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | Responda perguntas sobre o formulário N-400. Sem nota. |
 | `home.part.n400.badge` | AI | IA |
 | `home.part.reading.title` | Reading | Leitura |
-| `home.part.reading.text` | Read sentences out loud. | Leia frases em voz alta. |
 | `home.part.writing.title` | Writing | Escrita |
-| `home.part.writing.text` | Listen and type the sentence. | Ouça e digite a frase. |
 | `home.part.civics.title` | Civics | Educação cívica |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | Responda perguntas sobre a história e o governo dos EUA. Conferidas com as respostas oficiais. |
 | `setup.title` | Set up your practice | Prepare a sua prática |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | Escolha uma resposta em cada grupo. Nada aqui pergunta sobre você. |
 | `report.home` | Back to home | Voltar ao início |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Escolha um idioma |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | Há mais idiomas em revisão. Eles aparecerão aqui depois que uma pessoa os revisar. |
 | `home.study.title` | Study | Estudar |
-| `home.study.text` | See each question with its answers and a picture. No score. | Veja cada pergunta com as respostas e uma imagem. Sem nota. |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Veja as perguntas de educação cívica uma de cada vez. Cada uma mostra as respostas oficiais. Nada é pontuado nem guardado. |
 | `study.version.legend` | Which civics test do you want to study? | Qual teste de educação cívica você quer estudar? |
 | `study.version.2008` | 2008 civics test | Teste de educação cívica de 2008 |
@@ -426,6 +418,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | Ir para a pergunta número |
 | `study.go.submit` | Go | Ir |
 | `study.go.invalid` | Type a number from 1 to {total}. | Digite um número de 1 a {total}. |
+| `aiNotice.short` | App text translated by AI | Textos do app traduzidos por IA |
+| `home.tile.seeAll` | See all | Ver todas |
+| `home.tile.random` | Random question | Pergunta aleatória |
+| `home.tile.goTo` | Go to # | Ir ao nº |
+| `home.tile.coach` | AI coach | Treinador IA |
 
 ## Lines marked ⚠ (meaning differs a little)
 

@@ -143,3 +143,41 @@ export function QuestionIllustration({ illustration }: { illustration: Illustrat
     />
   );
 }
+
+/**
+ * A small square thumbnail of a question's picture (Study list rows, Report review rows, the Home
+ * collage). The same file and manifest entry as QuestionPicture, so its credit stays on the credits
+ * screen. Decorative (alt="") because the question text is always right beside it. Federal pictures
+ * and diagrams only: an AI illustration always needs its visible label, so it gets no thumbnail.
+ */
+export function QuestionThumb({ picture, size = 56 }: { picture: PictureEntry; size?: number }) {
+  return (
+    <img
+      className="question-thumb"
+      src={pictureUrl(picture)}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
+/**
+ * The cover picture of the Home random-question tile: the same file, cropped to fill a band
+ * (object-fit: cover). Decorative (alt=""): the English question is printed under it.
+ */
+export function QuestionCover({ picture }: { picture: PictureEntry }) {
+  return (
+    <img
+      className="question-cover"
+      src={pictureUrl(picture)}
+      alt=""
+      width={picture.width}
+      height={picture.height}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
