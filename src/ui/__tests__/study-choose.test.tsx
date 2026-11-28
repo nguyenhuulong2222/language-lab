@@ -52,7 +52,11 @@ const prompt = () => document.querySelector<HTMLElement>("main .prompt")!.textCo
 const count = () => document.querySelector("main .progress-line")!.textContent!.trim();
 const list = () => document.querySelector<HTMLDialogElement>("dialog.study-list")!;
 const rows = () => [...list().querySelectorAll<HTMLButtonElement>(".study-list__row")];
-const settle = () => new Promise((resolve) => setTimeout(resolve, 30));
+/** Wait until the list's history entry has been taken away again (history.back() lands in a later task). */
+const settle = () =>
+  waitFor(() => {
+    expect(window.history.state).not.toHaveProperty("languageLabStudyList");
+  });
 /** Filled buttons in the page, outside a closed dialog. */
 const primaries = () => [...document.querySelectorAll(".btn--primary")].filter((el) => el.closest("dialog:not([open])") === null);
 
