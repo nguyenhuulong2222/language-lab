@@ -60,6 +60,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `report.line.civics.stoppedIncorrect` | The practice test stopped after {incorrect} incorrect answers, before the practice passing score of {score} was reached. | 연습 합격 점수 {score}에 도달하기 전에 틀린 답 {incorrect}개로 연습 시험이 멈췄습니다. |
 | `report.line.civics.notReached` | The practice passing score is {score} correct answers, and it was not reached. | 연습 합격 점수는 정답 {score}개이며, 이번에는 도달하지 못했습니다. |
 | `home.exceptions.timing` | USCIS counts the age and the years as a permanent resident on the day the N-400 is filed. | USCIS는 N-400을 제출한 날을 기준으로 나이와 영주권자로 지낸 기간을 계산합니다. |
+| `study.lib.lead` | Official USCIS answers, with pictures | USCIS 공식 정답, 그림 포함 |
 
 ## 3. All other lines
 
@@ -282,12 +283,10 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | 언어를 선택하세요 |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | 더 많은 언어가 검토 중입니다. 사람이 확인한 뒤에 여기에 표시됩니다. |
 | `home.study.title` | Study | 공부하기 |
-| `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | 시민 상식 질문을 한 번에 하나씩 살펴보세요. 질문마다 공식 답이 나옵니다. 채점하거나 저장하지 않습니다. |
 | `study.version.legend` | Which civics test do you want to study? | 어떤 시민 상식 시험을 공부하시겠어요? |
 | `study.version.2008` | 2008 civics test | 2008년 시민 상식 시험 |
 | `study.version.2025` | 2025 civics test | 2025년 시민 상식 시험 |
 | `study.prev` | Previous question | 이전 질문 |
-| `study.change` | Choose another test | 다른 시험 선택 |
 | `footer.credits` | Picture credits | 사진 출처 |
 | `credits.title` | Picture credits | 사진 출처 |
 | `credits.back` | Back to the practice | 연습으로 돌아가기 |
@@ -318,7 +317,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `compare.note.shortAdded` | You added the short word “{said}”. This still counts. | 짧은 단어 “{said}”을(를) 더하셨습니다. 그래도 인정됩니다. |
 | `compare.honest.heard` | This result uses the words your phone or computer heard. If it heard you wrong, try again or type your answer. | 이 결과는 휴대폰이나 컴퓨터가 들은 말을 기준으로 합니다. 잘못 들었다면 다시 해 보거나 답을 입력하세요. |
 | `compare.honest.typed` | This result is based on the words you typed. | 이 결과는 입력하신 단어를 바탕으로 합니다. |
-| `study.special.label` | Only the questions for 65/20 (marked with a star) | 65/20용 질문만 (별표 표시) |
 | `report.line.civics.none` | No civics questions were scored. | 채점된 시민 상식 질문이 없습니다. |
 | `report.line.civics.correct` | Civics questions answered correctly: {correct} of {scored}. | 맞게 답한 시민 상식 질문: {scored}개 중 {correct}개. |
 | `report.line.civics.unscored` | No score for these, because the answer changes over time or we cannot check it: {names}. They do not count as right or wrong. | 답이 바뀌거나 확인할 수 없어서 점수를 매기지 않은 질문: {names}. 맞거나 틀린 것으로 세지 않습니다. |
@@ -410,10 +408,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.mode.test` | Test myself | 스스로 확인하기 |
 | `study.check` | Check | 확인 |
 | `study.tryAgain` | Try again | 다시 해 보기 |
-| `study.list.open` | Question list | 질문 목록 |
 | `study.list.search` | Find a question | 질문 찾기 |
 | `study.list.none` | No question matches | 맞는 질문이 없습니다 |
-| `study.list.close` | Close | 닫기 |
 | `study.go.label` | Go to question number | 질문 번호로 이동 |
 | `study.go.submit` | Go | 이동 |
 | `study.go.invalid` | Type a number from 1 to {total}. | 1부터 {total}까지의 숫자를 입력하세요. |
@@ -423,6 +419,14 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.goTo` | Go to # | 번호로 이동 |
 | `home.tile.coach` | AI coach | AI 코치 |
 | `home.tile.star` | 65/20 questions | 65/20 질문 |
+| `study.lib.title` | {count} questions | {count}개 질문 |
+| `study.lib.version` | Civics test {year} | {year} 시민 시험 |
+| `study.lib.start` | Study from question 1 | 1번 질문부터 공부하기 |
+| `study.lib.filter.all` | All {count} | 전체 {count} |
+| `study.lib.filter.pictures` | With pictures | 그림 있음 |
+| `study.lib.more` | Show more questions | 질문 더 보기 |
+| `study.lib.back` | {count} questions | {count}개 질문 |
+| `study.lib.cardName` | Question {n}: {text} | {n}번 질문: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

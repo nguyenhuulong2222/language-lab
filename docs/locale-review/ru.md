@@ -60,6 +60,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `report.line.civics.stoppedIncorrect` | The practice test stopped after {incorrect} incorrect answers, before the practice passing score of {score} was reached. | Практический тест остановился после {incorrect} неправильных ответов, до того как был достигнут проходной балл практики ({score}). |
 | `report.line.civics.notReached` | The practice passing score is {score} correct answers, and it was not reached. | Проходной балл практики — {score} правильных ответов, и он не достигнут. |
 | `home.exceptions.timing` | USCIS counts the age and the years as a permanent resident on the day the N-400 is filed. | USCIS считает возраст и годы постоянного проживания на день подачи N-400. |
+| `study.lib.lead` | Official USCIS answers, with pictures | Официальные ответы USCIS, с картинками |
 
 ## 3. All other lines
 
@@ -282,12 +283,10 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Выберите язык |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | Другие языки проходят проверку. Они появятся здесь, когда их проверит человек. |
 | `home.study.title` | Study | Учить |
-| `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Просматривайте вопросы по обществоведению по одному. К каждому показаны официальные ответы. Ничего не оценивается и не сохраняется. |
 | `study.version.legend` | Which civics test do you want to study? | Какой тест по обществоведению вы хотите изучить? |
 | `study.version.2008` | 2008 civics test | Тест по обществоведению 2008 года |
 | `study.version.2025` | 2025 civics test | Тест по обществоведению 2025 года |
 | `study.prev` | Previous question | Предыдущий вопрос |
-| `study.change` | Choose another test | Выбрать другой тест |
 | `footer.credits` | Picture credits | Авторство картинок |
 | `credits.title` | Picture credits | Авторство картинок |
 | `credits.back` | Back to the practice | Вернуться к практике |
@@ -318,7 +317,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `compare.note.shortAdded` | You added the short word “{said}”. This still counts. | Вы добавили короткое слово «{said}». Это по-прежнему засчитывается. |
 | `compare.honest.heard` | This result uses the words your phone or computer heard. If it heard you wrong, try again or type your answer. | Этот результат основан на словах, которые услышал телефон или компьютер. Если он услышал неверно, попробуйте снова или напечатайте ответ. |
 | `compare.honest.typed` | This result is based on the words you typed. | Этот результат основан на словах, которые вы ввели. |
-| `study.special.label` | Only the questions for 65/20 (marked with a star) | Только вопросы для 65/20 (отмечены звёздочкой) |
 | `report.line.civics.none` | No civics questions were scored. | Ни один вопрос по обществоведению не был оценён. |
 | `report.line.civics.correct` | Civics questions answered correctly: {correct} of {scored}. | Правильных ответов на вопросы по обществоведению: {correct} из {scored}. |
 | `report.line.civics.unscored` | No score for these, because the answer changes over time or we cannot check it: {names}. They do not count as right or wrong. | Без оценки, потому что ответ меняется со временем или мы не можем его проверить: {names}. Они не считаются ни верными, ни неверными. |
@@ -410,10 +408,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.mode.test` | Test myself | Проверить себя |
 | `study.check` | Check | Проверить |
 | `study.tryAgain` | Try again | Попробовать снова |
-| `study.list.open` | Question list | Список вопросов |
 | `study.list.search` | Find a question | Найти вопрос |
 | `study.list.none` | No question matches | Нет подходящих вопросов |
-| `study.list.close` | Close | Закрыть |
 | `study.go.label` | Go to question number | Перейти к вопросу номер |
 | `study.go.submit` | Go | Перейти |
 | `study.go.invalid` | Type a number from 1 to {total}. | Введите число от 1 до {total}. |
@@ -423,6 +419,14 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.goTo` | Go to # | К вопросу № |
 | `home.tile.coach` | AI coach | ИИ-тренер |
 | `home.tile.star` | 65/20 questions | Вопросы для 65/20 |
+| `study.lib.title` | {count} questions | {count} вопросов |
+| `study.lib.version` | Civics test {year} | Тест по гражданским знаниям {year} |
+| `study.lib.start` | Study from question 1 | Учить с вопроса 1 |
+| `study.lib.filter.all` | All {count} | Все ({count}) |
+| `study.lib.filter.pictures` | With pictures | С картинками |
+| `study.lib.more` | Show more questions | Показать ещё вопросы |
+| `study.lib.back` | {count} questions | {count} вопросов |
+| `study.lib.cardName` | Question {n}: {text} | Вопрос {n}: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

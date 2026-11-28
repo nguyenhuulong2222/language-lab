@@ -103,7 +103,7 @@ describe("an unreviewed illustration", () => {
     const civics = renderToString(
       <CivicsScreen progress={answered("x")} version="2008" onSubmit={noop} onContinue={noop} onRestart={noop} showFeedbackInitially pictureFor={noPhoto} illustrationFor={unreviewed} />
     );
-    const study = renderToString(<StudyScreen answerKey={(v) => keys[v]} onHome={noop} initialVersion="2008" pictureFor={noPhoto} illustrationFor={unreviewed} />);
+    const study = renderToString(<StudyScreen answerKey={(v) => keys[v]} onHome={noop} initialVersion="2008" initialQuestionId="2008-001" pictureFor={noPhoto} illustrationFor={unreviewed} />);
     for (const html of [civics, study]) {
       expect(html).not.toContain("<img");
       expect(html).not.toContain(LABEL);
@@ -129,7 +129,7 @@ describe("a reviewed illustration", () => {
     expect(html).toContain(LABEL);
   });
   it("is shown in Study, with the label", () => {
-    const html = renderToString(<StudyScreen answerKey={(v) => keys[v]} onHome={noop} initialVersion="2008" pictureFor={noPhoto} illustrationFor={always} />);
+    const html = renderToString(<StudyScreen answerKey={(v) => keys[v]} onHome={noop} initialVersion="2008" initialQuestionId="2008-001" pictureFor={noPhoto} illustrationFor={always} />);
     expect(html).toContain(`alt="${ILLUSTRATION.alt}"`);
     expect(html).toContain(LABEL);
   });
@@ -137,7 +137,7 @@ describe("a reviewed illustration", () => {
     const civics = renderToString(
       <CivicsScreen progress={answered("x")} version="2008" onSubmit={noop} onContinue={noop} onRestart={noop} showFeedbackInitially pictureFor={() => PHOTO} illustrationFor={always} />
     );
-    const study = renderToString(<StudyScreen answerKey={(v) => keys[v]} onHome={noop} initialVersion="2008" pictureFor={() => PHOTO} illustrationFor={always} />);
+    const study = renderToString(<StudyScreen answerKey={(v) => keys[v]} onHome={noop} initialVersion="2008" initialQuestionId="2008-001" pictureFor={() => PHOTO} illustrationFor={always} />);
     for (const html of [civics, study]) {
       expect(html).toContain(PHOTO.caption);
       expect(html).not.toContain(LABEL);

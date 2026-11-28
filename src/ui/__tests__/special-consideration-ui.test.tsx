@@ -129,15 +129,16 @@ describe("Study first for 65/20 (REQ-S07)", () => {
           <StudyScreen answerKey={(v) => KEYS[v]} onHome={() => {}} initialVersion={version} designated={designatedQuestionIds} initialSpecialOnly />
         )
       );
-      expect(html).toContain(`Question 1 of ${statics.length}`);
+      // The library with the 65/20 filter on: one card per designated static question.
+      expect(html.match(/class="study-card /g) ?? []).toHaveLength(statics.length);
       expect(html).toContain(key.get(statics[0]!)!.questionText);
       expect(html).toContain(`${designated.length - statics.length} of the 20 questions have answers that change`);
       expect(html).toContain(`href="${EXCEPTIONS_URL}"`);
     });
   }
-  it("the version choice offers the 65/20 option only when given", () => {
+  it("the library offers the 65/20 filter only when given", () => {
     const withOption = renderToString(<StudyScreen answerKey={(v) => KEYS[v]} onHome={() => {}} designated={designatedQuestionIds} />);
-    expect(plain(withOption)).toContain("Only the questions for 65/20 (marked with a star)");
+    expect(plain(withOption)).toContain("65/20 questions");
     const without = renderToString(<StudyScreen answerKey={(v) => KEYS[v]} onHome={() => {}} />);
     expect(without).not.toContain("65/20");
   });

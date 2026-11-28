@@ -129,14 +129,15 @@ describe("after grading", () => {
 
 describe("Study first", () => {
   it("offers both test versions and no scoring", () => {
+    // The library opens on the 2025 test; the switch names both versions.
     const html = renderToString(<StudyScreen answerKey={(v) => keys[v]} onHome={noop} />);
-    expect(html).toContain(">Study<");
+    expect(html).toMatch(/class="study-lib__title"[^>]*>\d+ questions</);
     expect(html).toContain("2008 civics test");
     expect(html).toContain("2025 civics test");
     expect(html).not.toContain("<textarea");
   });
   it("shows the picture, the question, audio and the official answers, and no answer box", () => {
-    const html = renderToString(<StudyScreen answerKey={(v) => keys[v]} onHome={noop} initialVersion="2008" pictureFor={always} />);
+    const html = renderToString(<StudyScreen answerKey={(v) => keys[v]} onHome={noop} initialVersion="2008" initialQuestionId="2008-001" pictureFor={always} />);
     expect(html).toContain("<img");
     expect(html).toContain(PICTURE.caption);
     expect(html).toContain("What is the supreme law of the land?");
@@ -149,7 +150,8 @@ describe("Study first", () => {
   it("leaves out the questions whose answers change", () => {
     const html = renderToString(<StudyScreen answerKey={(v) => keys[v]} onHome={noop} initialVersion="2008" />);
     const total = [...(keys["2008"].status === "ready" ? keys["2008"].key.values() : [])].filter((e) => e.answerType === "static").length;
-    expect(html).toContain(`Question 1 of ${total}`);
+    // The library counts only the questions it shows.
+    expect(html).toContain(`>${total} questions<`);
   });
   it("is off while the answer key is locked", () => {
     const html = renderToString(
@@ -168,12 +170,14 @@ describe("Study first", () => {
 
 describe("only two places render a picture", () => {
   const sources = import.meta.glob(["../**/*.tsx", "!../__tests__/**"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
-  it("QuestionPicture is used by CivicsScreen and StudyScreen only", () => {
+  // Study no longer uses QuestionPicture (its Detail picture is QuestionHero, its cards QuestionCover,
+  // both in QuestionPicture.tsx), so the list is narrower than before: the civics feedback view only.
+  it("QuestionPicture is used by CivicsScreen only", () => {
     const users = Object.entries(sources)
       .filter(([file, text]) => /<QuestionPicture/.test(text) && !file.endsWith("QuestionPicture.tsx"))
       .map(([file]) => file.split("/").pop())
       .sort();
-    expect(users).toEqual(["CivicsScreen.tsx", "StudyScreen.tsx"]);
+    expect(users).toEqual(["CivicsScreen.tsx"]);
   });
   it("no other source renders an img of a civics picture", () => {
     const withImg = Object.entries(sources)

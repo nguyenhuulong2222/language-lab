@@ -40,13 +40,19 @@ describe("A11Y-04: error states", () => {
 });
 describe("A11Y-05: Study first order", () => {
   const PICTURE: PictureEntry = { id: "p", file: "/images/civics/p.webp", width: 10, height: 10, alt: "A picture", caption: "Caption text", credit: "c", questionIds: [] } as unknown as PictureEntry;
-  it("the picture comes after the question, and the count is not a live region", () => {
+  // The audit's two remedies: the picture after the prompt, or focus the figure. Study Detail puts the
+  // picture at the top (redesign 2026-11-28), so the picture band is focusable and takes focus first
+  // (study-library.test.tsx checks the focus in the DOM); nothing before the question is skipped.
+  it("the picture band comes first and is the focus target; the count is not a live region", () => {
     const keys = { "2008": loadAnswerKey("2008"), "2025": loadAnswerKey("2025") };
     const html = renderToString(
-      <StudyScreen answerKey={(v) => ({ status: "ready", key: keys[v] })} onHome={noop} initialVersion="2008" pictureFor={() => PICTURE} />
+      <StudyScreen answerKey={(v) => ({ status: "ready", key: keys[v] })} onHome={noop} initialVersion="2008" initialQuestionId="2008-001" pictureFor={() => PICTURE} />
     );
-    expect(html.indexOf("What is the supreme law of the land?")).toBeLessThan(html.indexOf("<img"));
-    expect(html).not.toMatch(/class="progress-line" role="status"/);
+    const band = html.indexOf('<section class="question-hero" tabindex="-1"');
+    expect(band).toBeGreaterThan(-1);
+    expect(band).toBeLessThan(html.indexOf("<img"));
+    expect(html.indexOf("<img")).toBeLessThan(html.indexOf("What is the supreme law of the land?"));
+    expect(html).not.toMatch(/class="progress-line[^"]*" role="status"/);
   });
 });
 describe("A11Y-06: English text is marked lang=en", () => {

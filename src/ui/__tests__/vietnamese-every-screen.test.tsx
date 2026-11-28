@@ -104,21 +104,23 @@ describe("every screen in Vietnamese has no English interface line (Q4)", () => 
     expectVietnamese("home 65/20");
     fireEvent.click(document.querySelector<HTMLInputElement>('input[name="who"][value="none"]')!);
 
-    // Study
+    // Study: the library (top, after "Show more", a search with no match, a wrong number), then a question.
     fireEvent.click(button(VI["home.study.title"]));
-    expectVietnamese("study choose");
-    fireEvent.click(await find(VI["study.version.2025"]));
-    await find(VI["civics.next"]);
-    expectVietnamese("study question");
-    // The question list (open, then filtered to nothing), "Go to question number" with a wrong number.
-    fireEvent.click(button(VI["study.list.open"]));
-    expectVietnamese("study question list");
+    await find(VI["study.lib.start"]);
+    expectVietnamese("study library");
+    fireEvent.click(button(VI["study.lib.more"]));
+    expectVietnamese("study library, more");
+    fireEvent.click(screen.getByRole("button", { name: (n) => n.includes(VI["home.tile.star"]) }));
+    expectVietnamese("study library, 65/20");
     fireEvent.change(screen.getByLabelText(VI["study.list.search"]), { target: { value: "zzzz" } });
-    expectVietnamese("study question list, no match");
-    fireEvent.click(document.querySelector<HTMLButtonElement>("dialog.study-list .study-list__close")!);
+    expectVietnamese("study library, no match");
+    fireEvent.change(screen.getByLabelText(VI["study.list.search"]), { target: { value: "" } });
     fireEvent.change(screen.getByLabelText(VI["study.go.label"]), { target: { value: "0" } });
     fireEvent.click(button(VI["study.go.submit"]));
     expectVietnamese("study go to a wrong number");
+    fireEvent.click(button(VI["study.lib.start"]));
+    await find(VI["civics.next"]);
+    expectVietnamese("study question");
     // Test myself: before and after Check.
     fireEvent.click(screen.getByLabelText(VI["study.mode.test"]));
     expectVietnamese("study test myself");
@@ -179,6 +181,6 @@ describe("every screen in Vietnamese has no English interface line (Q4)", () => 
     expectVietnamese("civics result");
     await leave();
 
-    expect(checked.length).toBe(24);
+    expect(checked.length).toBe(25);
   }, 60000);
 });

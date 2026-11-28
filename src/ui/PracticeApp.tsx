@@ -105,16 +105,23 @@ export function PracticeApp({ engine: given, now = defaultNow, seed = defaultSee
     dispatch({ type: "restart" });
   }, []);
 
-  // Leaving Study first lands on the home heading (focus), as after a restart.
+  // Leaving Study lands on the home heading (focus), as after a restart. Opened from a report, the
+  // practice is over: Home starts fresh.
   const exitStudy = () => {
     setStudying(false);
     setStudyOpen(null);
     setOfficer("officer-a");
     setRestarts((n) => n + 1);
+    if (state.phase !== "home") {
+      setCoachEntry("choice");
+      setOwnName(undefined);
+      dispatch({ type: "restart" });
+    }
   };
   const steps = state.mode === null ? undefined : sessionSteps(state.mode, state.setup?.exception ?? "none");
 
-  if (studying && state.phase === "home") {
+  // Study opens from Home, or from a report's "questions to review" (then leaving it goes Home).
+  if (studying) {
     return (
       <HelpSessionProvider>
         <OfficerVoiceProvider voice={voice}>
@@ -124,6 +131,7 @@ export function PracticeApp({ engine: given, now = defaultNow, seed = defaultSee
             {...(specialConsiderationOffered(engine.env) ? { designated: (v) => engine.env.designated!(v) } : {})}
             initialSpecialOnly={studyOpen?.specialOnly ?? who === "65/20"}
             {...(studyOpen === null ? {} : { initialVersion: studyOpen.version, focusGoTo: studyOpen.goTo === true })}
+            {...(studyOpen?.questionId === undefined ? {} : { initialQuestionId: studyOpen.questionId })}
             interpreterNote={who !== "none"}
             {...(engine.env.prepareCivics === undefined ? {} : { prepare: (v) => engine.env.prepareCivics!(v) })}
             onHome={exitStudy}
@@ -421,14 +429,31 @@ export function Screen({
       const loaded = version === null ? null : env.answerKey(version);
       const byText = new Map<string, string>();
       if (loaded !== null && loaded.status === "ready") for (const entry of loaded.key.values()) byText.set(entry.questionText, entry.id);
+      // A question to review opens in Study (Detail), on the version of this practice.
+      const openQuestion =
+        version === null || onStudyAt === undefined
+          ? undefined
+          : (text: string) => {
+              const id = byText.get(text);
+              return id === undefined ? undefined : () => onStudyAt({ version, questionId: id });
+            };
       const pictureForText = (text: string) => {
         const id = byText.get(text);
         return id === undefined ? null : pictureForQuestion(id);
       };
-      if (state.partReport !== null) return <PartReportScreen report={state.partReport} onHome={restart} pictureForText={pictureForText} />;
+      if (state.partReport !== null)
+        return <PartReportScreen report={state.partReport} onHome={restart} pictureForText={pictureForText} {...(openQuestion === undefined ? {} : { openQuestion })} />;
       const session = engine.buildSession(state);
       if (session === null) return null;
-      return <ReportPage session={session} restart={restart} exception={state.setup?.exception ?? "none"} pictureForText={pictureForText} />;
+      return (
+        <ReportPage
+          session={session}
+          restart={restart}
+          exception={state.setup?.exception ?? "none"}
+          pictureForText={pictureForText}
+          {...(openQuestion === undefined ? {} : { openQuestion })}
+        />
+      );
     }
   }
 }
@@ -440,11 +465,13 @@ function ReportPage({
   restart,
   exception,
   pictureForText,
+  openQuestion,
 }: {
   session: InterviewSession;
   restart: () => void;
   exception: AgeException;
   pictureForText: (questionText: string) => PictureEntry | null;
+  openQuestion?: (questionText: string) => (() => void) | undefined;
 }) {
   const t = useT();
   const container = useRef<HTMLDivElement>(null);
@@ -453,7 +480,7 @@ function ReportPage({
   }, []);
   return (
     <div className="screen" ref={container}>
-      <ReportScreen session={session} pictureForText={pictureForText} />
+      <ReportScreen session={session} pictureForText={pictureForText} {...(openQuestion === undefined ? {} : { openQuestion })} />
       {/* The choice made on Home or in setup, by name: "Practice as 55/15". */}
       {exception !== "none" && <p className="progress-line report__exception">{t("report.exception", { exception })}</p>}
       <p className="note"><LegalText messageKey="report.n400Note" /></p>

@@ -394,3 +394,20 @@ html:has(.action-bar) {
   min-width: 0;
   font-weight: 600;
 }
+/* A review row that opens the question in Study: the whole row is the button. */
+.review-row__button {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  margin: 0;
+  padding: var(--space-2);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}

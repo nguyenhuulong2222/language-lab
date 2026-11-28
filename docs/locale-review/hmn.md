@@ -60,6 +60,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `report.line.civics.stoppedIncorrect` | The practice test stopped after {incorrect} incorrect answers, before the practice passing score of {score} was reached. | Kev xeem xyaum tau nres tom qab {incorrect} lo lus teb tsis raug, ua ntej txog qhab nia dhau ntawm kev xyaum, {score}. |
 | `report.line.civics.notReached` | The practice passing score is {score} correct answers, and it was not reached. | Qhab nia dhau ntawm kev xyaum yog {score} lo lus teb raug, thiab tsis tau txog. |
 | `home.exceptions.timing` | USCIS counts the age and the years as a permanent resident on the day the N-400 is filed. | USCIS suav lub hnub nyoog thiab cov xyoo ua neeg nyob mus ib txhis rau hnub xa daim N-400. |
+| `study.lib.lead` | Official USCIS answers, with pictures | Cov lus teb raug cai ntawm USCIS, muaj duab |
 
 ## 3. All other lines
 
@@ -282,12 +283,10 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Xaiv ib hom lus |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | Tseem muaj lwm yam lus tab tom tshuaj xyuas. Lawv yuav tshwm ntawm no tom qab muaj neeg tshuaj xyuas lawm. |
 | `home.study.title` | Study | Kawm |
-| `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Saib cov lus nug txog pej xeem ib qho zuj zus. Txhua qhov qhia cov lus teb raug cai. Tsis muab qhab nia thiab tsis khaws dab tsi. |
 | `study.version.legend` | Which civics test do you want to study? | Koj xav kawm qhov kev xeem txog pej xeem twg? |
 | `study.version.2008` | 2008 civics test | Kev xeem txog pej xeem xyoo 2008 |
 | `study.version.2025` | 2025 civics test | Kev xeem txog pej xeem xyoo 2025 |
 | `study.prev` | Previous question | Lus nug dhau los |
-| `study.change` | Choose another test | Xaiv lwm qhov kev xeem |
 | `footer.credits` | Picture credits | Cov duab los ntawm |
 | `credits.title` | Picture credits | Cov duab los ntawm |
 | `credits.back` | Back to the practice | Rov qab mus xyaum |
@@ -318,7 +317,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `compare.note.shortAdded` | You added the short word “{said}”. This still counts. | Koj ntxiv lo lus luv “{said}”. Qhov no tseem suav. |
 | `compare.honest.heard` | This result uses the words your phone or computer heard. If it heard you wrong, try again or type your answer. | Qhov tshwm sim no siv cov lus uas koj lub xov tooj lossis computer hnov. Yog nws hnov yuam kev, sim dua lossis ntaus koj cov lus teb. |
 | `compare.honest.typed` | This result is based on the words you typed. | Qhov txiaj ntsig no raws li cov lus uas koj ntaus. |
-| `study.special.label` | Only the questions for 65/20 (marked with a star) | Tsuas yog cov lus nug rau 65/20 (muaj lub hnub qub) |
 | `report.line.civics.none` | No civics questions were scored. | Tsis muaj lo lus nug txog pej xeem twg tau qhab nia. |
 | `report.line.civics.correct` | Civics questions answered correctly: {correct} of {scored}. | Cov lus nug txog pej xeem uas teb raug: {correct} ntawm {scored}. |
 | `report.line.civics.unscored` | No score for these, because the answer changes over time or we cannot check it: {names}. They do not count as right or wrong. | Cov no tsis muaj qhab nia, vim lo lus teb hloov raws sij hawm lossis peb kuaj tsis tau: {names}. Lawv tsis suav tias yog lossis tsis yog. |
@@ -410,10 +408,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.mode.test` | Test myself | Sim kuv tus kheej |
 | `study.check` | Check | Kuaj xyuas |
 | `study.tryAgain` | Try again | Sim dua |
-| `study.list.open` | Question list | Cov lus nug |
 | `study.list.search` | Find a question | Nrhiav ib lo lus nug |
 | `study.list.none` | No question matches | Tsis muaj lo lus nug twg zoo li ntawd |
-| `study.list.close` | Close | Kaw |
 | `study.go.label` | Go to question number | Mus rau lo lus nug zaj |
 | `study.go.submit` | Go | Mus |
 | `study.go.invalid` | Type a number from 1 to {total}. | Ntaus ib tus lej txij 1 txog {total}. |
@@ -423,6 +419,14 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.goTo` | Go to # | Mus rau tus lej |
 | `home.tile.coach` | AI coach | Tus kws qhia AI |
 | `home.tile.star` | 65/20 questions | Cov lus nug rau 65/20 |
+| `study.lib.title` | {count} questions | {count} lo lus nug |
+| `study.lib.version` | Civics test {year} | Kev xeem txog pej xeem {year} |
+| `study.lib.start` | Study from question 1 | Kawm pib ntawm lo lus nug 1 |
+| `study.lib.filter.all` | All {count} | Tag nrho {count} |
+| `study.lib.filter.pictures` | With pictures | Muaj duab |
+| `study.lib.more` | Show more questions | Qhia ntxiv cov lus nug |
+| `study.lib.back` | {count} questions | {count} lo lus nug |
+| `study.lib.cardName` | Question {n}: {text} | Lo lus nug {n}: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

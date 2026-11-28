@@ -40,6 +40,8 @@ export interface StudyOpen {
   version: CivicsTestVersion;
   specialOnly?: boolean;
   goTo?: boolean;
+  /** Open this question at once (a "question to review" in a report). */
+  questionId?: string;
 }
 
 /** One question for the "random question" tile: the English question and its official answers. */

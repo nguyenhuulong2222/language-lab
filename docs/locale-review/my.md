@@ -60,6 +60,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `report.line.civics.stoppedIncorrect` | The practice test stopped after {incorrect} incorrect answers, before the practice passing score of {score} was reached. | လေ့ကျင့်ခန်းအောင်မှတ် {score} ကို မရောက်မီ အဖြေမှား {incorrect} ခုပြီးနောက် လေ့ကျင့်စာမေးပွဲ ရပ်သွားသည်။ |
 | `report.line.civics.notReached` | The practice passing score is {score} correct answers, and it was not reached. | လေ့ကျင့်ခန်းအောင်မှတ်မှာ အဖြေမှန် {score} ခု ဖြစ်ပြီး မရောက်ခဲ့ပါ။ |
 | `home.exceptions.timing` | USCIS counts the age and the years as a permanent resident on the day the N-400 is filed. | USCIS သည် အသက်နှင့် အမြဲတမ်းနေထိုင်သူ နှစ်များကို N-400 တင်သည့်နေ့တွင် ရေတွက်သည်။ |
+| `study.lib.lead` | Official USCIS answers, with pictures | USCIS ၏ တရားဝင်အဖြေများ၊ ပုံများနှင့် |
 
 ## 3. All other lines
 
@@ -282,12 +283,10 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | ဘာသာစကား ရွေးပါ |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | နောက်ထပ်ဘာသာစကားများကို စစ်ဆေးနေဆဲဖြစ်ပါသည်။ လူတစ်ဦးက စစ်ဆေးပြီးနောက် ဤနေရာတွင် ပေါ်လာပါမည်။ |
 | `home.study.title` | Study | လေ့လာရန် |
-| `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | နိုင်ငံသားဗဟုသုတမေးခွန်းများကို တစ်ခုချင်း ကြည့်ပါ။ တစ်ခုစီတွင် တရားဝင်အဖြေများ ပြသည်။ အမှတ်မပေးပါ၊ ဘာမျှ မသိမ်းပါ။ |
 | `study.version.legend` | Which civics test do you want to study? | နိုင်ငံသားဗဟုသုတစာမေးပွဲ ဘယ်ဟာကို လေ့လာချင်ပါသလဲ။ |
 | `study.version.2008` | 2008 civics test | ၂၀၀၈ ခုနှစ် နိုင်ငံသားဗဟုသုတစာမေးပွဲ |
 | `study.version.2025` | 2025 civics test | ၂၀၂၅ ခုနှစ် နိုင်ငံသားဗဟုသုတစာမေးပွဲ |
 | `study.prev` | Previous question | ယခင်မေးခွန်း |
-| `study.change` | Choose another test | အခြားစာမေးပွဲကို ရွေးပါ |
 | `footer.credits` | Picture credits | ပုံများ၏ ရင်းမြစ် |
 | `credits.title` | Picture credits | ပုံများ၏ ရင်းမြစ် |
 | `credits.back` | Back to the practice | လေ့ကျင့်မှုသို့ ပြန်သွားရန် |
@@ -318,7 +317,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `compare.note.shortAdded` | You added the short word “{said}”. This still counts. | သင်က စကားလုံးတို “{said}” ကို ထပ်ထည့်ခဲ့သည်။ ၎င်းကို ဆက်လက်ရေတွက်သည်။ |
 | `compare.honest.heard` | This result uses the words your phone or computer heard. If it heard you wrong, try again or type your answer. | ဤရလဒ်သည် သင့်ဖုန်း သို့မဟုတ် ကွန်ပျူတာ ကြားသော စကားလုံးများကို အသုံးပြုသည်။ မှားကြားလျှင် ထပ်စမ်းပါ သို့မဟုတ် အဖြေကို ရိုက်ထည့်ပါ။ |
 | `compare.honest.typed` | This result is based on the words you typed. | ဤရလဒ်သည် သင်ရိုက်ထည့်ခဲ့သော စကားလုံးများအပေါ် အခြေခံသည်။ |
-| `study.special.label` | Only the questions for 65/20 (marked with a star) | 65/20 အတွက် မေးခွန်းများသာ (ကြယ်ပွင့်ပါသည်) |
 | `report.line.civics.none` | No civics questions were scored. | အမှတ်ပေးခံရသော နိုင်ငံသားဗဟုသုတမေးခွန်း မရှိပါ။ |
 | `report.line.civics.correct` | Civics questions answered correctly: {correct} of {scored}. | မှန်ကန်စွာ ဖြေခဲ့သော နိုင်ငံသားဗဟုသုတမေးခွန်း- {scored} ခုထဲမှ {correct} ခု။ |
 | `report.line.civics.unscored` | No score for these, because the answer changes over time or we cannot check it: {names}. They do not count as right or wrong. | အဖြေ အချိန်နှင့်အမျှ ပြောင်းလဲသောကြောင့် သို့မဟုတ် မစစ်ဆေးနိုင်သောကြောင့် အမှတ်မပေးပါ: {names}။ မှန် သို့မဟုတ် မှား ဟု မရေတွက်ပါ။ |
@@ -410,10 +408,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.mode.test` | Test myself | ကိုယ့်ကိုယ်ကို စစ်ဆေးရန် |
 | `study.check` | Check | စစ်ဆေးရန် |
 | `study.tryAgain` | Try again | ထပ်စမ်းကြည့်ရန် |
-| `study.list.open` | Question list | မေးခွန်းစာရင်း |
 | `study.list.search` | Find a question | မေးခွန်း ရှာရန် |
 | `study.list.none` | No question matches | ကိုက်ညီသော မေးခွန်း မရှိပါ |
-| `study.list.close` | Close | ပိတ်ရန် |
 | `study.go.label` | Go to question number | မေးခွန်း နံပါတ်သို့ သွားရန် |
 | `study.go.submit` | Go | သွားရန် |
 | `study.go.invalid` | Type a number from 1 to {total}. | 1 မှ {total} အထိ နံပါတ်တစ်ခု ရိုက်ထည့်ပါ။ |
@@ -423,6 +419,14 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.goTo` | Go to # | နံပါတ်သို့ သွားရန် |
 | `home.tile.coach` | AI coach | AI နည်းပြ |
 | `home.tile.star` | 65/20 questions | 65/20 အတွက် မေးခွန်းများ |
+| `study.lib.title` | {count} questions | မေးခွန်း {count} ခု |
+| `study.lib.version` | Civics test {year} | {year} နိုင်ငံသားပညာ စာမေးပွဲ |
+| `study.lib.start` | Study from question 1 | မေးခွန်း 1 မှ စ၍ လေ့လာရန် |
+| `study.lib.filter.all` | All {count} | အားလုံး {count} |
+| `study.lib.filter.pictures` | With pictures | ပုံပါသည် |
+| `study.lib.more` | Show more questions | မေးခွန်းများ ထပ်ပြရန် |
+| `study.lib.back` | {count} questions | မေးခွန်း {count} ခု |
+| `study.lib.cardName` | Question {n}: {text} | မေးခွန်း {n}: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

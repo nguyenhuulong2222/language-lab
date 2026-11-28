@@ -162,25 +162,30 @@ describe("reading and writing", () => {
   });
 });
 
+/** The Study library's 65/20 chip (one chip pressed at a time). */
+const starChip = () => screen.getByRole("button", { name: (n) => n.includes(EN["home.tile.star"]) });
+const libraryCards = () => document.querySelectorAll(".study-card").length;
 describe("Study first and 65/20", () => {
   it("Study first pages forward and back", async () => {
     app();
     fireEvent.click(button(EN["home.study.title"]));
     fireEvent.click(await findButton(EN["study.version.2008"]));
-    await screen.findByText(/^Question 1 of \d+$/);
+    fireEvent.click(await findButton(EN["study.lib.start"]));
+    await screen.findByText("Question 1");
     const first = prompt();
     fireEvent.click(button(EN["civics.next"]));
     await waitFor(() => expect(prompt()).not.toBe(first));
-    expect(document.body.textContent).toContain("Question 2 of");
-    fireEvent.click(button(EN["study.prev"]));
+    expect(document.body.textContent).toContain("Question 2");
+    fireEvent.click(screen.getByRole("button", { name: EN["study.prev"] }));
     await waitFor(() => expect(prompt()).toBe(first));
   });
   it("Study first with only the 65/20 questions", async () => {
     app();
     fireEvent.click(button(EN["home.study.title"]));
-    fireEvent.click(await screen.findByLabelText(EN["study.special.label"]));
-    fireEvent.click(button(EN["study.version.2025"]));
-    expect(await screen.findByText("Question 1 of 16")).toBeTruthy();
+    await findButton(EN["study.lib.start"]);
+    fireEvent.click(starChip());
+    expect(starChip().getAttribute("aria-pressed")).toBe("true");
+    await waitFor(() => expect(libraryCards()).toBe(16));
     expect(document.body.textContent).toContain("4 of the 20 questions have answers that change");
   });
   it("65/20 setup: choosing 65/20 on Home ticks the choice; the civics part asks 10 questions", async () => {
@@ -444,7 +449,8 @@ describe("the new Home: Who, then What (Q3)", () => {
     expect(document.querySelectorAll(".action-card__meta").length).toBeGreaterThanOrEqual(2);
     expect(document.body.textContent).toContain("Not required for 65/20");
     fireEvent.click(button(EN["home.study.title"]));
-    expect(screen.getByLabelText<HTMLInputElement>(EN["study.special.label"]).checked).toBe(true);
+    await findButton(EN["study.lib.start"]);
+    expect(starChip().getAttribute("aria-pressed")).toBe("true");
   });
   it("65/20 then Practice test: setup has 65/20 ticked, so it is not asked twice", async () => {
     app();
@@ -471,11 +477,11 @@ describe("Who is practicing: four choices (E2)", () => {
       pick(value);
       expect(document.body.textContent).toContain(`Not required for ${value}`);
       fireEvent.click(button(EN["home.study.title"]));
-      expect(screen.getByLabelText<HTMLInputElement>(EN["study.special.label"]).checked).toBe(false);
+      await findButton(EN["study.lib.start"]);
+      expect(starChip().getAttribute("aria-pressed")).toBe("false");
       expect(document.body.textContent).toContain(EN["study.exempt.note"]);
-      fireEvent.click(button(EN["study.version.2025"]));
-      expect(await screen.findByText(/^Question 1 of (\d+)$/)).toBeTruthy();
-      expect(document.body.textContent).not.toMatch(/Question 1 of 16\b/);
+      // The full bank: more than the 16 starred static questions.
+      expect(libraryCards()).toBeGreaterThan(16);
       view.unmount();
     }
   });
@@ -483,9 +489,9 @@ describe("Who is practicing: four choices (E2)", () => {
     app();
     pick("65/20");
     fireEvent.click(button(EN["home.study.title"]));
-    expect(screen.getByLabelText<HTMLInputElement>(EN["study.special.label"]).checked).toBe(true);
-    fireEvent.click(button(EN["study.version.2025"]));
-    expect(await screen.findByText("Question 1 of 16")).toBeTruthy();
+    await findButton(EN["study.lib.start"]);
+    expect(starChip().getAttribute("aria-pressed")).toBe("true");
+    expect(libraryCards()).toBe(16);
     // The interpreter is said once, by the 65/20 line, not twice.
     expect(document.body.textContent).not.toContain(EN["study.exempt.note"]);
     expect(document.body.textContent).toContain(EN["special.englishExempt"]);

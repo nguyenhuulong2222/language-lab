@@ -147,6 +147,7 @@ describe("one officer for a whole practice", () => {
     const { speaker, seed } = app([b]);
     fireEvent.click(button(EN["home.study.title"]));
     fireEvent.click(await findButton(EN["study.version.2008"]));
+    fireEvent.click(await findButton(EN["study.lib.start"]));
     expect(seed).toHaveBeenCalledTimes(1);
     expect(await playAgain(speaker)).toBe("officer-b");
     fireEvent.click(button(EN["civics.next"]));
