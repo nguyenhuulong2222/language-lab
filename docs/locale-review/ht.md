@@ -337,7 +337,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `coach.kind.streetAddress` | a street address | yon adrès lari |
 | `coach.kind.zipCode` | a ZIP code with a state | yon kòd ZIP ak yon eta |
 | `coach.notice.limits` | The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name. | Verifikasyon an chèche adrès ak kòd ZIP tou, men li pa ka jwenn non. Pa di ni tape non yon vrè moun. |
-| `home.textSizeHint` | Text too small? Tap Text size at the top. | Tèks la twò piti? Tape Gwosè tèks anwo a. |
 | `audio.playing` | Playing… | Ap jwe… |
 | `audio.playSentence` | Play the sentence | Koute fraz la |
 | `voice.gotIt` | Got it. Tap to speak again | Nou tande w. Touche pou pale ankò |
@@ -423,3 +422,4 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.random` | Random question | Kesyon o aza |
 | `home.tile.goTo` | Go to # | Ale nan # |
 | `home.tile.coach` | AI coach | Antrenè AI |
+| `home.tile.star` | 65/20 questions | Kesyon pou 65/20 |

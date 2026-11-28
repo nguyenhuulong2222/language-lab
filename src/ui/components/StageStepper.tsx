@@ -10,6 +10,7 @@
  * shows the full numbered stepper. Exactly one is in the accessibility tree per
  * breakpoint.
  */
+import { FormNumbers } from "./FormNumbers";
 import type { SessionStage } from "../../contracts";
 import type { StageMeta } from "../stages";
 import { CheckIcon } from "./icons";
@@ -51,7 +52,7 @@ export function StageStepper({ stages, currentStage }: StageStepperProps) {
         {/* Condensed view (mobile) */}
         {/* One plain line: "Step 3 of 6: Reading". It wraps on a narrow screen instead of shrinking. */}
         <p className="stepper__condensed">
-          {t("stepper.count", { current: currentIndex + 1, total: stages.length, name: t(stages[currentIndex]!.labelKey) })}
+          <FormNumbers text={t("stepper.count", { current: currentIndex + 1, total: stages.length, name: t(stages[currentIndex]!.labelKey) })} />
         </p>
         <div
           className="stepper__bar"
@@ -84,7 +85,9 @@ export function StageStepper({ stages, currentStage }: StageStepperProps) {
                     i + 1
                   )}
                 </span>
-                <span className="stepper__step-label">{t(meta.shortKey)}</span>
+                <span className="stepper__step-label">
+                  <FormNumbers text={t(meta.shortKey)} />
+                </span>
                 <span className="ll-sr-only">{t(STATUS_WORD[status])}</span>
               </span>
               <span

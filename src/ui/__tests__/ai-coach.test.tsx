@@ -3,7 +3,7 @@
  * transport is a spy: no test calls /api/coach for real, and none calls Anthropic.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { renderToString } from "react-dom/server";
+import { renderToString } from "./render-text";
 import { createAiCoachSession, COACH_ENDPOINT, type CoachTransport } from "../coach/ai-coach-client";
 import { createAiN400Coach } from "../coach/ai-n400-coach";
 import { initialCoachEntry, nextCoachEntry } from "../coach/coach-entry";

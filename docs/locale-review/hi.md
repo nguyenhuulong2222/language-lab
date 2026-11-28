@@ -337,7 +337,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `coach.kind.streetAddress` | a street address | एक गली का पता |
 | `coach.kind.zipCode` | a ZIP code with a state | राज्य के साथ एक ZIP कोड |
 | `coach.notice.limits` | The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name. | यह जाँच गली के पते और ZIP कोड भी खोजती है, लेकिन नाम नहीं खोज सकती। किसी असली व्यक्ति का नाम न बोलें और न टाइप करें। |
-| `home.textSizeHint` | Text too small? Tap Text size at the top. | अक्षर बहुत छोटे हैं? ऊपर अक्षर का आकार पर टैप करें। |
 | `audio.playing` | Playing… | चल रहा है… |
 | `audio.playSentence` | Play the sentence | वाक्य सुनें |
 | `voice.gotIt` | Got it. Tap to speak again | सुन लिया। फिर से बोलने के लिए छुएँ |
@@ -423,3 +422,4 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.random` | Random question | कोई भी प्रश्न |
 | `home.tile.goTo` | Go to # | क्रमांक पर जाएँ |
 | `home.tile.coach` | AI coach | AI कोच |
+| `home.tile.star` | 65/20 questions | 65/20 के प्रश्न |

@@ -2,7 +2,7 @@
  * Home, the stepper of each session, and the report of a single part, rendered on the server.
  */
 import { describe, expect, it, vi } from "vitest";
-import { renderToString } from "react-dom/server";
+import { renderToString } from "./render-text";
 import { loadAnswerKey } from "../../engine/civics-answer-key";
 import {
   createDefaultPracticeEnv,

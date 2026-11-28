@@ -318,7 +318,6 @@
   "coach.kind.streetAddress": "ib qho chaw nyob ntawm txoj kev",
   "coach.kind.zipCode": "ib tus ZIP code nrog lub xeev",
   "coach.notice.limits": "Qhov kuaj no kuj nrhiav chaw nyob thiab ZIP code, tab sis nws nrhiav tsis tau npe. Tsis txhob hais los yog ntaus ib tus neeg tiag tiag lub npe.",
-  "home.textSizeHint": "Cov ntawv me dhau? Kov Qhov loj ntawm cov ntawv nyob saum toj.",
   "audio.playing": "Tab tom tso suab…",
   "audio.playSentence": "Mloog kab lus",
   "voice.gotIt": "Tau lawm. Nias los hais dua",
@@ -404,5 +403,6 @@
   "home.tile.seeAll": "Saib tag nrho",
   "home.tile.random": "Lo lus nug random",
   "home.tile.goTo": "Mus rau tus lej",
-  "home.tile.coach": "Tus kws qhia AI"
+  "home.tile.coach": "Tus kws qhia AI",
+  "home.tile.star": "Cov lus nug rau 65/20"
 }

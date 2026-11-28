@@ -318,7 +318,6 @@
   "coach.kind.streetAddress": "una dirección",
   "coach.kind.zipCode": "un código postal con un estado",
   "coach.notice.limits": "La revisión también busca direcciones y códigos postales, pero no puede encontrar nombres. No diga ni escriba el nombre de una persona real.",
-  "home.textSizeHint": "¿La letra es muy pequeña? Toque Tamaño del texto arriba.",
   "audio.playing": "Reproduciendo…",
   "audio.playSentence": "Escuchar la oración",
   "voice.gotIt": "Listo. Toque para hablar otra vez",
@@ -404,5 +403,6 @@
   "home.tile.seeAll": "Ver todas",
   "home.tile.random": "Pregunta al azar",
   "home.tile.goTo": "Ir al n.º",
-  "home.tile.coach": "Entrenador IA"
+  "home.tile.coach": "Entrenador IA",
+  "home.tile.star": "Preguntas para 65/20"
 }

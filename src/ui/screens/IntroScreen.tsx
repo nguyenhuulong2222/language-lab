@@ -20,6 +20,7 @@ import { formatDate } from "../format";
 import type { CivicsPracticeRules } from "../../engine/test-rules-loader";
 import { EXCEPTIONS_URL, SpecialConsiderationNote } from "../components/SpecialConsiderationNote";
 import { openSettingsPanel } from "../components/Header";
+import { FormNumbers } from "../components/FormNumbers";
 import { useSettings, type OfficerVoiceChoice } from "../settings";
 import "../components/Screen.css";
 import "./IntroScreen.css";
@@ -186,7 +187,9 @@ export function IntroScreen({ profiles, boundaryDate, needs, onStart, exceptions
 
         {needs.filing && (
           <fieldset className="choices">
-            <legend className="choices__legend">{t("intro.filed.legend")}</legend>
+            <legend className="choices__legend">
+              <FormNumbers text={t("intro.filed.legend")} />
+            </legend>
             <p className="note"><LegalText messageKey="intro.filed.help" /></p>
             {(["before", "on_or_after"] as const).map((choice) => (
               <label key={choice} className="choice">

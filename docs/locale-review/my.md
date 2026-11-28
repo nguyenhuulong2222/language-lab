@@ -337,7 +337,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `coach.kind.streetAddress` | a street address | လမ်းလိပ်စာ |
 | `coach.kind.zipCode` | a ZIP code with a state | ပြည်နယ်အမည်ပါသော ZIP ကုဒ် |
 | `coach.notice.limits` | The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name. | ဤစစ်ဆေးမှုသည် လမ်းလိပ်စာနှင့် ZIP ကုဒ်များကိုလည်း ရှာသော်လည်း အမည်များကို မရှာနိုင်ပါ။ လူအစစ်တစ်ဦး၏ အမည်ကို မပြော၊ မရိုက်ပါနှင့်။ |
-| `home.textSizeHint` | Text too small? Tap Text size at the top. | စာလုံး အရမ်းသေးနေပါသလား။ အပေါ်ရှိ စာလုံးအရွယ်အစား ကို နှိပ်ပါ။ |
 | `audio.playing` | Playing… | ဖွင့်နေသည်… |
 | `audio.playSentence` | Play the sentence | ဝါကျကို နားထောင်ရန် |
 | `voice.gotIt` | Got it. Tap to speak again | ကြားပြီးပါပြီ။ ထပ်ပြောရန် နှိပ်ပါ |
@@ -423,6 +422,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.random` | Random question | ကျပန်းမေးခွန်း |
 | `home.tile.goTo` | Go to # | နံပါတ်သို့ သွားရန် |
 | `home.tile.coach` | AI coach | AI နည်းပြ |
+| `home.tile.star` | 65/20 questions | 65/20 အတွက် မေးခွန်းများ |
 
 ## Lines marked ⚠ (meaning differs a little)
 

@@ -311,7 +311,6 @@
   "coach.kind.streetAddress": "a street address",
   "coach.kind.zipCode": "a ZIP code with a state",
   "coach.notice.limits": "The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name.",
-  "home.textSizeHint": "Text too small? Tap Text size at the top.",
   "audio.playing": "Playing…",
   "audio.playSentence": "Play the sentence",
   "voice.gotIt": "Got it. Tap to speak again",
@@ -397,5 +396,6 @@
   "home.tile.seeAll": "See all",
   "home.tile.random": "Random question",
   "home.tile.goTo": "Go to #",
-  "home.tile.coach": "AI coach"
+  "home.tile.coach": "AI coach",
+  "home.tile.star": "65/20 questions"
 }

@@ -337,7 +337,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `coach.kind.streetAddress` | a street address | ທີ່ຢູ່ຖະໜົນ |
 | `coach.kind.zipCode` | a ZIP code with a state | ລະຫັດໄປສະນີ ZIP ພ້ອມຊື່ລັດ |
 | `coach.notice.limits` | The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name. | ການກວດນີ້ຍັງຊອກຫາທີ່ຢູ່ ແລະ ລະຫັດ ZIP, ແຕ່ຊອກຫາຊື່ບໍ່ໄດ້. ຢ່າເວົ້າ ຫຼື ພິມຊື່ຂອງຄົນແທ້. |
-| `home.textSizeHint` | Text too small? Tap Text size at the top. | ຕົວໜັງສືນ້ອຍເກີນໄປບໍ? ແຕະ ຂະໜາດຕົວໜັງສື ຢູ່ທາງເທິງ. |
 | `audio.playing` | Playing… | ກຳລັງຫຼິ້ນ… |
 | `audio.playSentence` | Play the sentence | ຟັງປະໂຫຍກ |
 | `voice.gotIt` | Got it. Tap to speak again | ໄດ້ຍິນແລ້ວ. ແຕະເພື່ອເວົ້າອີກ |
@@ -423,6 +422,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.random` | Random question | ຄຳຖາມສຸ່ມ |
 | `home.tile.goTo` | Go to # | ໄປທີ່ຂໍ້ |
 | `home.tile.coach` | AI coach | ຄູຝຶກ AI |
+| `home.tile.star` | 65/20 questions | ຄຳຖາມສຳລັບ 65/20 |
 
 ## Lines marked ⚠ (meaning differs a little)
 

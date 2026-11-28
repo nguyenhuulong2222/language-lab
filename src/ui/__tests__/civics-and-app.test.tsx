@@ -3,7 +3,7 @@
  * real engine on the real answer keys (development mode). Fictional profiles only.
  */
 import { describe, it, expect, vi } from "vitest";
-import { renderToString } from "react-dom/server";
+import { renderToString } from "./render-text";
 import { CivicsScreen } from "../screens/CivicsScreen";
 import { PracticeApp, Screen } from "../PracticeApp";
 import { createScriptedN400Coach } from "../../engine/n400-coach";

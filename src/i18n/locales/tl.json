@@ -318,7 +318,6 @@
   "coach.kind.streetAddress": "isang address ng kalye",
   "coach.kind.zipCode": "isang ZIP code na may estado",
   "coach.notice.limits": "Hinahanap din ng pagsusuri ang mga address at ZIP code, pero hindi nito mahahanap ang mga pangalan. Huwag sabihin o i-type ang pangalan ng totoong tao.",
-  "home.textSizeHint": "Masyadong maliit ang teksto? I-tap ang Laki ng teksto sa itaas.",
   "audio.playing": "Nagpe-play…",
   "audio.playSentence": "Pakinggan ang pangungusap",
   "voice.gotIt": "Nakuha. I-tap para magsalita ulit",
@@ -404,5 +403,6 @@
   "home.tile.seeAll": "Tingnan lahat",
   "home.tile.random": "Random na tanong",
   "home.tile.goTo": "Pumunta sa #",
-  "home.tile.coach": "Coach na AI"
+  "home.tile.coach": "Coach na AI",
+  "home.tile.star": "Mga tanong para sa 65/20"
 }

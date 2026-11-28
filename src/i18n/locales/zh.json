@@ -318,7 +318,6 @@
   "coach.kind.streetAddress": "一個街道地址",
   "coach.kind.zipCode": "一個附有州名的郵遞區號",
   "coach.notice.limits": "這項檢查也會找街道地址和郵遞區號，但無法找出姓名。請不要說出或輸入真實人物的姓名。",
-  "home.textSizeHint": "字太小嗎？請點選上方的「文字大小」。",
   "audio.playing": "正在播放…",
   "audio.playSentence": "播放句子",
   "voice.gotIt": "收到了。點一下再說一次",
@@ -404,5 +403,6 @@
   "home.tile.seeAll": "查看全部",
   "home.tile.random": "隨機問題",
   "home.tile.goTo": "前往第幾題",
-  "home.tile.coach": "AI 教練"
+  "home.tile.coach": "AI 教練",
+  "home.tile.star": "65/20 的問題"
 }
