@@ -79,7 +79,7 @@ const closeButton = () => dialog().querySelector<HTMLButtonElement>(".picture-di
 /** Wait until the picture's history entry has been taken away again (history.back() lands in a later task). */
 const settle = () =>
   waitFor(() => {
-    expect(window.history.state).not.toHaveProperty("languageLabPicture");
+    expect((window.history.state as Record<string, unknown> | null)?.["languageLabPicture"]).toBeUndefined();
   });
 
 describe.each(CASES)("$name", ({ ui, src, alt, caption, credit }) => {

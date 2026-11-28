@@ -55,7 +55,7 @@ const rows = () => [...list().querySelectorAll<HTMLButtonElement>(".study-list__
 /** Wait until the list's history entry has been taken away again (history.back() lands in a later task). */
 const settle = () =>
   waitFor(() => {
-    expect(window.history.state).not.toHaveProperty("languageLabStudyList");
+    expect((window.history.state as Record<string, unknown> | null)?.["languageLabStudyList"]).toBeUndefined();
   });
 /** Filled buttons in the page, outside a closed dialog. */
 const primaries = () => [...document.querySelectorAll(".btn--primary")].filter((el) => el.closest("dialog:not([open])") === null);
