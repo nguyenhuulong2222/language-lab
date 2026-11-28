@@ -1,33 +1,39 @@
 /**
- * Language Lab — Design tokens (formN400 style, light only)
- * Source of truth: .kiro/steering/design-system.md; token map and contrast table in
- * docs/ui/formn400-style.md. The colours and fonts match formN400.org, the owner's separate site, so
- * the two look alike at lab.formn400.org. Re-implemented here; nothing was copied.
+ * Language Lab — Design tokens ("D + E" redesign 2026-11-28, light only)
+ * Reference: docs/design/redesign-2026-11-28/final/Tokens.dc.html (visual reference only).
+ * The navy, red and text colours stay those of formN400.org (earlier map: docs/ui/formn400-style.md).
  * Contrast (src/ui/__tests__/contrast.test.ts): body and small text 7:1 or more; large text, icons
  * and control edges as noted.
  */
 :root {
   color-scheme: light;
   /* ---- Colour ---- */
-  --bg: #f7f8fc; /* page */
+  --bg: #eef1f7; /* page */
   --surface: #ffffff; /* cards, header, inputs */
-  --surface-2: #eef1f9; /* a light navy tint: selected cards, wells */
-  --ink: #0d1f3c; /* text: 15.5:1 on --bg */
-  --ink-2: #334166; /* secondary and small text: 9.5:1 on --bg; control edges */
-  --ink-3: #5d6b87; /* muted: 5.0:1 on --bg, so large text and icons only (4.5:1), never small text */
+  --surface-2: #f0f3fa; /* secondary buttons, inputs, wells */
+  --ink: #0d1f3c; /* text: 14.5:1 on --bg */
+  --ink-2: #334166; /* secondary and small text: 8.9:1 on --bg; control edges */
+  --ink-3: #5d6b87; /* muted: large text and icons only (4.5:1), never small text */
   --accent: #0d2052; /* navy: headings, links, primary buttons, selected frames */
   --accent-mid: #1a3478; /* navy, hover of the primary button */
   --accent-light: #2a4a9e; /* the focus ring */
-  --red: #b22234; /* bold uppercase labels, icons and the recording button only (6.2:1 on --bg) */
+  --red: #b22234; /* the microphone and bold labels of 18.7px or more only (5.9:1 on --bg: large text) */
   --border: #dde2ef; /* hairlines and card frames (decorative; controls use --ink-2) */
   --on-accent: #ffffff; /* text on navy (15.6:1) and on red (6.6:1, large bold only) */
   /* Results: an icon and a word as well as the colour. Text inside stays --ink. */
-  --correct: #128040; /* 4.8:1 on --correct-bg: the large headline and the icon */
-  --correct-bg: #f0fdf4;
-  --correct-border: #bbf7d0;
-  --wrong: #ca1f1f; /* 5.4:1 on --wrong-bg: the large headline and the icon */
-  --wrong-bg: #fef2f2;
-  --wrong-border: #fecaca;
+  --correct: #0f3d24; /* 10.8:1 on --correct-bg */
+  --correct-bg: #e6f4ea;
+  --correct-border: #e6f4ea; /* no borders: the tint is the shape */
+  /* "Review this": warm orange, never a harsh red. */
+  --wrong: #7a3306; /* 8.2:1 on --wrong-bg */
+  --wrong-bg: #fff1e6;
+  --wrong-border: #fff1e6;
+  /* Tile tints (Home bento): text colour on its own tint, AAA. */
+  --pink: #6e1020; /* 10.5:1 on --pink-bg */
+  --pink-bg: #fdecee;
+  --blue: #13286b; /* 11.5:1 on --blue-bg */
+  --blue-bg: #e7ecfb;
+  --on-accent-2: #c9d3ee; /* small labels on navy (10.4:1) */
   /* The AI-translation notice: a light amber bar. */
   --notice-bg: #fdf6e3;
   --notice-border: #e9d8a6;
@@ -35,9 +41,9 @@
   --status-positive: var(--correct);
   --status-attention: var(--wrong);
   /* ---- Typography ---- */
-  /* Playfair Display for headings, Source Serif 4 for body (self-hosted, fonts.css). */
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* One family: Plus Jakarta Sans 500-800 (self-hosted, fonts.css); other scripts use system fonts (scripts.css). */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   /* Type scale. Root 18px at normal text size (base.css): every rem below grows with it. */
   --fs-display: 2.25rem; /* 40.5px */
   --fs-h1: 1.875rem; /* 33.75px */
@@ -67,13 +73,15 @@
   --space-8: 4rem; /* 64px */
   --space-9: 6rem; /* 96px */
   /* ---- Radius ---- */
-  --radius-sm: 6px;
-  --radius-md: 14px; /* cards, buttons, inputs */
-  --radius-lg: 14px;
-  --radius-pill: 999px;
+  --radius-sm: 12px; /* number badges */
+  --radius-md: 18px; /* buttons and inputs (16-20) */
+  --radius-lg: 28px; /* tiles */
+  --radius-pill: 999px; /* chips */
+  --grid-gap: 10px; /* the bento grid */
   /* ---- Elevation (navy-tinted, soft) ---- */
-  --shadow: 0 4px 24px rgba(13, 32, 82, 0.09);
-  --shadow-hover: 0 8px 32px rgba(13, 32, 82, 0.15);
+  /* No heavy shadows: tiles are flat white on the page colour. */
+  --shadow: none;
+  --shadow-hover: 0 2px 10px rgba(13, 32, 82, 0.08);
   --shadow-sm: var(--shadow);
   --shadow-md: var(--shadow);
   /* ---- Interaction ---- */
@@ -82,6 +90,9 @@
   --focus-offset: 3px;
   --focus-color: var(--accent-light);
   /* ---- Layout ---- */
-  --shell-max: 44rem;
-  --gutter: clamp(1rem, 5vw, 2.5rem);
+  --shell-max: 640px; /* one column, centred (Exam, Study, Settings, Report) */
+  --wide-max: 960px; /* Home bento at 720px and wider */
+  --gutter: clamp(0.875rem, 4vw, 1.5rem);
+  /* The pinned bottom action bar (white, rounded on top, above the home indicator). */
+  --bar-pad-bottom: max(28px, env(safe-area-inset-bottom));
 }

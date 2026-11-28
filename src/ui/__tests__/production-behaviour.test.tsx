@@ -58,9 +58,8 @@ describe("production build with the reviewed answer keys", () => {
   it("the home screen offers the full interview, Study first and civics, and no locked notice", () => {
     const html = renderToString(<PracticeApp engine={createPracticeEngine(productionEnv())} />);
     expect(html).toContain("Practice test");
-    expect(html).toContain("Answer out loud like the real interview.");
     expect(html).toContain(">Study<");
-    expect(html).toContain("Answer questions about U.S. history and government");
+    expect(html).toContain(">Civics<");
     expect(html).not.toContain("Right now you can practice");
   });
   for (const filedOn of ["before", "on_or_after"] as const) {

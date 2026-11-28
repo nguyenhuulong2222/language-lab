@@ -2,9 +2,11 @@
 .study-mode .choice {
   min-height: max(56px, 3.1111rem);
 }
+/* "Question list" and "Go to question number" share a row when they fit, and stack when not. */
 .study-nav {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: var(--space-3);
 }
 .study-nav__go {
@@ -101,4 +103,90 @@
 }
 .study-list__number {
   font-weight: 700;
+}
+
+/* ---- Redesign 2026-11-28 ---- */
+/* The question tile: the label, the question (26px, extra bold), Listen, and the picture. */
+.study-q {
+  gap: var(--space-3);
+}
+.study-q .progress-line.label-caps {
+  font-family: var(--font-body);
+  color: var(--red);
+}
+/* "See the answers" / "Test myself": a segmented control (two radio tiles in a tray). */
+fieldset.choices.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: 22px;
+  background: var(--border);
+}
+.segmented > .choices__legend {
+  grid-column: 1 / -1;
+  margin: 0 0 var(--space-2);
+  padding: var(--space-3) var(--space-3) 0;
+  font-size: var(--fs-h4);
+}
+.segmented .choice {
+  min-height: max(56px, 3.1111rem);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink-2);
+}
+.segmented .choice:has(input:checked) {
+  box-shadow: none;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 800;
+}
+@media (max-width: 360px) {
+  fieldset.choices.segmented {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  :root[data-text-size="extra-large"] fieldset.choices.segmented {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* The question list rows: a number badge and the English question, no frame. When the row is too
+   narrow for a long word beside the badge (320px, extra large text), the question goes under it. */
+.study-list__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  border-color: transparent;
+}
+.study-list__row > [lang="en"] {
+  flex: 1 1 9em;
+  min-width: 0;
+}
+.study-list__number {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-weight: 800;
+}
+.study-list__row[aria-current="true"] {
+  border-color: var(--accent);
+}
+/* Pass 1b: with a thumbnail, the number is plain bold text before the question. */
+.study-list__q {
+  flex: 1 1 9em;
+  min-width: 0;
+}
+.study-list__number--plain {
+  font-weight: 800;
+  color: var(--accent);
 }

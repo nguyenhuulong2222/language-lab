@@ -90,3 +90,46 @@
 .officer-choice + .officer-choice {
   margin-top: var(--space-2);
 }
+
+/* ---- Redesign 2026-11-28: each setting is a white tile ---- */
+.settings__section {
+  gap: var(--space-3);
+}
+/* A fieldset tile keeps the tile's padding (fieldset.choices has none); its legend, drawn on the top
+   edge, gets the same room above it. */
+fieldset.tile.settings__section {
+  padding: 0 var(--space-5) var(--space-5);
+}
+fieldset.tile.settings__section > legend {
+  padding: var(--space-5) 0 var(--space-2);
+}
+.settings__legend {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--accent);
+}
+/* Text size: three tiles; the chosen one is navy with white letters (and its radio mark). */
+.size-choice {
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+.size-choice:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: none;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.size-choice:has(input:checked) .choice__input {
+  accent-color: var(--on-accent);
+}
+/* Officers: the rotating choice across the top, then one tile per officer with its Listen button. */
+.settings__officers .officer-choice + .officer-choice {
+  margin-top: 0;
+}
+.settings__officers .choice {
+  background: var(--surface-2);
+}
+.settings__officers .officer-choice {
+  padding: 0;
+}

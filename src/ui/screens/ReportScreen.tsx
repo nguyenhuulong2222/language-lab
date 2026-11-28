@@ -14,6 +14,8 @@ import type { InterviewSession, StageSummary } from "../../contracts";
 import { Disclaimer } from "../components/Disclaimer";
 import { StatusBadge } from "../components/StatusBadge";
 import { ReviewIcon } from "../components/icons";
+import { QuestionThumb } from "../components/QuestionPicture";
+import type { PictureEntry } from "../../engine/question-images";
 import { STAGES, stageIndex } from "../stages";
 import { useLanguage, useT } from "../../i18n/react";
 import { formatProfileName, formatDate, formatDateTime } from "../format";
@@ -21,9 +23,11 @@ import "./ReportScreen.css";
 
 interface ReportScreenProps {
   session: InterviewSession;
+  /** The picture of the question with this English text, for its thumbnail in the review list. */
+  pictureForText?: (questionText: string) => PictureEntry | null;
 }
 
-export function ReportScreen({ session }: ReportScreenProps) {
+export function ReportScreen({ session, pictureForText = () => null }: ReportScreenProps) {
   const t = useT();
   const language = useLanguage();
   const report = session.finalReport;
@@ -35,12 +39,29 @@ export function ReportScreen({ session }: ReportScreenProps) {
 
   const passed = report.practiceResult === "practice_passed";
   const profileName = formatProfileName(session.fictionalProfileId);
+  // The big figure in the navy tile: this session's civics count, from its own summary line.
+  const civicsLine = report.stageSummaries
+    .find((s) => s.stage === "civics")
+    ?.summaryLines?.find((l) => l.key === "report.line.civics.correct" && l.params !== undefined);
+  const civicsFigure =
+    civicsLine?.params !== undefined && typeof civicsLine.params["correct"] === "number" && typeof civicsLine.params["scored"] === "number"
+      ? { correct: civicsLine.params["correct"], scored: civicsLine.params["scored"] }
+      : null;
   
 
   return (
     <article className="report">
       <header className="report__header">
         <p className="report__overline">{t("report.overline")}</p>
+        {civicsFigure !== null && (
+          <p className="report__figure">
+            <span aria-hidden="true">
+              {civicsFigure.correct}
+              <span className="report__figure-of">/{civicsFigure.scored}</span>
+            </span>
+            <span className="ll-sr-only">{t("report.line.civics.correct", civicsFigure)}</span>
+          </p>
+        )}
         <h1 className="report__title" tabIndex={-1}>
           {passed ? t("report.title.onTrack") : t("report.title.review")}
         </h1>
@@ -85,9 +106,11 @@ export function ReportScreen({ session }: ReportScreenProps) {
           <ul className="report__review-list">
             {report.overallReviewItems.map((item, index) => {
               const own = reviewItemKey(item);
+              // A question (English text): its thumbnail when it has a picture.
+              const picture = own === null ? pictureForText(item) : null;
               return (
                 <li key={index} className="report__review-item" {...(own === null ? { lang: "en" } : {})}>
-                  <ReviewIcon className="report__review-icon" />
+                  {picture !== null ? <QuestionThumb picture={picture} /> : <ReviewIcon className="report__review-icon" />}
                   <span className="report__review-text">{own === null ? item : t(own)}</span>
                 </li>
               );
@@ -135,7 +158,7 @@ function StageSummaryCard({ summary }: { summary: StageSummary }) {
   const meta = STAGES[stageIndex(summary.stage)];
   const hasReview = summary.reviewItems.length > 0;
   return (
-    <li className="stage-card">
+    <li className={hasReview ? "stage-card stage-card--review" : "stage-card stage-card--ok"}>
       <div className="stage-card__head">
         <h3 className="stage-card__title">{t(meta.labelKey)}</h3>
         <StatusBadge

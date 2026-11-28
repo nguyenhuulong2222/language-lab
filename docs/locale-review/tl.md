@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | Tingnan ang resulta |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | Makikita mo kung bilang ang sagot mo, at kung ano ang susunod na sanayin. |
 | `home.full.title` | Practice test | Pagsusulit na pampraktis |
-| `home.full.text` | Answer out loud like the real interview. | Sumagot nang malakas tulad ng totoong interview. |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | Magsanay sa N-400 interview kasama ang AI coach |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | Nagtatanong ang coach ng follow-up gaya ng maaaring itanong ng opisyal at nagbibigay ng tip sa iyong Ingles. Opsiyonal. |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | Pinapagana ng Claude (Anthropic) |
 | `home.parts.title` | Or practice one part | O sanayin ang isang bahagi |
 | `home.part.n400.title` | N-400 interview | Panayam tungkol sa N-400 |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | Sagutin ang mga tanong tungkol sa form na N-400. Walang iskor. |
 | `home.part.n400.badge` | AI | AI |
 | `home.part.reading.title` | Reading | Pagbasa |
-| `home.part.reading.text` | Read sentences out loud. | Basahin nang malakas ang mga pangungusap. |
 | `home.part.writing.title` | Writing | Pagsulat |
-| `home.part.writing.text` | Listen and type the sentence. | Making at i-type ang pangungusap. |
 | `home.part.civics.title` | Civics | Sibika (Civics) |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | Sagutin ang mga tanong tungkol sa kasaysayan at pamahalaan ng U.S. Sinusuri gamit ang mga opisyal na sagot. |
 | `setup.title` | Set up your practice | Ihanda ang inyong pagsasanay |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | Pumili ng isang sagot sa bawat grupo. Walang tanong dito tungkol sa iyo. |
 | `report.home` | Back to home | Bumalik sa simula |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Pumili ng wika |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | May mga karagdagang wika na sinusuri. Lalabas ang mga ito rito pagkatapos itong suriin ng isang tao. |
 | `home.study.title` | Study | Mag-aral |
-| `home.study.text` | See each question with its answers and a picture. No score. | Tingnan ang bawat tanong kasama ang mga sagot at larawan. Walang iskor. |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Tingnan ang mga tanong sa civics nang isa-isa. Ipinapakita ng bawat isa ang mga opisyal na sagot. Walang iniiskor o sine-save. |
 | `study.version.legend` | Which civics test do you want to study? | Aling civics test ang gusto ninyong pag-aralan? |
 | `study.version.2008` | 2008 civics test | Civics test ng 2008 |
@@ -364,13 +356,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | Napili |
 | `aiNotice.more` | More | Higit pa |
-| `home.who.title` | 1. Who is practicing? | 1. Sino ang nagsasanay? |
 | `home.who.most.title` | Most people | Karamihan ng tao |
 | `home.who.most.text` | The usual civics test rules. | Ang karaniwang patakaran ng pagsusulit sa sibika. |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | 65 taong gulang pataas, may green card nang 20 taon o higit pa (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | Walang pagsusulit sa Ingles. Mas kaunting tanong sa sibika: ang 20 na may bituin. |
 | `home.who.notSure` | Not sure? Choose Most people. | Hindi sigurado? Piliin ang Karamihan ng tao. |
-| `home.what.title` | 2. What do you want to do? | 2. Ano ang gusto mong gawin? |
 | `home.part.notRequired` | Not required for {exception} | Hindi kailangan para sa {exception} |
 | `home.go.start` | Start | Simulan |
 | `home.go.open` | Open | Buksan |
@@ -428,6 +418,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | Pumunta sa tanong bilang |
 | `study.go.submit` | Go | Pumunta |
 | `study.go.invalid` | Type a number from 1 to {total}. | Mag-type ng numero mula 1 hanggang {total}. |
+| `aiNotice.short` | App text translated by AI | Isinalin ng AI ang teksto ng app |
+| `home.tile.seeAll` | See all | Tingnan lahat |
+| `home.tile.random` | Random question | Random na tanong |
+| `home.tile.goTo` | Go to # | Pumunta sa # |
+| `home.tile.coach` | AI coach | Coach na AI |
 
 ## Lines marked ⚠ (meaning differs a little)
 

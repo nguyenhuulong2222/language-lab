@@ -5,6 +5,8 @@
  */
 import { LegalText } from "../components/LegalText";
 import type { PartReport, PracticePart } from "../../engine/part-report";
+import type { PictureEntry } from "../../engine/question-images";
+import { ReviewRow } from "../components/ReviewRow";
 import type { MessageKey } from "../../i18n";
 import { useLanguage, useT } from "../../i18n/react";
 import { Disclaimer } from "../components/Disclaimer";
@@ -22,17 +24,26 @@ const TITLE: Record<PracticePart, MessageKey> = {
   civics: "partReport.title.civics",
 };
 
-export function PartReportScreen({ report, onHome }: { report: PartReport; onHome: () => void }) {
+export function PartReportScreen({
+  report,
+  onHome,
+  pictureForText = () => null,
+}: {
+  report: PartReport;
+  onHome: () => void;
+  /** The picture of the question with this English text, for its thumbnail in the review list. */
+  pictureForText?: (questionText: string) => PictureEntry | null;
+}) {
   const t = useT();
   const language = useLanguage();
   return (
     <div className="screen">
       <TakeHeader stage="report" title={t(TITLE[report.part])} lead={<LegalText messageKey="partReport.scope" />} />
       <div className="screen__body">
-        <PartBody report={report} />
+        <PartBody report={report} pictureForText={pictureForText} />
         <Disclaimer variant="prominent" id="part-report-disclaimer" messageKey="disclaimer.report" />
         <p className="progress-line">{t("report.generated", { datetime: formatDateTime(report.generatedAt, language) })}</p>
-        <div className="btn-row">
+        <div className="action-bar">
           <button type="button" className="btn btn--primary" onClick={onHome}>
             {t("report.home")}
           </button>
@@ -53,7 +64,7 @@ function ResultHeadline({ passed }: { passed: boolean }) {
     </h2>
   );
 }
-function PartBody({ report }: { report: PartReport }) {
+function PartBody({ report, pictureForText }: { report: PartReport; pictureForText: (questionText: string) => PictureEntry | null }) {
   const t = useT();
 
   if (report.part === "n400_interview") {
@@ -98,9 +109,9 @@ function PartBody({ report }: { report: PartReport }) {
         {report.reviewItems.length > 0 && (
           <section className="panel">
             <h2 className="panel__title">{t("partReport.review")}</h2>
-            <ul className="answer-list" lang="en">
+            <ul className="review-rows" lang="en">
               {report.reviewItems.map((item, i) => (
-                <li key={i}>{item}</li>
+                <ReviewRow key={i} text={item} picture={pictureForText(item)} />
               ))}
             </ul>
           </section>

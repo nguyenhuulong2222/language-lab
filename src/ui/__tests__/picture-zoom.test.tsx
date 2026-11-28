@@ -76,7 +76,11 @@ const opener = () => screen.getByRole("button", { name: EN["picture.zoom.label"]
 const dialog = () => document.querySelector<HTMLDialogElement>("dialog.picture-dialog")!;
 const closeButton = () => dialog().querySelector<HTMLButtonElement>(".picture-dialog__close")!;
 /** Wait for the popstate of a history.back() (it comes in a later task). */
-const settle = () => new Promise((resolve) => setTimeout(resolve, 30));
+/** Wait until the picture's history entry has been taken away again (history.back() lands in a later task). */
+const settle = () =>
+  waitFor(() => {
+    expect((window.history.state as Record<string, unknown> | null)?.["languageLabPicture"]).toBeUndefined();
+  });
 
 describe.each(CASES)("$name", ({ ui, src, alt, caption, credit }) => {
   it("is a button with the label, a magnifier and the visible hint; the dialog is closed", () => {

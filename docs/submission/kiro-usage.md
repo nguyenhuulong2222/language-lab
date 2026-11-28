@@ -135,3 +135,5 @@ node:sqlite binds numbered parameters only from 22.20; Node was pinned in `.node
 - The owner merged through pull requests (#1 to #8).
 - Logs: `docs/kiro-log.md` (what was built), `docs/decisions-log.md` (why, sections A to O),
   `docs/contract-requests.md`.
+
+UI layout reference mockups were made with Claude (Anthropic) design tool; all app code was written in Kiro.

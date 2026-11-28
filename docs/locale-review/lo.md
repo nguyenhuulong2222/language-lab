@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | ເບິ່ງຜົນ |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | ທ່ານຈະເຫັນວ່າຄຳຕອບນັບໄດ້ບໍ່ ແລະ ຄວນຝຶກຫຍັງຕໍ່. |
 | `home.full.title` | Practice test | ສອບຈຳລອງ |
-| `home.full.text` | Answer out loud like the real interview. | ຕອບອອກສຽງຄືການສຳພາດແທ້. |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | ຝຶກສຳພາດ N-400 ກັບໂຄ້ດ AI |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | ໂຄ້ດຖາມຄຳຖາມຕໍ່ເນື່ອງແບບທີ່ເຈົ້າໜ້າທີ່ອາດຖາມ ແລະ ໃຫ້ຄຳແນະນຳກ່ຽວກັບພາສາອັງກິດຂອງທ່ານ. ບໍ່ບັງຄັບ. |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | ຂັບເຄື່ອນໂດຍ Claude (Anthropic) |
 | `home.parts.title` | Or practice one part | ຫຼື ຝຶກທີລະສ່ວນ |
 | `home.part.n400.title` | N-400 interview | ການສໍາພາດກ່ຽວກັບ N-400 |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | ຕອບຄຳຖາມກ່ຽວກັບແບບຟອມ N-400. ບໍ່ມີຄະແນນ. |
 | `home.part.n400.badge` | AI | AI |
 | `home.part.reading.title` | Reading | ການອ່ານ |
-| `home.part.reading.text` | Read sentences out loud. | ອ່ານປະໂຫຍກອອກສຽງ. |
 | `home.part.writing.title` | Writing | ການຂຽນ |
-| `home.part.writing.text` | Listen and type the sentence. | ຟັງ ແລະ ພິມປະໂຫຍກ. |
 | `home.part.civics.title` | Civics | ວິຊາພົນລະເມືອງ |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | ຕອບຄຳຖາມກ່ຽວກັບປະຫວັດສາດ ແລະ ລັດຖະບານສະຫະລັດ. ກວດກັບຄຳຕອບທາງການ. |
 | `setup.title` | Set up your practice | ຕັ້ງຄ່າການຝຶກຂອງທ່ານ |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | ເລືອກຄຳຕອບໜຶ່ງໃນແຕ່ລະກຸ່ມ. ບໍ່ມີຫຍັງຢູ່ນີ້ຖາມກ່ຽວກັບທ່ານ. |
 | `report.home` | Back to home | ກັບໄປໜ້າຫຼັກ |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | ເລືອກພາສາ |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | ຍັງມີພາສາອື່ນທີ່ກຳລັງກວດຢູ່. ພາສາເຫຼົ່ານັ້ນຈະປາກົດຢູ່ບ່ອນນີ້ຫຼັງຈາກມີຄົນກວດແລ້ວ. |
 | `home.study.title` | Study | ຮຽນ |
-| `home.study.text` | See each question with its answers and a picture. No score. | ເບິ່ງແຕ່ລະຄຳຖາມພ້ອມຄຳຕອບ ແລະ ຮູບພາບ. ບໍ່ມີຄະແນນ. |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | ເບິ່ງຄໍາຖາມວິຊາພົນລະເມືອງເທື່ອລະຂໍ້. ແຕ່ລະຂໍ້ສະແດງຄໍາຕອບທາງການ. ບໍ່ມີການໃຫ້ຄະແນນ ແລະ ບໍ່ບັນທຶກຫຍັງ. |
 | `study.version.legend` | Which civics test do you want to study? | ທ່ານຢາກສຶກສາບົດສອບວິຊາພົນລະເມືອງຊຸດໃດ? |
 | `study.version.2008` | 2008 civics test | ບົດສອບວິຊາພົນລະເມືອງ ປີ 2008 |
@@ -364,13 +356,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | ເລືອກແລ້ວ |
 | `aiNotice.more` | More | ເພີ່ມເຕີມ |
-| `home.who.title` | 1. Who is practicing? | 1. ໃຜກຳລັງຝຶກ? |
 | `home.who.most.title` | Most people | ຄົນສ່ວນໃຫຍ່ |
 | `home.who.most.text` | The usual civics test rules. | ກົດການສອບຄວາມຮູ້ພົນລະເມືອງຕາມປົກກະຕິ. |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | ອາຍຸ 65 ປີຂຶ້ນໄປ, ມີບັດຂຽວ 20 ປີຂຶ້ນໄປ (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | ບໍ່ຕ້ອງສອບພາສາອັງກິດ. ຄຳຖາມໜ້ອຍລົງ: 20 ຂໍ້ທີ່ມີດາວ. |
 | `home.who.notSure` | Not sure? Choose Most people. | ບໍ່ແນ່ໃຈ? ເລືອກ ຄົນສ່ວນໃຫຍ່. |
-| `home.what.title` | 2. What do you want to do? | 2. ທ່ານຢາກເຮັດຫຍັງ? |
 | `home.part.notRequired` | Not required for {exception} | ບໍ່ຈຳເປັນສຳລັບ {exception} |
 | `home.go.start` | Start | ເລີ່ມ |
 | `home.go.open` | Open | ເປີດ |
@@ -428,6 +418,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | ໄປທີ່ຄຳຖາມຂໍ້ |
 | `study.go.submit` | Go | ໄປ |
 | `study.go.invalid` | Type a number from 1 to {total}. | ພິມຕົວເລກຕັ້ງແຕ່ 1 ຫາ {total}. |
+| `aiNotice.short` | App text translated by AI | ຂໍ້ຄວາມໃນແອັບແປໂດຍ AI |
+| `home.tile.seeAll` | See all | ເບິ່ງທັງໝົດ |
+| `home.tile.random` | Random question | ຄຳຖາມສຸ່ມ |
+| `home.tile.goTo` | Go to # | ໄປທີ່ຂໍ້ |
+| `home.tile.coach` | AI coach | ຄູຝຶກ AI |
 
 ## Lines marked ⚠ (meaning differs a little)
 

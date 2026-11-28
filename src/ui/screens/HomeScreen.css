@@ -1,0 +1,237 @@
+/* Home (redesign 2026-11-28): a bento grid of tiles. Two columns on a phone, one column at 360px
+   and narrower (and with extra large text on a small phone), four columns from 720px in a 960px
+   frame. Tiles are flat white or tinted, radius 28, no borders. */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: var(--grid-gap);
+}
+/* A tile that is one ActionCard: the whole tile is the button; title, text, then the verb. */
+.home-tile.action-card {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 0;
+  padding: var(--space-5);
+}
+.home-tile .action-card__go {
+  align-self: stretch;
+  justify-content: center;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+.home-tile--hero,
+.home-tile--random,
+.home-tile--wide {
+  grid-column: 1 / -1;
+}
+/* The navy tile: the screen's one primary action, with a white "Start" bar. */
+.home-tile--hero.action-card--primary {
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-5);
+}
+.home-tile--hero .action-card__title {
+  font-size: 1.6667rem; /* 30px */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.home-tile--hero .action-card__text {
+  color: var(--on-accent);
+}
+.home-tile--hero .action-card__go {
+  min-height: max(64px, 3.5556rem);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+.home-tile--hero.action-card--primary:hover .action-card__go {
+  background: var(--surface-2);
+}
+/* Study: the number of questions, big. */
+.home-tile--tall {
+  grid-row: span 2;
+}
+.action-card__figure {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-display);
+  font-size: 3.1112rem; /* 56px */
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+.home-tile--small .action-card__figure {
+  font-size: 1.8889rem; /* 34px */
+}
+.home-tile__star {
+  width: 0.8em;
+  height: 0.8em;
+}
+.home-tile--small .action-card__title {
+  font-size: var(--fs-body);
+}
+/* Tints: the text colour of each is AAA on its own tint (contrast.test.ts). */
+.home-tile--pink.action-card,
+.home-tile--pink {
+  background: var(--pink-bg);
+}
+.home-tile--pink :is(.action-card__title, .action-card__text, .action-card__go) {
+  color: var(--pink);
+}
+.home-tile--pink .action-card__meta {
+  color: var(--pink);
+}
+.home-tile--pink .action-card__go {
+  background: var(--surface);
+}
+.home-tile--blue {
+  background: var(--blue-bg);
+}
+/* Reading and Writing: one blue tile with the two parts in it. */
+.home-tile--pair {
+  gap: var(--space-2);
+  padding: var(--space-2);
+}
+.home-tile--pair .home-tile__inner.action-card {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-4);
+  border-radius: 22px;
+  background: transparent;
+}
+.home-tile--pair .home-tile__inner :is(.action-card__title, .action-card__text, .action-card__go, .action-card__meta) {
+  color: var(--blue);
+}
+.home-tile--pair .home-tile__inner .action-card__go {
+  align-self: stretch;
+  justify-content: center;
+  min-height: var(--tap-min);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+/* The random question: English only, the official answers on request. */
+.home-tile__question {
+  font-size: 1.2223rem; /* 22px */
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--accent);
+}
+.home-tile__answers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+/* "Or practice one part": a heading across the grid, above the part tiles. */
+.home__grid-title {
+  grid-column: 1 / -1;
+  margin: var(--space-3) var(--space-1) 0;
+}
+.home__who {
+  gap: var(--space-3);
+}
+/* Small phones, and extra large text on a phone: one column, so words never break. */
+@media (max-width: 360px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-tile--tall {
+    grid-row: auto;
+  }
+}
+@media (max-width: 480px) {
+  :root[data-text-size="extra-large"] .bento,
+  :root[data-text-size="large"] .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-text-size="extra-large"] .home-tile--tall,
+  :root[data-text-size="large"] .home-tile--tall {
+    grid-row: auto;
+  }
+}
+/* Wide screens: four columns in a 960px frame; the navy tile takes two columns and two rows. */
+@media (min-width: 720px) {
+  .bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .home-tile--hero {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .home-tile--random {
+    grid-column: span 2;
+  }
+  .home-tile--hero .action-card__title {
+    font-size: 2.2223rem; /* 40px */
+  }
+}
+
+/* ---- Pass 1b: pictures, icons, less text ---- */
+.action-card__media {
+  display: flex;
+}
+/* The Study tile: a 2 x 2 collage of thumbnails above the count. */
+.home-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  width: 100%;
+}
+.home-collage .question-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 12px;
+}
+/* Part tiles: a 32px line icon and the title. */
+.home-tile__icon {
+  width: 2rem;
+  height: 2rem;
+}
+.home-tile--part .action-card__title {
+  font-size: var(--fs-lg);
+}
+.home-tile--pink .home-tile__icon {
+  color: var(--pink);
+}
+.home-tile--pair .home-tile__icon {
+  color: var(--blue);
+}
+.home-tile--part:not(.home-tile--pink, .home-tile__inner) .home-tile__icon {
+  color: var(--accent);
+}
+/* The random question: the cover picture across the top of the tile. */
+.home-tile--random .question-cover {
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0;
+  width: calc(100% + 2 * var(--space-2));
+}
+/* Half-width tiles: a little less padding and a smaller arrow, so "See all" stays on one line. */
+.home-tile--tall.action-card,
+.home-tile--small.action-card {
+  padding: var(--space-4);
+}
+.home-tile .action-card__arrow {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.home-tile--part.action-card {
+  padding: var(--space-4);
+}
+.home-tile--pair .home-tile__inner.action-card {
+  padding: var(--space-3);
+}
+:is(.home-tile, .home-tile__inner) .action-card__go {
+  gap: var(--space-1);
+  padding-inline: var(--space-2);
+}
+.home-tile__inner .action-card__arrow {
+  width: 1.1rem;
+  height: 1.1rem;
+}

@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | Vea el resultado |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | Verá si su respuesta cuenta y qué practicar después. |
 | `home.full.title` | Practice test | Examen de práctica |
-| `home.full.text` | Answer out loud like the real interview. | Responda en voz alta como en la entrevista real. |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | Practique la entrevista del N-400 con un entrenador de IA |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | El entrenador hace una pregunta adicional como podría hacerla un oficial y le da consejos sobre su inglés. Opcional. |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | Con tecnología de Claude (Anthropic) |
 | `home.parts.title` | Or practice one part | O practique una parte |
 | `home.part.n400.title` | N-400 interview | Entrevista sobre el N-400 |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | Responda preguntas sobre el formulario N-400. Sin puntaje. |
 | `home.part.n400.badge` | AI | IA |
 | `home.part.reading.title` | Reading | Lectura |
-| `home.part.reading.text` | Read sentences out loud. | Lea oraciones en voz alta. |
 | `home.part.writing.title` | Writing | Escritura |
-| `home.part.writing.text` | Listen and type the sentence. | Escuche y escriba la oración. |
 | `home.part.civics.title` | Civics | Educación cívica |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | Responda preguntas sobre la historia y el gobierno de EE. UU. Se revisan con las respuestas oficiales. |
 | `setup.title` | Set up your practice | Prepare su práctica |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | Elija una respuesta en cada grupo. Nada aquí pregunta sobre usted. |
 | `report.home` | Back to home | Volver al inicio |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Elija un idioma |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | Hay más idiomas en revisión. Aparecerán aquí cuando una persona los haya revisado. |
 | `home.study.title` | Study | Estudiar |
-| `home.study.text` | See each question with its answers and a picture. No score. | Vea cada pregunta con sus respuestas y una imagen. Sin puntaje. |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Revise las preguntas de educación cívica una por una. Cada una muestra las respuestas oficiales. No se califica ni se guarda nada. |
 | `study.version.legend` | Which civics test do you want to study? | ¿Qué examen de educación cívica quiere estudiar? |
 | `study.version.2008` | 2008 civics test | Examen de educación cívica de 2008 |
@@ -364,13 +356,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | Seleccionado |
 | `aiNotice.more` | More | Más |
-| `home.who.title` | 1. Who is practicing? | 1. ¿Quién practica? |
 | `home.who.most.title` | Most people | La mayoría de las personas |
 | `home.who.most.text` | The usual civics test rules. | Las reglas habituales del examen de educación cívica. |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | 65 años o más, tarjeta verde desde hace 20 años o más (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | Sin examen de inglés. Menos preguntas de educación cívica: las 20 con estrella. |
 | `home.who.notSure` | Not sure? Choose Most people. | ¿No está seguro? Elija La mayoría de las personas. |
-| `home.what.title` | 2. What do you want to do? | 2. ¿Qué quiere hacer? |
 | `home.part.notRequired` | Not required for {exception} | No es obligatorio para {exception} |
 | `home.go.start` | Start | Empezar |
 | `home.go.open` | Open | Abrir |
@@ -428,3 +418,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | Ir a la pregunta número |
 | `study.go.submit` | Go | Ir |
 | `study.go.invalid` | Type a number from 1 to {total}. | Escriba un número del 1 al {total}. |
+| `aiNotice.short` | App text translated by AI | Textos de la app traducidos por IA |
+| `home.tile.seeAll` | See all | Ver todas |
+| `home.tile.random` | Random question | Pregunta al azar |
+| `home.tile.goTo` | Go to # | Ir al n.º |
+| `home.tile.coach` | AI coach | Entrenador IA |

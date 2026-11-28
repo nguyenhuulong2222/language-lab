@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@fast-check/vitest": "0.5.0",
+    "@fontsource/plus-jakarta-sans": "5.3.0",
     "@resvg/resvg-js": "^2.6.2",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",

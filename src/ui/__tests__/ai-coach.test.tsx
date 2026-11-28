@@ -251,12 +251,11 @@ describe("discoverable coach: home card (REQ-C18)", () => {
   it("the coach card comes after the practice test and the parts, with the attribution line as plain text", () => {
     const html = home();
     const test = html.indexOf(">Practice test<");
-    const card = html.indexOf("Practice the N-400 interview with an AI coach");
+    const card = html.indexOf(">AI coach<");
     const parts = html.indexOf(">Or practice one part<");
     expect(test).toBeGreaterThan(-1);
     expect(parts).toBeGreaterThan(test);
     expect(card).toBeGreaterThan(parts);
-    expect(html).toContain("The coach asks a follow-up like an officer might and gives tips on your English. Optional.");
     expect(html).toContain("Powered by Claude (Anthropic)");
   });
   it("the N-400 part row carries a word badge \"AI\", not a colour", () => {
@@ -264,22 +263,22 @@ describe("discoverable coach: home card (REQ-C18)", () => {
     expect(home().replace(/<!-- -->/g, "")).toMatch(/N-400 interview<span class="action-card__badge" aria-hidden="true">AI<\/span><span class="ll-sr-only">AI coach \(optional\)<\/span>/);
     expect(home({ onChooseCoach: undefined })).not.toContain("action-card__badge");
   });
-  it("the card's name is its title; the text and the attribution are its description", () => {
+  it("the card's name is its title; the attribution is its description", () => {
     const html = home();
-    const at = html.indexOf("Practice the N-400 interview with an AI coach");
+    const at = html.indexOf(">AI coach<");
     const tag = html.slice(html.lastIndexOf("<button", at), html.indexOf(">", html.lastIndexOf("<button", at)));
     // The name is the title and the visible verb.
     const [titleId, verbId] = /aria-labelledby="([^"]+)"/.exec(tag)![1]!.split(" ");
     const describedby = /aria-describedby="([^"]+)"/.exec(tag)![1]!;
-    expect(html).toContain(`id="${titleId}" class="action-card__title">Practice the N-400 interview with an AI coach<`);
+    expect(html).toContain(`id="${titleId}" class="action-card__title">AI coach<`);
     expect(html).toContain(`id="${verbId}">Start<`);
     const desc = html.slice(html.indexOf(`id="${describedby}"`));
     expect(desc.slice(0, desc.indexOf("</span></span>") + 14)).toContain("Powered by Claude (Anthropic)");
   });
   it("no logo or brand artwork: no image or svg on the card", () => {
     const html = home();
-    const at = html.indexOf("Practice the N-400 interview with an AI coach");
-    const card = html.slice(at, html.indexOf("Powered by Claude (Anthropic)"));
+    const at = html.indexOf(">AI coach<");
+    const card = html.slice(html.lastIndexOf("<button", at), html.indexOf("Powered by Claude (Anthropic)"));
     expect(card).not.toMatch(/<img|<svg/);
   });
 });
@@ -424,7 +423,7 @@ describe("coach text in other languages (REQ-C22)", () => {
   });
   it("the new coach keys are interface text, not legal keys", async () => {
     const { LEGAL_KEYS } = await import("../../i18n/legal-keys");
-    for (const k of ["home.coach.title", "home.coach.text", "coach.poweredBy", "coach.choice.title", "coach.choice.lead", "coach.choice.use", "coach.choice.no"]) {
+    for (const k of ["home.tile.coach", "coach.poweredBy", "coach.choice.title", "coach.choice.lead", "coach.choice.use", "coach.choice.no"]) {
       expect(LEGAL_KEYS as readonly string[], k).not.toContain(k);
     }
   });

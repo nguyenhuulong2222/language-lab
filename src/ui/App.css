@@ -1,3 +1,4 @@
+/* One centred column, at most 640px; Home's bento grid may use up to 960px. */
 .app {
   width: 100%;
   max-width: var(--shell-max);
@@ -54,4 +55,7 @@
 /* Home starts close under the header: the language grid is first. */
 .app__main:has(#home-language) {
   padding-top: var(--space-3);
+}
+.app:has(.screen--home) {
+  max-width: var(--wide-max);
 }

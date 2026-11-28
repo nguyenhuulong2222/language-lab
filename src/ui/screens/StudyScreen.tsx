@@ -29,7 +29,7 @@ import { EnglishNotice } from "../components/EnglishNotice";
 import { CheckIcon, ReviewIcon } from "../components/icons";
 import { useModalDialog } from "../components/use-modal-dialog";
 import { useTWithEnglish } from "../components/with-english";
-import { QuestionIllustration, QuestionPicture } from "../components/QuestionPicture";
+import { QuestionIllustration, QuestionPicture, QuestionThumb } from "../components/QuestionPicture";
 import { SpeakButton } from "../components/SpeakButton";
 import { ActionCard } from "../components/ActionCard";
 import { TakeHeader } from "../components/TakeHeader";
@@ -54,6 +54,8 @@ interface StudyScreenProps {
   initialSpecialOnly?: boolean;
   /** An exception chosen on Home: the interpreter note (65/20 shows the starred questions too). */
   interpreterNote?: boolean;
+  /** Opened from "Go to question number" on Home: the number box takes focus. */
+  focusGoTo?: boolean;
 }
 type Preparing = Promise<void>;
 
@@ -90,7 +92,7 @@ export function studyQuestions(key: ReadonlyMap<string, CivicsAnswerEntry>): Civ
   return [...key.values()].filter((e) => e.answerType === "static").sort((a, b) => a.id.localeCompare(b.id));
 }
 
-export function StudyScreen({ answerKey, onHome, pictureFor = pictureForQuestion, illustrationFor = illustrationForQuestion, initialVersion, prepare, designated, initialSpecialOnly = false, interpreterNote = false }: StudyScreenProps) {
+export function StudyScreen({ answerKey, onHome, pictureFor = pictureForQuestion, illustrationFor = illustrationForQuestion, initialVersion, prepare, designated, initialSpecialOnly = false, interpreterNote = false, focusGoTo = false }: StudyScreenProps) {
   const t = useT();
   const [specialOnly, setSpecialOnly] = useState(initialSpecialOnly && designated !== undefined);
   const [version, setVersion] = useState<CivicsTestVersion | null>(initialVersion ?? null);
@@ -99,8 +101,15 @@ export function StudyScreen({ answerKey, onHome, pictureFor = pictureForQuestion
   const prompt = useRef<HTMLParagraphElement>(null);
   const studying = version !== null;
   // Each new question takes focus, so a screen reader reads it (the heading is always "Study first").
+  // Opened from "Go to question number": the number box keeps it the first time.
+  const keepGoToFocus = useRef(focusGoTo);
   useEffect(() => {
-    if (studying) prompt.current?.focus();
+    if (!studying) return;
+    if (keepGoToFocus.current) {
+      keepGoToFocus.current = false;
+      return;
+    }
+    prompt.current?.focus();
   }, [studying, version, index]);
 
   const loaded = version === null ? null : answerKey(version);
@@ -194,6 +203,7 @@ export function StudyScreen({ answerKey, onHome, pictureFor = pictureForQuestion
       illustrationFor={illustrationFor}
       interpreterNote={interpreterNote}
       special={designatedIds === null ? null : { leftOut, bank: designatedIds.length }}
+      focusGoTo={focusGoTo}
     />
   );
 }
@@ -214,6 +224,7 @@ interface StudyQuestionProps {
   interpreterNote: boolean;
   /** The 65/20 filter is on: how many designated questions are left out (answers that change), of how many. */
   special: { leftOut: number; bank: number } | null;
+  focusGoTo: boolean;
 }
 
 interface CheckedAnswer extends StudyCheck {
@@ -237,6 +248,7 @@ function StudyQuestion({
   illustrationFor,
   interpreterNote,
   special,
+  focusGoTo,
 }: StudyQuestionProps) {
   const t = useT();
   const tEnglish = useTWithEnglish();
@@ -290,7 +302,33 @@ function StudyQuestion({
       <TakeHeader stage="home" title={t("home.study.title")} focusKey={null} />
       <EnglishNotice />
       <div className="screen__body">
-        <fieldset className="choices study-mode">
+        <StudyNavigator questions={questions} index={index} onGo={go} focusNumber={focusGoTo} pictureFor={pictureFor} />
+        {/* With the 65/20 filter on, the 65/20 line below already says it. */}
+        {interpreterNote && index === 0 && special === null && (
+          <p className="note">
+            <LegalText messageKey="study.exempt.note" />
+          </p>
+        )}
+        {special !== null && index === 0 && (
+          <>
+            {special.leftOut > 0 && (
+              <p className="note">
+                <LegalText messageKey="study.special.dynamic" params={{ count: special.leftOut, bank: special.bank }} />
+              </p>
+            )}
+            <SpecialLanguageLine />
+          </>
+        )}
+        <section className="tile study-q">
+          <p className="progress-line label-caps">{t("civics.count", { current: index + 1, total: questions.length })}</p>
+          <p className="prompt" lang="en" ref={prompt} tabIndex={-1}>
+            {entry.questionText}
+          </p>
+          <SpeakButton key={entry.id} text={entry.questionText} clipId={civicsClipId(entry.id)} />
+          {!testing && picture !== null && <QuestionPicture key={picture.id} picture={picture} />}
+          {!testing && illustration !== null && <QuestionIllustration key={illustration.id} illustration={illustration} />}
+        </section>
+        <fieldset className="choices study-mode segmented">
           <legend className="choices__legend">{t("study.mode.legend")}</legend>
           {(["see", "test"] as const).map((m) => (
             <label key={m} className="choice">
@@ -311,30 +349,6 @@ function StudyQuestion({
             </label>
           ))}
         </fieldset>
-        <StudyNavigator questions={questions} index={index} onGo={go} />
-        <p className="progress-line">{t("civics.count", { current: index + 1, total: questions.length })}</p>
-        {/* With the 65/20 filter on, the 65/20 line below already says it. */}
-        {interpreterNote && index === 0 && special === null && (
-          <p className="note">
-            <LegalText messageKey="study.exempt.note" />
-          </p>
-        )}
-        {special !== null && index === 0 && (
-          <>
-            {special.leftOut > 0 && (
-              <p className="note">
-                <LegalText messageKey="study.special.dynamic" params={{ count: special.leftOut, bank: special.bank }} />
-              </p>
-            )}
-            <SpecialLanguageLine />
-          </>
-        )}
-        <p className="prompt" lang="en" ref={prompt} tabIndex={-1}>
-          {entry.questionText}
-        </p>
-        <SpeakButton key={entry.id} text={entry.questionText} clipId={civicsClipId(entry.id)} />
-        {!testing && picture !== null && <QuestionPicture key={picture.id} picture={picture} />}
-        {!testing && illustration !== null && <QuestionIllustration key={illustration.id} illustration={illustration} />}
         {entry.requiredAnswerCount > 1 && <p className="note">{t("civics.needs", { count: entry.requiredAnswerCount })}</p>}
         {!testing && lines !== null && <section className="panel">{officialAnswers}</section>}
         {testing && shownCheck === null && (
@@ -381,7 +395,13 @@ function StudyQuestion({
             </div>
           </>
         )}
+        <div className="btn-row">
+          <button type="button" className="btn btn--secondary" onClick={onChangeTest}>
+            {t("study.change")}
+          </button>
+        </div>
         {/* Previous and Next side by side, 56px. After the last question: Back to Home (the next step). */}
+        <div className="action-bar">
         <div className="btn-pair">
           {index > 0 && (
             <button type="button" className="btn btn--secondary" onClick={() => go(index - 1)}>
@@ -398,10 +418,6 @@ function StudyQuestion({
             </button>
           )}
         </div>
-        <div className="btn-row">
-          <button type="button" className="btn btn--secondary" onClick={onChangeTest}>
-            {t("study.change")}
-          </button>
         </div>
       </div>
     </div>
@@ -409,10 +425,24 @@ function StudyQuestion({
 }
 
 /** "Question list" (a modal list with a search box) and "Go to question number". */
-function StudyNavigator({ questions, index, onGo }: { questions: readonly CivicsAnswerEntry[]; index: number; onGo: (index: number) => void }) {
+function StudyNavigator({
+  questions,
+  index,
+  onGo,
+  focusNumber = false,
+  pictureFor,
+}: {
+  questions: readonly CivicsAnswerEntry[];
+  index: number;
+  onGo: (index: number) => void;
+  focusNumber?: boolean;
+  pictureFor: (questionId: string) => PictureEntry | null;
+}) {
   const t = useT();
   const list = useModalDialog(LIST_STATE);
   const [query, setQuery] = useState("");
+  // The rows (and their thumbnails) exist only while the list is open.
+  const [listOpen, setListOpen] = useState(false);
   const [typed, setTyped] = useState("");
   const [invalid, setInvalid] = useState(false);
   const titleId = useId();
@@ -420,6 +450,11 @@ function StudyNavigator({ questions, index, onGo }: { questions: readonly Civics
   const numberId = useId();
   const messageId = useId();
   const found = useMemo(() => findQuestions(questions, query), [questions, query]);
+  const numberBox = useRef<HTMLInputElement>(null);
+  // Opened from "Go to question number" on Home: the number box takes focus (after the question's own focus).
+  useEffect(() => {
+    if (focusNumber) numberBox.current?.focus();
+  }, [focusNumber]);
 
   const jump = (target: number) => {
     // A new question takes focus itself (the question text); the same one gives focus back to the list button.
@@ -436,6 +471,7 @@ function StudyNavigator({ questions, index, onGo }: { questions: readonly Civics
           aria-haspopup="dialog"
           onClick={(event) => {
             setQuery("");
+            setListOpen(true);
             list.open(event.currentTarget);
           }}
         >
@@ -460,6 +496,7 @@ function StudyNavigator({ questions, index, onGo }: { questions: readonly Civics
         </label>
         <div className="study-nav__row">
           <input
+            ref={numberBox}
             id={numberId}
             className="field__input study-nav__number"
             type="text"
@@ -483,7 +520,7 @@ function StudyNavigator({ questions, index, onGo }: { questions: readonly Civics
           {invalid ? ` ${t("study.go.invalid", { total: questions.length })}` : ""}
         </p>
       </form>
-      <dialog ref={list.dialogRef} className="study-list" aria-labelledby={titleId} onClick={list.onDialogClick}>
+      <dialog ref={list.dialogRef} className="study-list" aria-labelledby={titleId} onClick={list.onDialogClick} onClose={() => setListOpen(false)}>
         <div className="study-list__bar">
           <button ref={list.closeRef} type="button" className="btn btn--primary study-list__close" onClick={() => list.close()}>
             {t("study.list.close")}
@@ -504,7 +541,7 @@ function StudyNavigator({ questions, index, onGo }: { questions: readonly Civics
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        {found.length === 0 ? (
+        {!listOpen ? null : found.length === 0 ? (
           <p className="status" role="status">
             {t("study.list.none")}
           </p>
@@ -518,7 +555,22 @@ function StudyNavigator({ questions, index, onGo }: { questions: readonly Civics
                   aria-current={number - 1 === index ? "true" : undefined}
                   onClick={() => jump(number - 1)}
                 >
-                  <span className="study-list__number">{number}.</span> <span lang="en">{entry.questionText}</span>
+                  {/* A thumbnail when the question has a picture (decorative: the question is beside it). */}
+                  {(() => {
+                    const picture = pictureFor(entry.id);
+                    return picture === null ? (
+                      <>
+                        <span className="study-list__number">{number}.</span> <span lang="en">{entry.questionText}</span>
+                      </>
+                    ) : (
+                      <>
+                        <QuestionThumb picture={picture} />
+                        <span className="study-list__q">
+                          <span className="study-list__number--plain">{number}.</span> <span lang="en">{entry.questionText}</span>
+                        </span>
+                      </>
+                    );
+                  })()}
                 </button>
               </li>
             ))}

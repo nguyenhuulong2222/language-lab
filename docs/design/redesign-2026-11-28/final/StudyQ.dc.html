@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Học một câu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1d3fa8}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;min-height:1000px;box-sizing:border-box;display:flex;flex-direction:column;background:#eef1f7;color:#0d1f3c;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:17px;line-height:1.45">
+
+<header style="display:flex;align-items:center;gap:8px;padding:14px">
+<a href="Bank.dc.html" style="display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:16px;background:#fff;color:#0d2052;font-weight:800;font-size:16px;text-decoration:none">‹ 128 câu</a>
+<span style="flex:1"></span>
+<button aria-label="Câu trước" style="width:48px;height:48px;border:0;border-radius:16px;background:#fff;color:#0d2052;font-size:22px;font-weight:800">‹</button>
+<button aria-label="Câu sau" style="width:48px;height:48px;border:0;border-radius:16px;background:#fff;color:#0d2052;font-size:22px;font-weight:800">›</button>
+</header>
+
+<main style="flex:1;display:flex;flex-direction:column;gap:10px;padding:0 14px 20px">
+<section style="display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:28px;background:#fff">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:800;color:#b22234">CÂU 18 · CHÍNH QUYỀN MỸ</span><button aria-label="Nghe câu hỏi" style="width:48px;height:48px;border:0;border-radius:99px;background:#f0f3fa;color:#0d2052;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 010 6"/></svg></button></div>
+<p lang="en" style="margin:0;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:#0d2052">How many U.S. senators are there?</p>
+<p style="margin:0;color:#334166">Có bao nhiêu thượng nghị sĩ Hoa Kỳ?</p>
+<button aria-label="Phóng to hình: Thượng viện" style="height:150px;padding:0;border:0;border-radius:18px;background:#e3e8f3;color:#334166;font-size:15px;cursor:zoom-in">[Hình · bấm để phóng to]</button>
+</section>
+
+<div role="tablist" aria-label="Cách học" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:20px;background:#dde2ef">
+<button role="tab" aria-selected="false" style="min-height:52px;border:0;border-radius:16px;background:transparent;color:#334166;font-size:16px;font-weight:700">Xem đáp án</button>
+<button role="tab" aria-selected="true" style="min-height:52px;border:0;border-radius:16px;background:#fff;color:#0d2052;font-size:16px;font-weight:800">Tự kiểm tra</button>
+</div>
+
+<div style="display:flex;gap:8px;align-items:center;min-height:60px;padding:0 6px 0 18px;border-radius:20px;background:#fff">
+<input aria-label="Câu trả lời của bạn" lang="en" value="one hundred" style="flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:18px;color:#0d1f3c">
+<button aria-label="Nói câu trả lời" style="flex:none;width:48px;height:48px;border:0;border-radius:14px;background:#b22234;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+</div>
+
+<div role="status" style="display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:24px;background:#e6f4ea;color:#0f3d24">
+<span style="font-size:20px;font-weight:800">✓ Đúng rồi</span>
+<span style="font-size:15px">Đáp án chính thức: <span lang="en">One hundred (100)</span></span>
+</div>
+</main>
+
+<div style="padding:12px 14px 28px;background:#fff;border-radius:28px 28px 0 0">
+<button style="width:100%;min-height:64px;border:0;border-radius:20px;background:#0d2052;color:#fff;font-size:19px;font-weight:800">Câu tiếp theo</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

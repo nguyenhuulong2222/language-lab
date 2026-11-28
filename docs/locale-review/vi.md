@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | Xem kết quả |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | Bạn sẽ thấy câu trả lời có được tính không, và nên luyện gì tiếp. |
 | `home.full.title` | Practice test | Thi thử |
-| `home.full.text` | Answer out loud like the real interview. | Trả lời thành tiếng như buổi phỏng vấn thật. |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | Luyện phỏng vấn N-400 với huấn luyện viên AI |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | Huấn luyện viên hỏi thêm một câu như viên chức có thể hỏi và cho bạn mẹo về tiếng Anh. Không bắt buộc. |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | Hỗ trợ bởi Claude (Anthropic) |
 | `home.parts.title` | Or practice one part | Hoặc luyện từng phần |
 | `home.part.n400.title` | N-400 interview | Phỏng vấn N-400 |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | Trả lời câu hỏi về mẫu đơn N-400. Không chấm điểm. |
 | `home.part.n400.badge` | AI | AI |
 | `home.part.reading.title` | Reading | Đọc |
-| `home.part.reading.text` | Read sentences out loud. | Đọc to các câu. |
 | `home.part.writing.title` | Writing | Viết |
-| `home.part.writing.text` | Listen and type the sentence. | Nghe và gõ lại câu. |
 | `home.part.civics.title` | Civics | Kiến thức công dân |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | Trả lời câu hỏi về lịch sử và chính quyền Hoa Kỳ. Được so với đáp án chính thức. |
 | `setup.title` | Set up your practice | Chuẩn bị buổi luyện tập |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | Chọn một câu trả lời trong mỗi nhóm. Không có câu nào hỏi về bạn. |
 | `report.home` | Back to home | Về trang chủ |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Chọn ngôn ngữ |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | Còn thêm các ngôn ngữ đang được kiểm tra. Chúng sẽ xuất hiện ở đây sau khi có người xem lại. |
 | `home.study.title` | Study | Học |
-| `home.study.text` | See each question with its answers and a picture. No score. | Xem từng câu hỏi với đáp án và hình ảnh. Không chấm điểm. |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Xem từng câu hỏi civics một. Mỗi câu hiện đáp án chính thức. Không chấm điểm và không lưu gì. |
 | `study.version.legend` | Which civics test do you want to study? | Bạn muốn học bài kiểm tra civics nào? |
 | `study.version.2008` | 2008 civics test | Bài kiểm tra civics 2008 |
@@ -364,13 +356,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | Đã chọn |
 | `aiNotice.more` | More | Xem thêm |
-| `home.who.title` | 1. Who is practicing? | 1. Ai đang luyện tập? |
 | `home.who.most.title` | Most people | Mọi người |
 | `home.who.most.text` | The usual civics test rules. | Quy định thông thường của bài thi kiến thức công dân. |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | Từ 65 tuổi trở lên, có thẻ xanh từ 20 năm (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | Không thi tiếng Anh. Ít câu hỏi hơn: 20 câu có dấu sao. |
 | `home.who.notSure` | Not sure? Choose Most people. | Chưa chắc? Hãy chọn Mọi người. |
-| `home.what.title` | 2. What do you want to do? | 2. Bạn muốn làm gì? |
 | `home.part.notRequired` | Not required for {exception} | Không bắt buộc với {exception} |
 | `home.go.start` | Start | Bắt đầu |
 | `home.go.open` | Open | Mở |
@@ -428,6 +418,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | Đến câu số |
 | `study.go.submit` | Go | Đến |
 | `study.go.invalid` | Type a number from 1 to {total}. | Hãy nhập một số từ 1 đến {total}. |
+| `aiNotice.short` | App text translated by AI | Giao diện dịch bằng AI |
+| `home.tile.seeAll` | See all | Xem hết |
+| `home.tile.random` | Random question | Câu ngẫu nhiên |
+| `home.tile.goTo` | Go to # | Tìm số câu |
+| `home.tile.coach` | AI coach | Huấn luyện AI |
 
 ## Lines marked ⚠ (meaning differs a little)
 

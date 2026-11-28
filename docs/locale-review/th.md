@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | ดูผลลัพธ์ |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | คุณจะเห็นว่าคำตอบนับได้หรือไม่ และควรฝึกอะไรต่อ |
 | `home.full.title` | Practice test | สอบจำลอง |
-| `home.full.text` | Answer out loud like the real interview. | ตอบออกเสียงเหมือนการสัมภาษณ์จริง |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | ฝึกสัมภาษณ์ N-400 กับโค้ช AI |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | โค้ชถามคำถามต่อเนื่องแบบที่เจ้าหน้าที่อาจถาม และให้คำแนะนำเรื่องภาษาอังกฤษของคุณ ไม่บังคับ |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | ขับเคลื่อนโดย Claude (Anthropic) |
 | `home.parts.title` | Or practice one part | หรือฝึกทีละส่วน |
 | `home.part.n400.title` | N-400 interview | การสัมภาษณ์เรื่อง N-400 |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | ตอบคำถามเกี่ยวกับแบบฟอร์ม N-400 ไม่มีคะแนน |
 | `home.part.n400.badge` | AI | AI |
 | `home.part.reading.title` | Reading | การอ่าน |
-| `home.part.reading.text` | Read sentences out loud. | อ่านประโยคออกเสียง |
 | `home.part.writing.title` | Writing | การเขียน |
-| `home.part.writing.text` | Listen and type the sentence. | ฟังแล้วพิมพ์ประโยค |
 | `home.part.civics.title` | Civics | ความรู้พลเมือง |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | ตอบคำถามเกี่ยวกับประวัติศาสตร์และรัฐบาลสหรัฐฯ ตรวจกับคำตอบทางการ |
 | `setup.title` | Set up your practice | ตั้งค่าการฝึกของคุณ |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | เลือกคำตอบหนึ่งข้อในแต่ละกลุ่ม ที่นี่ไม่ถามเรื่องของคุณ |
 | `report.home` | Back to home | กลับหน้าแรก |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | เลือกภาษา |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | ยังมีภาษาอื่นที่กำลังรอการตรวจ ภาษาเหล่านั้นจะปรากฏที่นี่หลังจากมีคนตรวจแล้ว |
 | `home.study.title` | Study | เรียน |
-| `home.study.text` | See each question with its answers and a picture. No score. | ดูคำถามแต่ละข้อพร้อมคำตอบและรูปภาพ ไม่มีคะแนน |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | ดูคำถามความรู้พลเมืองทีละข้อ แต่ละข้อแสดงคำตอบอย่างเป็นทางการ ไม่มีการให้คะแนนและไม่บันทึกอะไร |
 | `study.version.legend` | Which civics test do you want to study? | คุณต้องการศึกษาข้อสอบความรู้พลเมืองชุดไหน |
 | `study.version.2008` | 2008 civics test | ข้อสอบความรู้พลเมือง ปี 2008 |
@@ -364,13 +356,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | เลือกแล้ว |
 | `aiNotice.more` | More | เพิ่มเติม |
-| `home.who.title` | 1. Who is practicing? | 1. ใครกำลังฝึก? |
 | `home.who.most.title` | Most people | คนส่วนใหญ่ |
 | `home.who.most.text` | The usual civics test rules. | กฎการสอบหน้าที่พลเมืองตามปกติ |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | อายุ 65 ปีขึ้นไป มีกรีนการ์ด 20 ปีขึ้นไป (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | ไม่ต้องสอบภาษาอังกฤษ คำถามน้อยลง: 20 ข้อที่มีดาว |
 | `home.who.notSure` | Not sure? Choose Most people. | ไม่แน่ใจ? เลือก คนส่วนใหญ่ |
-| `home.what.title` | 2. What do you want to do? | 2. คุณอยากทำอะไร? |
 | `home.part.notRequired` | Not required for {exception} | ไม่จำเป็นสำหรับ {exception} |
 | `home.go.start` | Start | เริ่ม |
 | `home.go.open` | Open | เปิด |
@@ -428,6 +418,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | ไปที่คำถามข้อ |
 | `study.go.submit` | Go | ไป |
 | `study.go.invalid` | Type a number from 1 to {total}. | พิมพ์ตัวเลขตั้งแต่ 1 ถึง {total} |
+| `aiNotice.short` | App text translated by AI | ข้อความในแอปแปลโดย AI |
+| `home.tile.seeAll` | See all | ดูทั้งหมด |
+| `home.tile.random` | Random question | คำถามสุ่ม |
+| `home.tile.goTo` | Go to # | ไปที่ข้อ |
+| `home.tile.coach` | AI coach | โค้ช AI |
 
 ## Lines marked ⚠ (meaning differs a little)
 

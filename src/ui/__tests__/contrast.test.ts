@@ -1,5 +1,5 @@
 /**
- * Colour contrast of the design tokens (formN400 style, light only), read from tokens.css itself so
+ * Colour contrast of the design tokens ("D + E" redesign, light only), read from tokens.css itself so
  * the test follows any change to the palette:
  * - text pairs (body and small text, links, button text on navy): 7:1 or more (WCAG AAA);
  * - large text and icon pairs (red labels, muted large text, the result colours, white on the red
@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import CSS from "../styles/tokens.css?raw";
 const NAMES = [
   "bg", "surface", "surface-2", "ink", "ink-2", "ink-3", "accent", "accent-mid", "accent-light", "red", "on-accent",
-  "correct", "correct-bg", "wrong", "wrong-bg", "notice-bg",
+  "correct", "correct-bg", "wrong", "wrong-bg", "notice-bg", "pink", "pink-bg", "blue", "blue-bg", "on-accent-2",
 ] as const;
 type Name = (typeof NAMES)[number];
 type Palette = Record<Name, string>;
@@ -43,11 +43,17 @@ function contrast(a: string, b: string): number {
 }
 
 const LIGHT = palette(block(":root {"));
-const BACKGROUNDS: Name[] = ["bg", "surface", "surface-2", "notice-bg", "correct-bg", "wrong-bg"];
+const BACKGROUNDS: Name[] = ["bg", "surface", "surface-2", "notice-bg", "correct-bg", "wrong-bg", "pink-bg", "blue-bg"];
 const TEXT: Array<[Name, Name]> = [
   ...BACKGROUNDS.flatMap((bg): Array<[Name, Name]> => [["ink", bg], ["ink-2", bg], ["accent", bg], ["accent-mid", bg]]),
   ["on-accent", "accent"],
   ["on-accent", "accent-mid"],
+  ["on-accent-2", "accent"],
+  // Each tile tint with its own text colour, and the result colours on their tints.
+  ["pink", "pink-bg"],
+  ["blue", "blue-bg"],
+  ["correct", "correct-bg"],
+  ["wrong", "wrong-bg"],
 ];
 const LARGE: Array<[Name, Name]> = [
   ...BACKGROUNDS.flatMap((bg): Array<[Name, Name]> => [["red", bg], ["ink-3", bg]]),
@@ -78,7 +84,23 @@ describe("contrast of the design tokens", () => {
   it("control edges and the focus ring are 3:1 or more on every background", () => {
     for (const [fg, bg] of EDGES) expect(contrast(p[fg], p[bg]), `${fg} on ${bg}`).toBeGreaterThanOrEqual(3);
   });
-  it("the formN400 values are used as given (no value had to change for contrast)", () => {
-    expect(p).toMatchObject({ bg: "#f7f8fc", surface: "#ffffff", ink: "#0d1f3c", "ink-2": "#334166", "ink-3": "#5d6b87", accent: "#0d2052", red: "#b22234", correct: "#128040", wrong: "#ca1f1f" });
+  it("the D + E values are used as given (no value had to change for contrast)", () => {
+    expect(p).toMatchObject({
+      bg: "#eef1f7",
+      surface: "#ffffff",
+      "surface-2": "#f0f3fa",
+      ink: "#0d1f3c",
+      "ink-2": "#334166",
+      accent: "#0d2052",
+      red: "#b22234",
+      correct: "#0f3d24",
+      "correct-bg": "#e6f4ea",
+      wrong: "#7a3306",
+      "wrong-bg": "#fff1e6",
+      pink: "#6e1020",
+      "pink-bg": "#fdecee",
+      blue: "#13286b",
+      "blue-bg": "#e7ecfb",
+    });
   });
 });

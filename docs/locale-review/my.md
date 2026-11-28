@@ -224,20 +224,13 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.how.3.title` | See the result | ရလဒ်ကို ကြည့်ပါ |
 | `home.how.3.text` | You see if your answer counts, and what to practice next. | သင့်အဖြေ ရေတွက်မရေတွက်နှင့် နောက်ထပ် ဘာလေ့ကျင့်ရမည်ကို တွေ့ရပါမည်။ |
 | `home.full.title` | Practice test | စမ်းသပ်စာမေးပွဲ |
-| `home.full.text` | Answer out loud like the real interview. | တကယ့်အင်တာဗျူးကဲ့သို့ အသံထွက်ဖြေပါ။ |
-| `home.coach.title` | Practice the N-400 interview with an AI coach | AI နည်းပြနှင့်အတူ N-400 အင်တာဗျူးကို လေ့ကျင့်ပါ |
-| `home.coach.text` | The coach asks a follow-up like an officer might and gives tips on your English. Optional. | နည်းပြသည် အရာရှိတစ်ဦး မေးနိုင်သကဲ့သို့ နောက်ဆက်တွဲမေးခွန်းကို မေးပြီး သင့်အင်္ဂလိပ်စာအတွက် အကြံပြုချက်များ ပေးပါသည်။ ရွေးချယ်နိုင်ပါသည်။ |
 | `coach.poweredBy` | Powered by Claude (Anthropic) | Claude (Anthropic) ဖြင့် လုပ်ဆောင်သည် |
 | `home.parts.title` | Or practice one part | သို့မဟုတ် အပိုင်းတစ်ခုကို လေ့ကျင့်ပါ |
 | `home.part.n400.title` | N-400 interview | N-400 အင်တာဗျူး |
-| `home.part.n400.text` | Answer questions about the N-400 form. No score. | N-400 ဖောင်အကြောင်း မေးခွန်းများကို ဖြေပါ။ အမှတ်မပေးပါ။ |
 | `home.part.n400.badge` | AI | AI |
 | `home.part.reading.title` | Reading | ဖတ်ခြင်း |
-| `home.part.reading.text` | Read sentences out loud. | စာကြောင်းများကို အသံထွက်ဖတ်ပါ။ |
 | `home.part.writing.title` | Writing | ရေးခြင်း |
-| `home.part.writing.text` | Listen and type the sentence. | နားထောင်ပြီး စာကြောင်းကို ရိုက်ထည့်ပါ။ |
 | `home.part.civics.title` | Civics | နိုင်ငံသားဗဟုသုတ |
-| `home.part.civics.text` | Answer questions about U.S. history and government. Checked with the official answers. | အမေရိကန် သမိုင်းနှင့် အစိုးရအကြောင်း မေးခွန်းများကို ဖြေပါ။ တရားဝင်အဖြေများနှင့် စစ်ဆေးသည်။ |
 | `setup.title` | Set up your practice | သင်၏လေ့ကျင့်မှုကို ပြင်ဆင်ပါ |
 | `setup.lead` | Choose one answer in each group. Nothing here asks about you. | အုပ်စုတိုင်းတွင် အဖြေတစ်ခုစီ ရွေးပါ။ ဤနေရာတွင် သင့်အကြောင်း မမေးပါ။ |
 | `report.home` | Back to home | ပင်မစာမျက်နှာသို့ ပြန်သွားရန် |
@@ -289,7 +282,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | ဘာသာစကား ရွေးပါ |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | နောက်ထပ်ဘာသာစကားများကို စစ်ဆေးနေဆဲဖြစ်ပါသည်။ လူတစ်ဦးက စစ်ဆေးပြီးနောက် ဤနေရာတွင် ပေါ်လာပါမည်။ |
 | `home.study.title` | Study | လေ့လာရန် |
-| `home.study.text` | See each question with its answers and a picture. No score. | မေးခွန်းတိုင်းကို အဖြေများနှင့် ပုံဖြင့် ကြည့်ပါ။ အမှတ်မပေးပါ။ |
 | `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | နိုင်ငံသားဗဟုသုတမေးခွန်းများကို တစ်ခုချင်း ကြည့်ပါ။ တစ်ခုစီတွင် တရားဝင်အဖြေများ ပြသည်။ အမှတ်မပေးပါ၊ ဘာမျှ မသိမ်းပါ။ |
 | `study.version.legend` | Which civics test do you want to study? | နိုင်ငံသားဗဟုသုတစာမေးပွဲ ဘယ်ဟာကို လေ့လာချင်ပါသလဲ။ |
 | `study.version.2008` | 2008 civics test | ၂၀၀၈ ခုနှစ် နိုင်ငံသားဗဟုသုတစာမေးပွဲ |
@@ -364,13 +356,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | ရွေးထားသည် |
 | `aiNotice.more` | More | ထပ်ကြည့်ရန် |
-| `home.who.title` | 1. Who is practicing? | 1. ဘယ်သူ လေ့ကျင့်နေသလဲ။ |
 | `home.who.most.title` | Most people | လူအများစု |
 | `home.who.most.text` | The usual civics test rules. | ပုံမှန် နိုင်ငံသားပညာ စာမေးပွဲ စည်းမျဉ်းများ။ |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | အသက် ၆၅ နှင့်အထက်၊ ဂရင်းကတ် ၂၀ နှစ်နှင့်အထက် (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | အင်္ဂလိပ်စာမေးပွဲ မရှိ။ မေးခွန်း နည်းသည်- ကြယ်ပြ ၂၀ ခု။ |
 | `home.who.notSure` | Not sure? Choose Most people. | မသေချာလျှင် လူအများစု ကို ရွေးပါ။ |
-| `home.what.title` | 2. What do you want to do? | 2. ဘာလုပ်ချင်သလဲ။ |
 | `home.part.notRequired` | Not required for {exception} | {exception} အတွက် မလိုအပ်ပါ |
 | `home.go.start` | Start | စတင်ရန် |
 | `home.go.open` | Open | ဖွင့်ရန် |
@@ -428,6 +418,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.go.label` | Go to question number | မေးခွန်း နံပါတ်သို့ သွားရန် |
 | `study.go.submit` | Go | သွားရန် |
 | `study.go.invalid` | Type a number from 1 to {total}. | 1 မှ {total} အထိ နံပါတ်တစ်ခု ရိုက်ထည့်ပါ။ |
+| `aiNotice.short` | App text translated by AI | အက်ပ်စာသားကို AI ဖြင့် ဘာသာပြန်ထားသည် |
+| `home.tile.seeAll` | See all | အားလုံးကြည့်ရန် |
+| `home.tile.random` | Random question | ကျပန်းမေးခွန်း |
+| `home.tile.goTo` | Go to # | နံပါတ်သို့ သွားရန် |
+| `home.tile.coach` | AI coach | AI နည်းပြ |
 
 ## Lines marked ⚠ (meaning differs a little)
 

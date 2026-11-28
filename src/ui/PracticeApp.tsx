@@ -41,11 +41,13 @@ import { Shell } from "./components/Shell";
 import { SpecialLanguageLine } from "./components/SpecialConsiderationNote";
 import { CivicsScreen } from "./screens/CivicsScreen";
 import { EnglishScreen } from "./screens/EnglishScreen";
-import { HomeScreen, type Who } from "./screens/HomeScreen";
+import { HomeScreen, type RandomQuestion, type StudyOpen, type Who } from "./screens/HomeScreen";
+import { officialAnswerLines } from "../engine/official-answer-text";
+import { pictureForQuestion, QUESTION_IMAGES, type PictureEntry } from "../engine/question-images";
 import { IntroScreen } from "./screens/IntroScreen";
 import { N400Screen } from "./screens/N400Screen";
 import { PartReportScreen } from "./screens/PartReportScreen";
-import { StudyScreen } from "./screens/StudyScreen";
+import { StudyScreen, studyQuestions } from "./screens/StudyScreen";
 import { ReportScreen } from "./screens/ReportScreen";
 
 interface PracticeAppProps {
@@ -80,8 +82,10 @@ export function PracticeApp({ engine: given, now = defaultNow, seed = defaultSee
   // How the N-400 stage starts with the AI coach: ask first, or open the consent notice at once
   // (the home coach card). For this practice only; a restart asks again.
   const [coachEntry, setCoachEntry] = useState<CoachEntry>("choice");
-  // "Study first" is a view of its own: no session, no scoring, nothing recorded.
+  // "Study first" is a view of its own: no session, no scoring, nothing recorded. A Home tile may
+  // open it on a version (the 65/20 questions, or "Go to question number").
   const [studying, setStudying] = useState(false);
+  const [studyOpen, setStudyOpen] = useState<StudyOpen | null>(null);
   // "Who is practicing?" on Home: in memory only, used by every card after it.
   const [who, setWho] = useState<Who>("none");
   // "Use my name" (decisions log S): the learner's own name, in this component's memory only. It is
@@ -104,6 +108,7 @@ export function PracticeApp({ engine: given, now = defaultNow, seed = defaultSee
   // Leaving Study first lands on the home heading (focus), as after a restart.
   const exitStudy = () => {
     setStudying(false);
+    setStudyOpen(null);
     setOfficer("officer-a");
     setRestarts((n) => n + 1);
   };
@@ -117,7 +122,8 @@ export function PracticeApp({ engine: given, now = defaultNow, seed = defaultSee
           <StudyScreen
             answerKey={(v) => engine.env.answerKey(v)}
             {...(specialConsiderationOffered(engine.env) ? { designated: (v) => engine.env.designated!(v) } : {})}
-            initialSpecialOnly={who === "65/20"}
+            initialSpecialOnly={studyOpen?.specialOnly ?? who === "65/20"}
+            {...(studyOpen === null ? {} : { initialVersion: studyOpen.version, focusGoTo: studyOpen.goTo === true })}
             interpreterNote={who !== "none"}
             {...(engine.env.prepareCivics === undefined ? {} : { prepare: (v) => engine.env.prepareCivics!(v) })}
             onHome={exitStudy}
@@ -148,7 +154,18 @@ export function PracticeApp({ engine: given, now = defaultNow, seed = defaultSee
         onStudy={() => {
           // Study first: one officer for the whole visit.
           officerFromSeed(seed());
+          setStudyOpen(null);
           setStudying(true);
+        }}
+        onStudyAt={(open) => {
+          // The version's answer key and official answers first, then Study opens on it.
+          const show = () => {
+            officerFromSeed(seed());
+            setStudyOpen(open);
+            setStudying(true);
+          };
+          if (engine.env.prepareCivics === undefined) return show();
+          void engine.env.prepareCivics(open.version).catch(() => {}).then(show);
         }}
         onPracticeSeed={officerFromSeed}
         who={who}
@@ -177,6 +194,8 @@ interface ScreenProps {
   afterRestart?: boolean;
   /** Open "Study first" from the home screen. */
   onStudy?: () => void;
+  /** Open Study on a version, the 65/20 questions or "Go to question number" (Home tiles). */
+  onStudyAt?: (open: StudyOpen) => void;
   who?: Who;
   onWho?: (who: Who) => void;
   /** Default "choice": ask before the first N-400 question. */
@@ -201,6 +220,7 @@ export function Screen({
   civicsLockedInBuild,
   afterRestart = false,
   onStudy,
+  onStudyAt,
   who = "none",
   onWho = () => {},
   coachEntry = "choice",
@@ -218,6 +238,53 @@ export function Screen({
   const ownNameOffered = env.content.profiles.some((p) => p.id === OWN_NAME_SCRIPT.baseProfileId);
   // The 65/20 practice, when this build offers it (verified rules and the designated list).
   const specialRules = specialConsiderationOffered(env) ? env.specialRules!() : null;
+  // Home tiles: the size of each question bank (data/test-rules.json), the 2025 test first.
+  const questionCounts = useMemo(
+    () => (["2025", "2008"] as const).map((version) => ({ version, count: env.civicsRules(version).questionPoolSize.value })),
+    [env]
+  );
+  // The Study tile's collage: four pictures of 2025 questions, spread evenly across the bank so they
+  // differ (decorative).
+  const collage = useMemo(() => {
+    const seen = new Set<string>();
+    const all: PictureEntry[] = [];
+    for (const id of Object.keys(QUESTION_IMAGES.questions).filter((q) => q.startsWith("2025-")).sort()) {
+      const picture = pictureForQuestion(id);
+      if (picture === null || seen.has(picture.id) || picture.kind === "diagram") continue;
+      seen.add(picture.id);
+      all.push(picture);
+    }
+    if (all.length < 4) return all;
+    return [0, 1, 2, 3].map((i) => all[Math.floor(((i + 0.5) * all.length) / 4)]!);
+  }, []);
+  // The random question tile: a static question of the 2025 test, in English, with its official answers.
+  const randomQuestion = useCallback(async (): Promise<RandomQuestion | null> => {
+    if (civicsLockedInBuild) return null;
+    try {
+      await env.prepareCivics?.("2025");
+      const loaded = env.answerKey("2025");
+      if (loaded.status !== "ready") return null;
+      const questions = studyQuestions(loaded.key);
+      // Only questions that have a picture (a federal picture or a reviewed diagram).
+      const withPicture = questions.flatMap((entry, i) => {
+        const picture = pictureForQuestion(entry.id);
+        return picture === null ? [] : [{ entry, number: i + 1, picture }];
+      });
+      if (withPicture.length === 0) return null;
+      // Not the practice's seed: this tile is not part of a practice, and must not change its officer or questions.
+      const pick = withPicture[Math.floor(Math.random() * withPicture.length)]!;
+      return {
+        id: pick.entry.id,
+        number: pick.number,
+        total: questions.length,
+        questionText: pick.entry.questionText,
+        answers: officialAnswerLines("2025", pick.entry.id),
+        picture: pick.picture,
+      };
+    } catch {
+      return null;
+    }
+  }, [env, civicsLockedInBuild]);
 
   switch (state.phase) {
     case "home":
@@ -231,6 +298,11 @@ export function Screen({
           who={who}
           onWho={onWho}
           {...(onStudy === undefined ? {} : { onStudy })}
+          {...(onStudyAt === undefined ? {} : { onStudyAt })}
+          questionCounts={questionCounts}
+          {...(specialRules !== null && env.designated !== undefined ? { specialCount: env.designated("2025").length } : {})}
+          randomQuestion={randomQuestion}
+          collage={collage}
           onChoose={(mode) => {
             onCoachEntry("choice");
             // The exception chosen on Home: setup starts with it chosen (it applies to parts with civics).
@@ -341,20 +413,36 @@ export function Screen({
       );
 
     case "report": {
-      if (state.partReport !== null) return <PartReportPage report={state.partReport} restart={restart} />;
+      // Review rows show the question's thumbnail: the picture of the question with that English text.
+      const version = state.setup?.version ?? null;
+      const loaded = version === null ? null : env.answerKey(version);
+      const byText = new Map<string, string>();
+      if (loaded !== null && loaded.status === "ready") for (const entry of loaded.key.values()) byText.set(entry.questionText, entry.id);
+      const pictureForText = (text: string) => {
+        const id = byText.get(text);
+        return id === undefined ? null : pictureForQuestion(id);
+      };
+      if (state.partReport !== null) return <PartReportScreen report={state.partReport} onHome={restart} pictureForText={pictureForText} />;
       const session = engine.buildSession(state);
       if (session === null) return null;
-      return <ReportPage session={session} restart={restart} exception={state.setup?.exception ?? "none"} />;
+      return <ReportPage session={session} restart={restart} exception={state.setup?.exception ?? "none"} pictureForText={pictureForText} />;
     }
   }
 }
 
-function PartReportPage({ report, restart }: { report: NonNullable<PracticeState["partReport"]>; restart: () => void }) {
-  return <PartReportScreen report={report} onHome={restart} />;
-}
 
 /** The full report with the N-400 note and a way back. Focus starts on the report heading. */
-function ReportPage({ session, restart, exception }: { session: InterviewSession; restart: () => void; exception: AgeException }) {
+function ReportPage({
+  session,
+  restart,
+  exception,
+  pictureForText,
+}: {
+  session: InterviewSession;
+  restart: () => void;
+  exception: AgeException;
+  pictureForText: (questionText: string) => PictureEntry | null;
+}) {
   const t = useT();
   const container = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -362,13 +450,13 @@ function ReportPage({ session, restart, exception }: { session: InterviewSession
   }, []);
   return (
     <div className="screen" ref={container}>
-      <ReportScreen session={session} />
+      <ReportScreen session={session} pictureForText={pictureForText} />
       {/* The choice made on Home or in setup, by name: "Practice as 55/15". */}
       {exception !== "none" && <p className="progress-line report__exception">{t("report.exception", { exception })}</p>}
       <p className="note"><LegalText messageKey="report.n400Note" /></p>
       {/* 50/20, 55/15 and 65/20 have no reading and writing: say why, with the USCIS source. */}
       {englishExempt(exception) && <SpecialLanguageLine />}
-      <div className="btn-row">
+      <div className="action-bar">
         <button type="button" className="btn btn--primary" onClick={restart}>
           {t("report.again")}
         </button>

@@ -1,6 +1,6 @@
+/* The header sits on the page colour; its buttons are white tiles. */
 .header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: var(--bg);
 }
 
 /* One row at a phone's normal text size: the logo, then Text size and the language. At larger
@@ -23,7 +23,7 @@
   flex: 1 1 auto;
   min-width: min-content;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: var(--fs-lg);
   line-height: var(--lh-tight);
 }
@@ -49,18 +49,17 @@
   text-align: left;
   min-height: var(--tap-min);
   padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--accent);
-  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  border-radius: 16px;
   background: var(--surface);
-  color: var(--ink);
+  color: var(--accent);
   font-size: var(--fs-meta);
-  font-weight: 600;
+  font-weight: 800;
   cursor: pointer;
 }
 .header__panel {
-  padding-block: var(--space-4);
-  border-top: 1px solid var(--border);
-  background: var(--surface);
+  padding-block: var(--space-2) var(--space-4);
+  background: var(--bg);
 }
 .header__panel[hidden] {
   display: none;
@@ -70,8 +69,8 @@
   font-size: var(--fs-meta);
 }
 .header__button[aria-expanded="true"] {
-  border-color: var(--accent);
-  background: var(--surface-2);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .header__lang {
   gap: var(--space-2);
@@ -80,6 +79,12 @@
   width: 1.25rem;
   height: 1.25rem;
   flex: 0 0 auto;
+  display: none;
+}
+@media (min-width: 720px) {
+  .header__globe {
+    display: inline;
+  }
 }
 /* Forced colours: the open state of a header button is shown by a thicker frame and an underline,
    not by its background (audit A11Y-11). */
@@ -89,20 +94,31 @@
     text-decoration: underline;
   }
 }
-/* Normal size: everything shares one row; labels and the logo may wrap inside themselves.
-   Large and extra large: the buttons may move to a second row. */
-:root[data-text-size="large"] .header__inner,
-:root[data-text-size="extra-large"] .header__inner {
-  flex-wrap: wrap;
-}
+/* The header never wraps: on a phone the two buttons show "Aa" and the language code; their full
+   names are read out (and shown from 720px). */
 .header__actions {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-width: 0;
   flex-wrap: nowrap;
+  gap: var(--space-2);
 }
-:root[data-text-size="large"] .header__actions,
-:root[data-text-size="extra-large"] .header__actions {
-  flex-wrap: wrap;
+.header__glyph {
+  font-weight: 800;
+}
+/* The full names: read out on a phone (they also carry .ll-sr-only), shown from 720px. */
+@media (min-width: 720px) {
+  .header .header__label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  .header__glyph + .header__label {
+    margin-inline-start: var(--space-2);
+  }
 }
 .header__actions > .header__button {
   flex: 0 1 auto;
@@ -116,4 +132,20 @@
 }
 .header__actions > .header__button {
   padding-inline: var(--space-2);
+}
+/* Small phones (320px with extra large text): a smaller wordmark and gaps, so the one row fits with
+   room to spare in every state (also while a full-screen view locks the page). */
+@media (max-width: 360px) {
+  .header__inner {
+    column-gap: var(--space-2);
+  }
+  .header__brand {
+    font-size: min(var(--fs-lg), 22px);
+  }
+  .header__actions {
+    gap: var(--space-1);
+  }
+  .header__actions > .header__button {
+    padding-inline: var(--space-1);
+  }
 }

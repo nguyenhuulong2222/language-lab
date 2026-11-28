@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hệ thống thiết kế</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width:880px;box-sizing:border-box;padding:48px;display:flex;flex-direction:column;gap:36px;background:#ffffff;color:#0d1f3c;font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.5">
+
+<section style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-family:'Playfair Display',Georgia,serif;font-size:40px;color:#0d2052">Hệ thống thiết kế</h1>
+<p style="margin:0;color:#334166">Kiro chỉ dùng các giá trị này. Mọi màu chữ đạt AAA (7:1) trên nền của nó.</p>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:22px;color:#0d2052">Màu</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;font-size:15px">
+<div style="display:flex;flex-direction:column;gap:6px"><div style="height:72px;border-radius:12px;background:#0d2052"></div><b>Navy #0d2052</b><span style="color:#334166">Nút chính, tiêu đề</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="height:72px;border-radius:12px;background:#b22234"></div><b>Red #b22234</b><span style="color:#334166">Micro, số bước. Không dùng cho lỗi</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="height:72px;border-radius:12px;background:#f7f8fc;box-shadow:inset 0 0 0 1px #dde2ef"></div><b>Nền #f7f8fc</b><span style="color:#334166">Nền trang</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="height:72px;border-radius:12px;background:#eef1f8"></div><b>Nhạt #eef1f8</b><span style="color:#334166">Nút phụ, khối gợi ý</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="height:72px;border-radius:12px;background:#0d1f3c"></div><b>Chữ #0d1f3c</b><span style="color:#334166">Chữ chính</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="height:72px;border-radius:12px;background:#334166"></div><b>Chữ phụ #334166</b><span style="color:#334166">Mô tả. Không dùng #5d6b87 cho chữ</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="height:72px;border-radius:12px;background:#e8f4ec"></div><b>Đúng #e8f4ec / #14532d</b><span style="color:#334166">Kết quả đúng</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="height:72px;border-radius:12px;background:#fdf6e3"></div><b>AI #fdf6e3 / #3a2e05</b><span style="color:#334166">Dải báo dịch AI</span></div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:22px;color:#0d2052">Chữ</h2>
+<div style="display:flex;align-items:baseline;gap:20px"><span style="width:130px;flex:none;font-size:15px;color:#334166">Tiêu đề trang</span><span style="font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:#0d2052">Playfair 34/30</span></div>
+<div style="display:flex;align-items:baseline;gap:20px"><span style="width:130px;flex:none;font-size:15px;color:#334166">Câu hỏi</span><span style="font-family:'Playfair Display',serif;font-size:28px;color:#0d2052">Playfair 28 (N-400), 24 (civics)</span></div>
+<div style="display:flex;align-items:baseline;gap:20px"><span style="width:130px;flex:none;font-size:15px;color:#334166">Mục</span><span style="font-size:20px;font-weight:700">Source Serif 20 đậm</span></div>
+<div style="display:flex;align-items:baseline;gap:20px"><span style="width:130px;flex:none;font-size:15px;color:#334166">Nội dung</span><span style="font-size:18px">Source Serif 18, dòng 1.5</span></div>
+<div style="display:flex;align-items:baseline;gap:20px"><span style="width:130px;flex:none;font-size:15px;color:#334166">Nhỏ nhất</span><span style="font-size:16px;color:#334166">Source Serif 16 — không nhỏ hơn</span></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:22px;color:#0d2052">Nút và khoảng cách</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<button style="min-height:64px;padding:0 28px;border:0;border-radius:14px;background:#0d2052;color:#fff;font-size:20px;font-weight:700">Nút chính · 64</button>
+<button style="min-height:56px;padding:0 20px;border:2px solid #0d2052;border-radius:12px;background:#fff;color:#0d2052;font-size:17px;font-weight:700">Đã chọn · 56</button>
+<button style="min-height:56px;padding:0 20px;border:0;border-radius:12px;background:#eef1f8;color:#0d2052;font-size:17px;font-weight:600">Nút phụ · 56</button>
+</div>
+<ul style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px">
+<li>Mỗi màn hình đúng <b>một</b> nút chính màu navy; khi cần, ghim ở đáy màn hình.</li>
+<li>Bỏ viền hộp: thẻ dùng nền trắng + bóng nhẹ <code>0 1px 2px rgba(13,32,82,.08)</code>.</li>
+<li>Bo góc 12 (nút), 14 (thẻ), 16–20 (khối lớn). Khoảng cách 8 / 12 / 16 / 24 / 32.</li>
+<li>Dải AI: một dòng + "Xem thêm"; chi tiết pháp lý mở sau một lần bấm.</li>
+<li>Ở 320 px chữ rất lớn: lưới 2 cột thành 1 cột, không ngắt giữa chữ (<code>overflow-wrap: normal</code>, <code>hyphens: manual</code>).</li>
+</ul>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":1300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

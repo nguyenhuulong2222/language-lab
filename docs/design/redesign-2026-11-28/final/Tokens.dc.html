@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hệ thống D + E</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+code{font-size:15px}
+</style>
+</helmet>
+<div style="width:880px;box-sizing:border-box;padding:44px;display:flex;flex-direction:column;gap:30px;background:#ffffff;color:#0d1f3c;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:17px;line-height:1.5">
+
+<section style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-size:36px;font-weight:800;letter-spacing:-.02em;color:#0d2052">Hệ thống D + E</h1>
+<p style="margin:0;color:#334166">Một font: Plus Jakarta Sans (500/600/700/800), tự lưu trong repo. Chữ đạt AAA trên nền của nó.</p>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:21px;font-weight:800;color:#0d2052">Màu</h2>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:14px">
+<div style="display:flex;flex-direction:column;gap:4px"><div style="height:60px;border-radius:16px;background:#0d2052"></div><b>navy #0d2052</b>nút chính, ô lớn</div>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="height:60px;border-radius:16px;background:#b22234"></div><b>red #b22234</b>chỉ micro, nhãn</div>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="height:60px;border-radius:16px;background:#eef1f7"></div><b>nền #eef1f7</b>nền trang</div>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="height:60px;border-radius:16px;background:#ffffff;box-shadow:inset 0 0 0 1px #dde2ef"></div><b>ô #ffffff</b>ô bento, bong bóng</div>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="height:60px;border-radius:16px;background:#f0f3fa"></div><b>phụ #f0f3fa</b>nút phụ, ô nhập</div>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="height:60px;border-radius:16px;background:#e6f4ea"></div><b>đúng #e6f4ea / #0f3d24</b></div>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="height:60px;border-radius:16px;background:#fff1e6"></div><b>cần ôn #fff1e6 / #7a3306</b></div>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="height:60px;border-radius:16px;background:#fdecee"></div><b>hồng #fdecee / #6e1020</b></div>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="height:60px;border-radius:16px;background:#e7ecfb"></div><b>xanh #e7ecfb / #13286b</b></div>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="height:60px;border-radius:16px;background:#334166"></div><b>chữ phụ #334166</b></div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:21px;font-weight:800;color:#0d2052">Chữ</h2>
+<div style="display:flex;gap:20px;align-items:baseline"><span style="width:150px;flex:none;font-size:15px;color:#334166">Tiêu đề ô lớn</span><span style="font-size:30px;font-weight:800;letter-spacing:-.02em">30 / 800</span></div>
+<div style="display:flex;gap:20px;align-items:baseline"><span style="width:150px;flex:none;font-size:15px;color:#334166">Câu hỏi</span><span style="font-size:26px;font-weight:800">26 học · 20 trong chat</span></div>
+<div style="display:flex;gap:20px;align-items:baseline"><span style="width:150px;flex:none;font-size:15px;color:#334166">Nội dung</span><span>17 / 500–600, dòng 1.45</span></div>
+<div style="display:flex;gap:20px;align-items:baseline"><span style="width:150px;flex:none;font-size:15px;color:#334166">Nhỏ nhất</span><span style="font-size:16px;color:#334166">16 trong app (mockup ghi 14–15 phải nâng lên 16)</span></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:21px;font-weight:800;color:#0d2052">Quy tắc</h2>
+<ul style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px">
+<li>Bo góc: ô bento 28, nút 16–20, chip 99. Khe lưới 10. Không viền, không bóng đổ đậm.</li>
+<li>Một nút chính navy 64 px mỗi màn hình; thanh đáy trắng bo 28 ở trên, có <code>env(safe-area-inset-bottom)</code>.</li>
+<li>Màn thi là chuỗi tin nhắn: viên chức bên trái (trắng), người dùng bên phải (navy), kết quả là nhãn xanh/cam.</li>
+<li>Lưới bento: 2 cột trên điện thoại; 1 cột ở 320 px chữ rất lớn; 4 cột trong khung tối đa 960 px từ 720 px trở lên.</li>
+<li>Chat, học, cài đặt: một cột tối đa 640 px ở giữa trên iPad và máy tính.</li>
+</ul>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
