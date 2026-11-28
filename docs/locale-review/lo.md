@@ -364,13 +364,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | ເລືອກແລ້ວ |
 | `aiNotice.more` | More | ເພີ່ມເຕີມ |
-| `home.who.title` | 1. Who is practicing? | 1. ໃຜກຳລັງຝຶກ? |
 | `home.who.most.title` | Most people | ຄົນສ່ວນໃຫຍ່ |
 | `home.who.most.text` | The usual civics test rules. | ກົດການສອບຄວາມຮູ້ພົນລະເມືອງຕາມປົກກະຕິ. |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | ອາຍຸ 65 ປີຂຶ້ນໄປ, ມີບັດຂຽວ 20 ປີຂຶ້ນໄປ (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | ບໍ່ຕ້ອງສອບພາສາອັງກິດ. ຄຳຖາມໜ້ອຍລົງ: 20 ຂໍ້ທີ່ມີດາວ. |
 | `home.who.notSure` | Not sure? Choose Most people. | ບໍ່ແນ່ໃຈ? ເລືອກ ຄົນສ່ວນໃຫຍ່. |
-| `home.what.title` | 2. What do you want to do? | 2. ທ່ານຢາກເຮັດຫຍັງ? |
 | `home.part.notRequired` | Not required for {exception} | ບໍ່ຈຳເປັນສຳລັບ {exception} |
 | `home.go.start` | Start | ເລີ່ມ |
 | `home.go.open` | Open | ເປີດ |

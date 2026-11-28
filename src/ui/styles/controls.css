@@ -2,7 +2,8 @@
  * Language Lab — shared controls: buttons, fields, choice cards, panels.
  * Tokens only. Every control is at least --tap-min tall. Status never relies on colour alone.
  */
-/* Every button is outlined (secondary) unless it is the one primary action of the screen. */
+/* Every button is a soft tile (secondary) unless it is the one primary action of the screen. No
+   visible border: the fill is the shape. The transparent border shows in forced-colours mode. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -11,12 +12,11 @@
   min-height: var(--tap-min);
   min-width: var(--tap-min);
   padding: var(--space-2) var(--space-5);
-  /* Secondary: white with a navy edge (15:1 against the page). */
-  border: 2px solid var(--accent);
+  border: 2px solid transparent;
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--accent);
-  font-weight: 600;
+  font-weight: 700;
   line-height: var(--lh-snug);
   text-align: center;
   cursor: pointer;
@@ -24,6 +24,7 @@
 /* The one primary action per screen: filled, large bold text, 64px high, full width on a phone. */
 .btn--primary {
   min-height: max(64px, 3.5556rem);
+  border-radius: 20px;
   border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
@@ -39,17 +40,20 @@
 .btn[aria-disabled="true"] {
   cursor: not-allowed;
   background: var(--surface-2);
-  border-color: var(--border);
+  border-color: transparent;
   color: var(--ink-2);
 }
-/* Kept for clarity in the markup: the same as the default .btn. */
+/* Secondary: white on the page; the light tint inside a white tile, so it still shows. */
 .btn--secondary {
   background: var(--surface);
   color: var(--accent);
-  border-color: var(--accent);
+  border-color: transparent;
+}
+:is(.panel, .tile, .choice, .settings, .speak, .field) .btn--secondary {
+  background: var(--surface-2);
 }
 .btn--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--surface-2);
+  background: var(--blue-bg);
 }
 .btn--primary:hover:not(:disabled):not([aria-disabled="true"]) {
   background: var(--accent-mid);
@@ -84,10 +88,11 @@
 .field__label {
   font-weight: 600;
 }
+/* Text boxes keep a visible edge: a field must be found before it is filled in. */
 .field__input {
   width: 100%;
   min-height: 6rem;
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   border: 2px solid var(--ink-2);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -112,28 +117,28 @@ fieldset.choices {
   margin-bottom: var(--space-2);
   font-family: var(--font-display);
   font-size: var(--fs-h3);
-  font-weight: 600;
+  font-weight: 800;
+  color: var(--accent);
 }
-/* The whole row is the target (a <label>), at least 56px high, with a 28px mark. */
+/* The whole tile is the target (a <label>), at least 56px high, with a 28px mark. */
 .choice {
   display: flex;
   align-items: center;
   gap: var(--space-4);
   min-height: var(--tap-min);
-  padding: var(--space-3) var(--space-4);
-  /* A white card; the radio or check mark is the control. Selected: a 2px navy frame and a tint. */
-  border: 2px solid var(--border);
-  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-4);
+  /* A white tile; the radio or check mark is the control. Selected: a 3px navy ring as well. */
+  border: 2px solid transparent;
+  border-radius: 24px;
   background: var(--surface);
-  box-shadow: var(--shadow);
+  font-weight: 700;
   cursor: pointer;
 }
 .choice:hover {
   box-shadow: var(--shadow-hover);
 }
 .choice:has(input:checked) {
-  border-color: var(--accent);
-  background: var(--surface-2);
+  box-shadow: inset 0 0 0 3px var(--accent);
 }
 .choice:has(input:focus-visible) {
   outline: var(--focus-width) solid var(--focus-color);
@@ -155,15 +160,15 @@ fieldset.choices {
   color: var(--ink-2);
 }
 
+/* A white tile: no border, no shadow, large radius. */
 .panel {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  border: 0;
+  border-radius: var(--radius-lg);
   background: var(--surface);
-  box-shadow: var(--shadow);
 }
 .panel--well {
   background: var(--surface-2);
@@ -174,8 +179,6 @@ fieldset.choices {
 }
 .note {
   margin: 0;
-  padding-left: var(--space-3);
-  border-left: 3px solid var(--border);
   font-size: var(--fs-meta);
   color: var(--ink-2);
   max-width: var(--measure);
@@ -207,9 +210,9 @@ fieldset.choices {
     border: 3px double HighlightText;
   }
 }
-/* Very long words (125% text, 320px) wrap inside the button instead of overflowing (A11Y-13). */
+/* Whole words inside buttons (no mid-word breaks); a word longer than the button may still wrap. */
 .btn {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 /* Forced colours: a button that cannot be used yet (aria-disabled) looks different (ui-reviewer). */
 @media (forced-colors: active) {
@@ -221,7 +224,7 @@ fieldset.choices {
 /* Long words in a choice label wrap inside the card (125% text, 320px). */
 .choice__text {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 /* A large secondary control (the play button, the microphone): 64px, large bold text. */
 .btn--large {
@@ -247,8 +250,8 @@ fieldset.choices {
 /* "How to allow the microphone": a tappable heading row that opens short steps. */
 .mic-help {
   padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--ink-2);
-  border-radius: var(--radius-md);
+  border: 0;
+  border-radius: 24px;
   background: var(--surface);
 }
 .mic-help__summary {
@@ -268,7 +271,8 @@ fieldset.choices {
 /* A result: a big headline first ("This counts" / "Not yet"), then one short reason. */
 .result-headline {
   margin: 0;
-  font-size: var(--fs-h1);
+  font-size: var(--fs-h2);
+  font-weight: 800;
   line-height: var(--lh-tight);
 }
 .result-reason {
@@ -330,4 +334,37 @@ fieldset.choices {
 .result-headline .icon-inline,
 .result-headline .icon-inline--attention {
   color: currentColor;
+}
+/* The pinned bottom action bar (redesign 2026-11-28): white, rounded on top, above the phone's home
+   indicator. It holds the screen's one primary button (Start, Next question, Practice again). */
+.action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: var(--space-3) var(--gutter) var(--bar-pad-bottom);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--surface);
+  box-shadow: 0 -2px 12px rgba(13, 32, 82, 0.06);
+}
+.action-bar > .btn--primary,
+.action-bar > .btn-pair,
+.action-bar > .btn-row > .btn--primary {
+  width: 100%;
+}
+/* Keyboard focus never hides under the pinned bar. */
+html:has(.action-bar) {
+  scroll-padding-bottom: 8rem;
+}
+/* A white tile (redesign 2026-11-28): radius 28, no border, no shadow. */
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }

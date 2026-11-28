@@ -364,13 +364,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | Napili |
 | `aiNotice.more` | More | Higit pa |
-| `home.who.title` | 1. Who is practicing? | 1. Sino ang nagsasanay? |
 | `home.who.most.title` | Most people | Karamihan ng tao |
 | `home.who.most.text` | The usual civics test rules. | Ang karaniwang patakaran ng pagsusulit sa sibika. |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | 65 taong gulang pataas, may green card nang 20 taon o higit pa (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | Walang pagsusulit sa Ingles. Mas kaunting tanong sa sibika: ang 20 na may bituin. |
 | `home.who.notSure` | Not sure? Choose Most people. | Hindi sigurado? Piliin ang Karamihan ng tao. |
-| `home.what.title` | 2. What do you want to do? | 2. Ano ang gusto mong gawin? |
 | `home.part.notRequired` | Not required for {exception} | Hindi kailangan para sa {exception} |
 | `home.go.start` | Start | Simulan |
 | `home.go.open` | Open | Buksan |

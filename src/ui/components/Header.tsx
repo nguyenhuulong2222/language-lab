@@ -1,6 +1,7 @@
 /**
- * App header, one row at a phone's normal text size: the navy wordmark "Language Lab", then
- * "Text size" and the language button (globe and the language's own name). "About & disclaimer"
+ * App header, always one row: the navy wordmark "Language Lab", then "Text size and voice" and the
+ * language button. On a phone they show "Aa" and the language code (their full names are read out);
+ * from 720px the names are shown too. "About & disclaimer"
  * is in the footer; going home is "Back to Home" at the top of each screen (BackToHome). The panels
  * open below the header, in the page flow, so they never run off a narrow screen.
  *
@@ -17,6 +18,14 @@ import "./Header.css";
 
 type PanelName = "language" | "settings";
 
+/** A window event that opens the "Text size and voice" panel (the officer row in setup). */
+const OPEN_SETTINGS_EVENT = "languagelab:open-settings";
+
+/** Open the "Text size and voice" panel in the header, and bring it into view. */
+export function openSettingsPanel(): void {
+  window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT));
+}
+
 export function Header({ onLanguage }: { onLanguage?: () => boolean }) {
   const t = useT();
   const language = useLanguage();
@@ -26,6 +35,11 @@ export function Header({ onLanguage }: { onLanguage?: () => boolean }) {
   const buttons = useRef<Record<PanelName, HTMLButtonElement | null>>({ language: null, settings: null });
 
   const panels = useRef<Record<PanelName, HTMLDivElement | null>>({ language: null, settings: null });
+  useEffect(() => {
+    const open = () => setPanel("settings");
+    window.addEventListener(OPEN_SETTINGS_EVENT, open);
+    return () => window.removeEventListener(OPEN_SETTINGS_EVENT, open);
+  }, []);
   // Opening a panel moves focus into it (the language menu focuses its own current choice).
   useEffect(() => {
     if (panel !== null && panel !== "language") panels.current[panel]?.focus();
@@ -67,7 +81,10 @@ export function Header({ onLanguage }: { onLanguage?: () => boolean }) {
             aria-controls={ids.settings}
             onClick={() => toggle("settings")}
           >
-            {t("header.settings")}
+            <span className="header__glyph" aria-hidden="true">
+              {t("settings.textSize.sample")}
+            </span>
+            <span className="header__label ll-sr-only">{t("header.settings")}</span>
           </button>
           <button
             type="button"
@@ -84,8 +101,13 @@ export function Header({ onLanguage }: { onLanguage?: () => boolean }) {
             }}
           >
             <GlobeIcon className="header__globe" />
+            <span className="header__glyph" aria-hidden="true">
+              {language.toUpperCase()}
+            </span>
             <span className="ll-sr-only">{t("lang.label")}: </span>
-            <span lang={languageInfo(language).htmlLang}>{languageInfo(language).endonym}</span>
+            <span className="header__label ll-sr-only" lang={languageInfo(language).htmlLang}>
+              {languageInfo(language).endonym}
+            </span>
           </button>
         </div>
       </div>

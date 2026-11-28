@@ -1,0 +1,58 @@
+/* Setup (redesign 2026-11-28): the choices as tile pairs, the officer row, and the pinned Start bar. */
+.screen--setup fieldset.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+/* Notes, the own-name field and the 65/20 note take the whole row. */
+.screen--setup fieldset.choices > :not(.choice) {
+  grid-column: 1 / -1;
+}
+/* A choice tile: the mark on top, the words under it. */
+.screen--setup .choice {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+.screen--setup .choice__text {
+  font-size: var(--fs-body);
+  font-weight: 800;
+  line-height: var(--lh-snug);
+}
+.screen--setup .choice__sub {
+  font-weight: 600;
+}
+/* The officer row: who asks, and the button that opens the settings to change it. */
+.setup-officer {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.setup-officer__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.setup-officer__title {
+  font-size: var(--fs-h4);
+}
+.setup-officer__choice {
+  font-size: var(--fs-meta);
+  color: var(--ink-2);
+}
+/* One column on small phones and with large text, so words never break. */
+@media (max-width: 360px) {
+  .screen--setup fieldset.choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  :root:is([data-text-size="large"], [data-text-size="extra-large"]) .screen--setup fieldset.choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

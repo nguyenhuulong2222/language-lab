@@ -45,7 +45,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
   return (
     <div className="settings" role="group" aria-label={t("settings.title")}>
       <p className="panel__title">{t("settings.title")}</p>
-      <fieldset className="choices">
+      <fieldset className="choices tile settings__section">
         <legend className="choices__legend settings__legend">{t("settings.textSize.legend")}</legend>
         <div className="size-choices">
           {TEXT_SIZES.map((size) => (
@@ -70,6 +70,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           ))}
         </div>
       </fieldset>
+      <div className="tile settings__section">
       <div className="settings__switch-row">
         <span id={slowId} className="settings__legend">
           {t("settings.slow.label")}
@@ -92,7 +93,8 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
       <p id={slowHelpId} className="note">
         {t("settings.slow.help")}
       </p>
-      <fieldset className="choices">
+      </div>
+      <fieldset className="choices tile settings__section settings__officers">
         <legend className="choices__legend settings__legend">{t("settings.officer.legend")}</legend>
         {OFFICER_VOICE_CHOICES.map((choice) => (
           <div key={choice} className="officer-choice">

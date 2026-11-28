@@ -364,13 +364,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | 已選擇 |
 | `aiNotice.more` | More | 更多 |
-| `home.who.title` | 1. Who is practicing? | 1. 誰在練習？ |
 | `home.who.most.title` | Most people | 大多數人 |
 | `home.who.most.text` | The usual civics test rules. | 一般的公民常識考試規則。 |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | 65 歲或以上，持綠卡 20 年或更久 (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | 不考英文。公民常識問題較少：20 個有星號的問題。 |
 | `home.who.notSure` | Not sure? Choose Most people. | 不確定？請選「大多數人」。 |
-| `home.what.title` | 2. What do you want to do? | 2. 您想做什麼？ |
 | `home.part.notRequired` | Not required for {exception} | {exception} 不需要 |
 | `home.go.start` | Start | 開始 |
 | `home.go.open` | Open | 開啟 |

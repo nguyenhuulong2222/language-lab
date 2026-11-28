@@ -25,9 +25,15 @@ html[data-text-size="large"] {
 html[data-text-size="extra-large"] {
   font-size: 150%;
 }
-/* Long words and numbers wrap instead of running off a narrow screen */
+/* Whole words only: no break inside a word, no automatic hyphens (redesign 2026-11-28). Layouts
+   give text enough room instead (one column at 320px with extra large text). */
 body {
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+/* An address or a long link may still wrap at any point rather than run off the screen. */
+a {
+  overflow-wrap: anywhere;
 }
 
 body {
@@ -35,6 +41,7 @@ body {
   min-height: 100vh;
   font-family: var(--font-body);
   font-size: var(--fs-body);
+  font-weight: 500;
   line-height: var(--lh-body);
   color: var(--ink);
   background-color: var(--bg);
@@ -42,21 +49,23 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Headings: Playfair Display, navy */
+/* Headings: Plus Jakarta Sans 800, navy, slightly tight */
 h1,
 h2,
 h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
   color: var(--accent);
 }
-/* A small uppercase label: red, bold, letter-spaced, never below 16px (step line, badges). */
+/* A small uppercase label: red, bold, letter-spaced. Red text only at 18.7px bold or more (large
+   text, 4.5:1), so the label never goes below that. */
 .label-caps {
   font-family: var(--font-body);
-  font-size: max(16px, var(--fs-meta));
+  font-size: max(18.7px, var(--fs-meta));
   font-weight: 700;
   letter-spacing: var(--label-tracking);
   text-transform: uppercase;

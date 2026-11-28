@@ -364,13 +364,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | Xaiv lawm |
 | `aiNotice.more` | More | Ntxiv |
-| `home.who.title` | 1. Who is practicing? | 1. Leej twg xyaum? |
 | `home.who.most.title` | Most people | Feem ntau tib neeg |
 | `home.who.most.text` | The usual civics test rules. | Cov cai xeem kev kawm txog teb chaws ib txwm. |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | Hnub nyoog 65 xyoo los yog laus dua, muaj daim green card 20 xyoo los yog ntev dua (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | Tsis xeem lus Askiv. Cov lus nug tsawg dua: 20 lo uas muaj hnub qub. |
 | `home.who.notSure` | Not sure? Choose Most people. | Tsis paub meej? Xaiv Feem ntau tib neeg. |
-| `home.what.title` | 2. What do you want to do? | 2. Koj xav ua dab tsi? |
 | `home.part.notRequired` | Not required for {exception} | Tsis tas rau {exception} |
 | `home.go.start` | Start | Pib |
 | `home.go.open` | Open | Qhib |

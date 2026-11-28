@@ -364,13 +364,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | ရွေးထားသည် |
 | `aiNotice.more` | More | ထပ်ကြည့်ရန် |
-| `home.who.title` | 1. Who is practicing? | 1. ဘယ်သူ လေ့ကျင့်နေသလဲ။ |
 | `home.who.most.title` | Most people | လူအများစု |
 | `home.who.most.text` | The usual civics test rules. | ပုံမှန် နိုင်ငံသားပညာ စာမေးပွဲ စည်းမျဉ်းများ။ |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | အသက် ၆၅ နှင့်အထက်၊ ဂရင်းကတ် ၂၀ နှစ်နှင့်အထက် (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | အင်္ဂလိပ်စာမေးပွဲ မရှိ။ မေးခွန်း နည်းသည်- ကြယ်ပြ ၂၀ ခု။ |
 | `home.who.notSure` | Not sure? Choose Most people. | မသေချာလျှင် လူအများစု ကို ရွေးပါ။ |
-| `home.what.title` | 2. What do you want to do? | 2. ဘာလုပ်ချင်သလဲ။ |
 | `home.part.notRequired` | Not required for {exception} | {exception} အတွက် မလိုအပ်ပါ |
 | `home.go.start` | Start | စတင်ရန် |
 | `home.go.open` | Open | ဖွင့်ရန် |

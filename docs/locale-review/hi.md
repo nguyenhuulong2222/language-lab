@@ -364,13 +364,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | चुना गया |
 | `aiNotice.more` | More | और जानें |
-| `home.who.title` | 1. Who is practicing? | 1. कौन अभ्यास कर रहा है? |
 | `home.who.most.title` | Most people | ज़्यादातर लोग |
 | `home.who.most.text` | The usual civics test rules. | नागरिक शास्त्र परीक्षा के सामान्य नियम। |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | 65 या उससे ज़्यादा उम्र, 20 साल या उससे ज़्यादा से ग्रीन कार्ड (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | अंग्रेज़ी की परीक्षा नहीं। नागरिक शास्त्र के कम प्रश्न: तारे वाले 20। |
 | `home.who.notSure` | Not sure? Choose Most people. | पक्का नहीं? ‘ज़्यादातर लोग’ चुनें। |
-| `home.what.title` | 2. What do you want to do? | 2. आप क्या करना चाहते हैं? |
 | `home.part.notRequired` | Not required for {exception} | {exception} के लिए ज़रूरी नहीं |
 | `home.go.start` | Start | शुरू करें |
 | `home.go.open` | Open | खोलें |

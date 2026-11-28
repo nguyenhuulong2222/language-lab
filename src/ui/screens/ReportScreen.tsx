@@ -35,12 +35,29 @@ export function ReportScreen({ session }: ReportScreenProps) {
 
   const passed = report.practiceResult === "practice_passed";
   const profileName = formatProfileName(session.fictionalProfileId);
+  // The big figure in the navy tile: this session's civics count, from its own summary line.
+  const civicsLine = report.stageSummaries
+    .find((s) => s.stage === "civics")
+    ?.summaryLines?.find((l) => l.key === "report.line.civics.correct" && l.params !== undefined);
+  const civicsFigure =
+    civicsLine?.params !== undefined && typeof civicsLine.params["correct"] === "number" && typeof civicsLine.params["scored"] === "number"
+      ? { correct: civicsLine.params["correct"], scored: civicsLine.params["scored"] }
+      : null;
   
 
   return (
     <article className="report">
       <header className="report__header">
         <p className="report__overline">{t("report.overline")}</p>
+        {civicsFigure !== null && (
+          <p className="report__figure">
+            <span aria-hidden="true">
+              {civicsFigure.correct}
+              <span className="report__figure-of">/{civicsFigure.scored}</span>
+            </span>
+            <span className="ll-sr-only">{t("report.line.civics.correct", civicsFigure)}</span>
+          </p>
+        )}
         <h1 className="report__title" tabIndex={-1}>
           {passed ? t("report.title.onTrack") : t("report.title.review")}
         </h1>
@@ -135,7 +152,7 @@ function StageSummaryCard({ summary }: { summary: StageSummary }) {
   const meta = STAGES[stageIndex(summary.stage)];
   const hasReview = summary.reviewItems.length > 0;
   return (
-    <li className="stage-card">
+    <li className={hasReview ? "stage-card stage-card--review" : "stage-card stage-card--ok"}>
       <div className="stage-card__head">
         <h3 className="stage-card__title">{t(meta.labelKey)}</h3>
         <StatusBadge

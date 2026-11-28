@@ -246,8 +246,8 @@ describe("header settings", () => {
     fireEvent.click(document.querySelector<HTMLButtonElement>(".header__lang")!);
     fireEvent.click(document.querySelector<HTMLButtonElement>('.language-menu__option[lang="vi"]')!);
     await waitFor(() => expect(document.documentElement.lang).toBe("vi"));
-    // Home: "2. What do you want to do?" in Vietnamese.
-    expect(document.body.textContent).toContain("2. Bạn muốn làm gì?");
+    // Home: "Or practice one part" in Vietnamese.
+    expect(document.body.textContent).toContain("Hoặc luyện từng phần");
     fireEvent.click(screen.getByRole("button", { name: (n) => n.startsWith("Đọc") }));
     await waitFor(() => expect(document.querySelector(".prompt")).not.toBeNull());
     expect(document.querySelector(".prompt")!.getAttribute("lang")).toBe("en");
@@ -322,7 +322,7 @@ describe("the whole interface follows the language (L3)", () => {
     await waitFor(() => expect(h1()).toBe(VI["home.title"]));
     await waitFor(() => expect(document.documentElement.lang).toBe("vi"));
     const body = document.body.textContent!;
-    expect(body).toContain(VI["home.what.title"]);
+    expect(body).toContain(VI["home.parts.title"]);
     expect(body).toContain(VI["home.who.special.title"]);
     expect(screen.getByRole("button", { name: `${VI["home.full.title"]} ${VI["home.go.start"]}` })).toBeTruthy();
     expect(headerText()).toContain(VI["header.settings"]);
@@ -333,7 +333,7 @@ describe("the whole interface follows the language (L3)", () => {
     fireEvent.click(grid.querySelector<HTMLButtonElement>('.language-menu__option[lang="en"]')!);
     await waitFor(() => expect(h1()).toBe(EN["home.title"]));
     await waitFor(() => expect(document.documentElement.lang).toBe("en"));
-    expect(document.body.textContent).toContain(EN["home.what.title"]);
+    expect(document.body.textContent).toContain(EN["home.parts.title"]);
     expect(headerText()).toContain(EN["header.settings"]);
     expect(document.querySelector(".ai-notice")).toBeNull();
   });

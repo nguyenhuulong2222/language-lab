@@ -21,7 +21,7 @@
   width: 100%;
   min-height: var(--tap-min);
   padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--ink-3);
+  border: 2px solid transparent;
   border-radius: var(--radius-md);
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -58,7 +58,6 @@
 .home-language {
   margin: 0 0 var(--space-3);
   padding: var(--space-2) 0 var(--space-3);
-  border-bottom: 2px solid var(--border);
 }
 .language-menu--home .language-menu__title {
   margin-bottom: var(--space-2);
@@ -76,6 +75,12 @@
 }
 :root[data-text-size="extra-large"] .language-menu--home .language-menu__list {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* Small phones with large text: one name per row. */
+@media (max-width: 360px) {
+  :root:is([data-text-size="large"], [data-text-size="extra-large"]) .language-menu--home .language-menu__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 /* Every button fills its cell, so all buttons in a row are the same height. */
 .language-menu--home .language-menu__list > li {
@@ -97,10 +102,11 @@
   text-align: center;
   line-height: var(--lh-tight);
 }
+/* Whole names only: never "Portugu / ês". A cell too narrow for a name is caught by the layout check. */
 .language-menu--home .language-menu__name {
   min-width: 0;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 /* Chinese breaks only before the bracket ("中文" / "（繁體）"), not inside a word. */
 .language-menu--home .language-menu__name:lang(zh) {

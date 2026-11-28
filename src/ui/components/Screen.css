@@ -16,7 +16,8 @@
 }
 .take__title {
   font-size: var(--fs-h1);
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 /* Programmatic focus after a screen change shows no ring; keyboard focus still does. */
 .take__title:focus:not(:focus-visible) {
@@ -28,12 +29,14 @@
   color: var(--ink-2);
   max-width: var(--measure);
 }
-/* The question or sentence: body font (Playfair Display is for headings only), large and semi-bold */
+/* The question or sentence: large, extra bold, navy (26px at normal text size). */
 .prompt {
   font-family: var(--font-body);
-  font-size: var(--fs-h2);
-  font-weight: 600;
-  line-height: var(--lh-body);
+  font-size: 1.4445rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--accent);
 }
 .progress-line {
   font-family: var(--font-body);
@@ -83,9 +86,10 @@
   gap: var(--space-4);
 }
 .credit-list__item {
-  border-top: 1px solid var(--border);
-  padding-top: var(--space-3);
-  overflow-wrap: anywhere;
+  padding: var(--space-4);
+  border-radius: 24px;
+  background: var(--surface);
+  overflow-wrap: break-word;
 }
 .credit-font a,
 .credit-list a {

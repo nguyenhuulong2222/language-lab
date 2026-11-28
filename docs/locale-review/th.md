@@ -364,13 +364,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | เลือกแล้ว |
 | `aiNotice.more` | More | เพิ่มเติม |
-| `home.who.title` | 1. Who is practicing? | 1. ใครกำลังฝึก? |
 | `home.who.most.title` | Most people | คนส่วนใหญ่ |
 | `home.who.most.text` | The usual civics test rules. | กฎการสอบหน้าที่พลเมืองตามปกติ |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | อายุ 65 ปีขึ้นไป มีกรีนการ์ด 20 ปีขึ้นไป (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | ไม่ต้องสอบภาษาอังกฤษ คำถามน้อยลง: 20 ข้อที่มีดาว |
 | `home.who.notSure` | Not sure? Choose Most people. | ไม่แน่ใจ? เลือก คนส่วนใหญ่ |
-| `home.what.title` | 2. What do you want to do? | 2. คุณอยากทำอะไร? |
 | `home.part.notRequired` | Not required for {exception} | ไม่จำเป็นสำหรับ {exception} |
 | `home.go.start` | Start | เริ่ม |
 | `home.go.open` | Open | เปิด |

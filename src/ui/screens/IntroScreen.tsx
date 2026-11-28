@@ -19,7 +19,18 @@ import { TakeHeader } from "../components/TakeHeader";
 import { formatDate } from "../format";
 import type { CivicsPracticeRules } from "../../engine/test-rules-loader";
 import { EXCEPTIONS_URL, SpecialConsiderationNote } from "../components/SpecialConsiderationNote";
+import { openSettingsPanel } from "../components/Header";
+import { useSettings, type OfficerVoiceChoice } from "../settings";
 import "../components/Screen.css";
+import "./IntroScreen.css";
+
+/** The officer choice of the comfort settings, as the settings panel names it. */
+const OFFICER_CHOICE_LABEL: Record<OfficerVoiceChoice, MessageKey> = {
+  rotate: "settings.officer.rotate",
+  "officer-a": "settings.officer.a",
+  "officer-b": "settings.officer.b",
+  "officer-c": "settings.officer.c",
+};
 
 interface IntroScreenProps {
   profiles: readonly PracticeProfile[];
@@ -56,6 +67,8 @@ const NAME_PROBLEM: Record<"empty" | "tooLong" | "characters", MessageKey> = {
 };
 export function IntroScreen({ profiles, boundaryDate, needs, onStart, exceptions, ownNameBaseProfileId, focusOnFirstRender = true }: IntroScreenProps) {
   const t = useT();
+  const { officerVoice } = useSettings();
+  const officerTitleId = useId();
   const language = useLanguage();
   const [profileId, setProfileId] = useState<string | null>(null);
   // The learner's own name: React state only (decisions log S).
@@ -83,7 +96,7 @@ export function IntroScreen({ profiles, boundaryDate, needs, onStart, exceptions
   };
 
   return (
-    <div className="screen">
+    <div className="screen screen--setup">
       <TakeHeader stage="intro" title={t("setup.title")} lead={t("setup.lead")} focusOnFirstRender={focusOnFirstRender} />
 
       <ScreenHelp screen="setup" />
@@ -220,7 +233,19 @@ export function IntroScreen({ profiles, boundaryDate, needs, onStart, exceptions
             {exception === "65/20" && exceptions.special !== null && <SpecialConsiderationNote rules={exceptions.special} languageLine={false} />}
           </fieldset>
         )}
-        <div className="btn-row">
+        {/* The officer who asks: the choice of the comfort settings, changed in the header panel. */}
+        <section className="tile setup-officer" aria-labelledby={officerTitleId}>
+          <div className="setup-officer__text">
+            <h2 id={officerTitleId} className="setup-officer__title">
+              {t("settings.officer.legend")}
+            </h2>
+            <p className="setup-officer__choice">{t(OFFICER_CHOICE_LABEL[officerVoice])}</p>
+          </div>
+          <button type="button" className="btn btn--secondary" onClick={openSettingsPanel}>
+            {t("header.settings")}
+          </button>
+        </section>
+        <div className="action-bar">
           <button
             type="button"
             className="btn btn--primary"
@@ -234,11 +259,11 @@ export function IntroScreen({ profiles, boundaryDate, needs, onStart, exceptions
           >
             {t("intro.start")}
           </button>
-        </div>
-        {/* A new element after each press, so a screen reader announces the hint again. */}
+          {/* A new element after each press, so a screen reader announces the hint again. */}
         <p id="intro-start-hint" key={presses} className="status" role={presses > 0 && !ready ? "alert" : undefined}>
           {ready ? "" : t("intro.startHint")}
         </p>
+        </div>
       </div>
     </div>
   );

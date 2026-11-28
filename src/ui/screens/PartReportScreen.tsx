@@ -32,7 +32,7 @@ export function PartReportScreen({ report, onHome }: { report: PartReport; onHom
         <PartBody report={report} />
         <Disclaimer variant="prominent" id="part-report-disclaimer" messageKey="disclaimer.report" />
         <p className="progress-line">{t("report.generated", { datetime: formatDateTime(report.generatedAt, language) })}</p>
-        <div className="btn-row">
+        <div className="action-bar">
           <button type="button" className="btn btn--primary" onClick={onHome}>
             {t("report.home")}
           </button>

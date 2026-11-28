@@ -364,13 +364,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | Đã chọn |
 | `aiNotice.more` | More | Xem thêm |
-| `home.who.title` | 1. Who is practicing? | 1. Ai đang luyện tập? |
 | `home.who.most.title` | Most people | Mọi người |
 | `home.who.most.text` | The usual civics test rules. | Quy định thông thường của bài thi kiến thức công dân. |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | Từ 65 tuổi trở lên, có thẻ xanh từ 20 năm (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | Không thi tiếng Anh. Ít câu hỏi hơn: 20 câu có dấu sao. |
 | `home.who.notSure` | Not sure? Choose Most people. | Chưa chắc? Hãy chọn Mọi người. |
-| `home.what.title` | 2. What do you want to do? | 2. Bạn muốn làm gì? |
 | `home.part.notRequired` | Not required for {exception} | Không bắt buộc với {exception} |
 | `home.go.start` | Start | Bắt đầu |
 | `home.go.open` | Open | Mở |

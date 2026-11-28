@@ -364,13 +364,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | Chwazi |
 | `aiNotice.more` | More | Plis |
-| `home.who.title` | 1. Who is practicing? | 1. Kiyès k ap pratike? |
 | `home.who.most.title` | Most people | Pifò moun |
 | `home.who.most.text` | The usual civics test rules. | Règ nòmal egzamen sivik la. |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | 65 an oswa plis, kat vèt depi 20 an oswa plis (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | Pa gen egzamen angle. Mwens kesyon sivik: 20 ki gen zetwal yo. |
 | `home.who.notSure` | Not sure? Choose Most people. | Ou pa sèten? Chwazi Pifò moun. |
-| `home.what.title` | 2. What do you want to do? | 2. Kisa ou vle fè? |
 | `home.part.notRequired` | Not required for {exception} | Pa obligatwa pou {exception} |
 | `home.go.start` | Start | Kòmanse |
 | `home.go.open` | Open | Louvri |

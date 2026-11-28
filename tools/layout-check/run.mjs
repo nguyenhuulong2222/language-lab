@@ -409,6 +409,10 @@ async function checkConfiguration(cdp, size, lang) {
   await cdp.evaluate("window.scrollTo(0, 0)");
 
   // Study first and the picture credits
+  // Home offers the practice test, so it must offer Study too: never skip it silently.
+  if (!(await cdp.evaluate(`window.__lab.has(${js(L("home.study.title"))})`)) && (await cdp.evaluate(`window.__lab.has(${js(L("home.full.title"))})`))) {
+    throw new Error(`Home offers the practice test but no "${L("home.study.title")}" tile`);
+  }
   if (await cdp.evaluate(`window.__lab.has(${js(L("home.study.title"))})`)) {
     await click(L("home.study.title"));
     await record("study-choose");

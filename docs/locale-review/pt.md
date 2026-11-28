@@ -364,13 +364,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | Selecionado |
 | `aiNotice.more` | More | Mais |
-| `home.who.title` | 1. Who is practicing? | 1. Quem vai praticar? |
 | `home.who.most.title` | Most people | A maioria das pessoas |
 | `home.who.most.text` | The usual civics test rules. | As regras normais do teste de educação cívica. |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | 65 anos ou mais, green card há 20 anos ou mais (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | Sem teste de inglês. Menos perguntas de educação cívica: as 20 com estrela. |
 | `home.who.notSure` | Not sure? Choose Most people. | Não tem certeza? Escolha A maioria das pessoas. |
-| `home.what.title` | 2. What do you want to do? | 2. O que você quer fazer? |
 | `home.part.notRequired` | Not required for {exception} | Não é obrigatório para {exception} |
 | `home.go.start` | Start | Começar |
 | `home.go.open` | Open | Abrir |

@@ -364,13 +364,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | Выбрано |
 | `aiNotice.more` | More | Подробнее |
-| `home.who.title` | 1. Who is practicing? | 1. Кто тренируется? |
 | `home.who.most.title` | Most people | Большинство людей |
 | `home.who.most.text` | The usual civics test rules. | Обычные правила экзамена по граждановедению. |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | 65 лет и старше, грин-карта 20 лет и больше (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | Без экзамена по английскому. Меньше вопросов: 20 со звёздочкой. |
 | `home.who.notSure` | Not sure? Choose Most people. | Не уверены? Выберите «Большинство людей». |
-| `home.what.title` | 2. What do you want to do? | 2. Что вы хотите сделать? |
 | `home.part.notRequired` | Not required for {exception} | Не требуется для {exception} |
 | `home.go.start` | Start | Начать |
 | `home.go.open` | Open | Открыть |

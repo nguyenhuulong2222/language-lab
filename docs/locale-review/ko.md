@@ -364,13 +364,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `settings.textSize.sample` | Aa | Aa |
 | `lang.selected` | Selected | 선택됨 |
 | `aiNotice.more` | More | 더 보기 |
-| `home.who.title` | 1. Who is practicing? | 1. 누가 연습하나요? |
 | `home.who.most.title` | Most people | 대부분의 사람 |
 | `home.who.most.text` | The usual civics test rules. | 일반적인 시민 상식 시험 규칙. |
 | `home.who.special.title` | 65 or older, green card for 20 years or more (65/20) | 65세 이상, 영주권 20년 이상 (65/20) |
 | `home.who.special.text` | No English test. Fewer civics questions: the 20 starred ones. | 영어 시험 없음. 시민 상식 질문이 더 적음: 별표 20개. |
 | `home.who.notSure` | Not sure? Choose Most people. | 잘 모르겠다면 ‘대부분의 사람’을 고르세요. |
-| `home.what.title` | 2. What do you want to do? | 2. 무엇을 하고 싶나요? |
 | `home.part.notRequired` | Not required for {exception} | {exception}에는 필요 없음 |
 | `home.go.start` | Start | 시작 |
 | `home.go.open` | Open | 열기 |
