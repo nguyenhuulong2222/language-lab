@@ -337,7 +337,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `coach.kind.streetAddress` | a street address | una dirección |
 | `coach.kind.zipCode` | a ZIP code with a state | un código postal con un estado |
 | `coach.notice.limits` | The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name. | La revisión también busca direcciones y códigos postales, pero no puede encontrar nombres. No diga ni escriba el nombre de una persona real. |
-| `home.textSizeHint` | Text too small? Tap Text size at the top. | ¿La letra es muy pequeña? Toque Tamaño del texto arriba. |
 | `audio.playing` | Playing… | Reproduciendo… |
 | `audio.playSentence` | Play the sentence | Escuchar la oración |
 | `voice.gotIt` | Got it. Tap to speak again | Listo. Toque para hablar otra vez |
@@ -423,3 +422,4 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.random` | Random question | Pregunta al azar |
 | `home.tile.goTo` | Go to # | Ir al n.º |
 | `home.tile.coach` | AI coach | Entrenador IA |
+| `home.tile.star` | 65/20 questions | Preguntas para 65/20 |

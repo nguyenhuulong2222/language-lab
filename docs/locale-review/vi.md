@@ -337,7 +337,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `coach.kind.streetAddress` | a street address | một địa chỉ nhà |
 | `coach.kind.zipCode` | a ZIP code with a state | một mã ZIP kèm tên tiểu bang |
 | `coach.notice.limits` | The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name. | Phần kiểm tra cũng tìm địa chỉ nhà và mã ZIP, nhưng không thể tìm ra tên người. Đừng nói hay gõ tên của một người thật. |
-| `home.textSizeHint` | Text too small? Tap Text size at the top. | Chữ quá nhỏ? Chạm vào Cỡ chữ ở trên cùng. |
 | `audio.playing` | Playing… | Đang phát… |
 | `audio.playSentence` | Play the sentence | Nghe câu |
 | `voice.gotIt` | Got it. Tap to speak again | Đã nghe. Chạm để nói lại |
@@ -423,6 +422,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.random` | Random question | Câu ngẫu nhiên |
 | `home.tile.goTo` | Go to # | Tìm số câu |
 | `home.tile.coach` | AI coach | Huấn luyện AI |
+| `home.tile.star` | 65/20 questions | Câu hỏi diện 65/20 |
 
 ## Lines marked ⚠ (meaning differs a little)
 

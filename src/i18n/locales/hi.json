@@ -318,7 +318,6 @@
   "coach.kind.streetAddress": "एक गली का पता",
   "coach.kind.zipCode": "राज्य के साथ एक ZIP कोड",
   "coach.notice.limits": "यह जाँच गली के पते और ZIP कोड भी खोजती है, लेकिन नाम नहीं खोज सकती। किसी असली व्यक्ति का नाम न बोलें और न टाइप करें।",
-  "home.textSizeHint": "अक्षर बहुत छोटे हैं? ऊपर अक्षर का आकार पर टैप करें।",
   "audio.playing": "चल रहा है…",
   "audio.playSentence": "वाक्य सुनें",
   "voice.gotIt": "सुन लिया। फिर से बोलने के लिए छुएँ",
@@ -404,5 +403,6 @@
   "home.tile.seeAll": "सभी देखें",
   "home.tile.random": "कोई भी प्रश्न",
   "home.tile.goTo": "क्रमांक पर जाएँ",
-  "home.tile.coach": "AI कोच"
+  "home.tile.coach": "AI कोच",
+  "home.tile.star": "65/20 के प्रश्न"
 }

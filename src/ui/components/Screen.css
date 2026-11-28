@@ -149,10 +149,3 @@
   font-size: var(--fs-body);
   line-height: var(--lh-snug);
 }
-/* The one-line text-size hint under the welcome. */
-.home__hint {
-  margin: 0;
-  font-size: var(--fs-body);
-  font-weight: 600;
-  color: var(--ink);
-}

@@ -92,14 +92,21 @@ describe("text size styles", () => {
     expect(tokensCss).toMatch(/--tap-min:\s*max\(56px,\s*3\.1112rem\)/);
   });
 
-  it("do not stop text from wrapping, except for screen-reader-only text and the skip link", () => {
+  it("do not stop text from wrapping, except for screen-reader-only text, the skip link and a form number", () => {
     for (const [file, css] of Object.entries(cssFiles)) {
       const blocks = css.split("}");
       for (const block of blocks) {
         if (!/white-space:\s*nowrap/.test(block)) continue;
-        expect(block, file).toMatch(/\.ll-sr-only|\.ll-skip-link/);
+        expect(block, file).toMatch(/\.ll-sr-only|\.ll-skip-link|\.no-break/);
       }
     }
+  });
+  it(".no-break is used only by FormNumbers, around a form number", () => {
+    const sources = import.meta.glob(["../**/*.tsx", "!../__tests__/**"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+    const users = Object.entries(sources)
+      .filter(([, text]) => text.includes("no-break"))
+      .map(([file]) => file.split("/").pop());
+    expect(users).toEqual(["FormNumbers.tsx"]);
   });
 
   it("no control has a fixed pixel height or width", () => {

@@ -337,7 +337,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `coach.kind.streetAddress` | a street address | isang address ng kalye |
 | `coach.kind.zipCode` | a ZIP code with a state | isang ZIP code na may estado |
 | `coach.notice.limits` | The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name. | Hinahanap din ng pagsusuri ang mga address at ZIP code, pero hindi nito mahahanap ang mga pangalan. Huwag sabihin o i-type ang pangalan ng totoong tao. |
-| `home.textSizeHint` | Text too small? Tap Text size at the top. | Masyadong maliit ang teksto? I-tap ang Laki ng teksto sa itaas. |
 | `audio.playing` | Playing… | Nagpe-play… |
 | `audio.playSentence` | Play the sentence | Pakinggan ang pangungusap |
 | `voice.gotIt` | Got it. Tap to speak again | Nakuha. I-tap para magsalita ulit |
@@ -423,6 +422,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.random` | Random question | Random na tanong |
 | `home.tile.goTo` | Go to # | Pumunta sa # |
 | `home.tile.coach` | AI coach | Coach na AI |
+| `home.tile.star` | 65/20 questions | Mga tanong para sa 65/20 |
 
 ## Lines marked ⚠ (meaning differs a little)
 

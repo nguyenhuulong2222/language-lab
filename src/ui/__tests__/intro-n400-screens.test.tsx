@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { renderToString } from "react-dom/server";
+import { renderToString } from "./render-text";
 import { HomeScreen } from "../screens/HomeScreen";
 import { IntroScreen } from "../screens/IntroScreen";
 import { N400View } from "../screens/N400Screen";

@@ -43,7 +43,7 @@ import { CivicsScreen } from "./screens/CivicsScreen";
 import { EnglishScreen } from "./screens/EnglishScreen";
 import { HomeScreen, type RandomQuestion, type StudyOpen, type Who } from "./screens/HomeScreen";
 import { officialAnswerLines } from "../engine/official-answer-text";
-import { pictureForQuestion, QUESTION_IMAGES, type PictureEntry } from "../engine/question-images";
+import { PICTURE_MANIFEST, pictureForQuestion, QUESTION_IMAGES, type PictureEntry } from "../engine/question-images";
 import { IntroScreen } from "./screens/IntroScreen";
 import { N400Screen } from "./screens/N400Screen";
 import { PartReportScreen } from "./screens/PartReportScreen";
@@ -243,6 +243,8 @@ export function Screen({
     () => (["2025", "2008"] as const).map((version) => ({ version, count: env.civicsRules(version).questionPoolSize.value })),
     [env]
   );
+  // The Practice test tile's picture: the U.S. Capitol, a federal photo already in the bank.
+  const heroPicture = useMemo(() => PICTURE_MANIFEST.images.find((p) => p.id === "us-capitol-1875") ?? null, []);
   // The Study tile's collage: four pictures of 2025 questions, spread evenly across the bank so they
   // differ (decorative).
   const collage = useMemo(() => {
@@ -258,7 +260,7 @@ export function Screen({
     return [0, 1, 2, 3].map((i) => all[Math.floor(((i + 0.5) * all.length) / 4)]!);
   }, []);
   // The random question tile: a static question of the 2025 test, in English, with its official answers.
-  const randomQuestion = useCallback(async (): Promise<RandomQuestion | null> => {
+  const randomQuestion = useCallback(async (exclude?: string): Promise<RandomQuestion | null> => {
     if (civicsLockedInBuild) return null;
     try {
       await env.prepareCivics?.("2025");
@@ -266,10 +268,12 @@ export function Screen({
       if (loaded.status !== "ready") return null;
       const questions = studyQuestions(loaded.key);
       // Only questions that have a picture (a federal picture or a reviewed diagram).
-      const withPicture = questions.flatMap((entry, i) => {
+      // Never the question shown now (unless it is the only one).
+      const all = questions.flatMap((entry, i) => {
         const picture = pictureForQuestion(entry.id);
         return picture === null ? [] : [{ entry, number: i + 1, picture }];
       });
+      const withPicture = all.length > 1 ? all.filter((q) => q.entry.id !== exclude) : all;
       if (withPicture.length === 0) return null;
       // Not the practice's seed: this tile is not part of a practice, and must not change its officer or questions.
       const pick = withPicture[Math.floor(Math.random() * withPicture.length)]!;
@@ -292,8 +296,7 @@ export function Screen({
         <HomeScreen
           civicsLocked={civicsLockedInBuild}
           focusOnFirstRender={afterRestart}
-          // The first Home of this page load says where Text size is. Nothing is stored.
-          showTextSizeHint={!afterRestart}
+          heroPicture={heroPicture}
           specialOffered={specialRules !== null}
           who={who}
           onWho={onWho}

@@ -318,7 +318,6 @@
   "coach.kind.streetAddress": "yon adrès lari",
   "coach.kind.zipCode": "yon kòd ZIP ak yon eta",
   "coach.notice.limits": "Verifikasyon an chèche adrès ak kòd ZIP tou, men li pa ka jwenn non. Pa di ni tape non yon vrè moun.",
-  "home.textSizeHint": "Tèks la twò piti? Tape Gwosè tèks anwo a.",
   "audio.playing": "Ap jwe…",
   "audio.playSentence": "Koute fraz la",
   "voice.gotIt": "Nou tande w. Touche pou pale ankò",
@@ -404,5 +403,6 @@
   "home.tile.seeAll": "Wè tout",
   "home.tile.random": "Kesyon o aza",
   "home.tile.goTo": "Ale nan #",
-  "home.tile.coach": "Antrenè AI"
+  "home.tile.coach": "Antrenè AI",
+  "home.tile.star": "Kesyon pou 65/20"
 }

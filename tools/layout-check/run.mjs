@@ -5,7 +5,7 @@
  * Drives the real app in headless Google Chrome at a phone width (390px) and checks every screen
  * of the practice flow for: horizontal scroll, elements that run off the screen, clipped text,
  * touch targets smaller than 56px, rendered text below 16px, a missing "Back to Home" in the first
- * viewport on any screen but Home, and exactly one filled primary button
+ * viewport on any screen but Home, a form number ("N-400") that wraps, and exactly one filled primary button
  * (.btn--primary) per screen state, at least 64px high. It clicks through the whole flow like a
  * user, so it also works as a smoke test.
  *
@@ -221,6 +221,20 @@ window.__lab = (() => {
       if (!own) continue;
       const px = parseFloat(getComputedStyle(el).fontSize);
       if (px < 15.95) out.smallText.push(describe(el) + " " + px + "px");
+    }
+    // A form number ("N-400") never wraps: each one's line boxes must all be on one line.
+    out.wrappedForms = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement;
+      if (!parent || !visible(parent) || skip(parent)) continue;
+      for (const match of node.textContent.matchAll(/[A-Z]-\d{3}(?!\d)/g)) {
+        const range = document.createRange();
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + match[0].length);
+        const tops = [...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top));
+        if (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 2) out.wrappedForms.push(match[0] + " in " + describe(parent));
+      }
     }
     // Exactly one filled primary button per screen state, at least 64px high on a phone. With a
     // modal dialog open (the full-screen picture), the state is the dialog: the page behind is inert.
@@ -715,6 +729,7 @@ async function main() {
     for (const x of r.clipped) problems.push(`clipped: ${x}`);
     for (const x of r.smallTargets) problems.push(`small target: ${x}`);
     for (const x of r.smallText ?? []) problems.push(`text below 16px: ${x}`);
+    for (const x of r.wrappedForms ?? []) problems.push(`form number wraps: ${x}`);
     if (r.size === "normal" && r.headerRows > 1) problems.push(`the header is ${r.headerRows} rows at normal size (expected one)`);
     if (r.backHome?.needed && (r.backHome.top === null || r.backHome.top + 1 > r.backHome.viewport)) problems.push(r.backHome.top === null ? "no visible Back to Home" : `Back to Home is below the first viewport (top ${r.backHome.top}px)`);
     for (const x of r.shortPrimary ?? []) problems.push(`primary button below 64px: ${x}`);

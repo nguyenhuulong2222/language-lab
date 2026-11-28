@@ -3,7 +3,7 @@
  * Study first, civics screen and part report. Questions stay English in every language.
  */
 import { describe, expect, it, vi } from "vitest";
-import { renderToString } from "react-dom/server";
+import { renderToString } from "./render-text";
 import { loadAnswerKey } from "../../engine/civics-answer-key";
 import { createDefaultPracticeEnv, createPracticeEngine, type AnswerKeyResult, type PracticeEnv } from "../../engine/practice-flow";
 import { designatedQuestionIds } from "../../engine/special-consideration";

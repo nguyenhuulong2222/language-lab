@@ -337,7 +337,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `coach.kind.streetAddress` | a street address | 도로명 주소 |
 | `coach.kind.zipCode` | a ZIP code with a state | 주 이름이 붙은 우편번호 |
 | `coach.notice.limits` | The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name. | 이 확인은 주소와 우편번호도 찾지만 이름은 찾을 수 없습니다. 실제 사람의 이름을 말하거나 입력하지 마세요. |
-| `home.textSizeHint` | Text too small? Tap Text size at the top. | 글자가 너무 작나요? 위쪽의 글자 크기를 누르세요. |
 | `audio.playing` | Playing… | 재생 중… |
 | `audio.playSentence` | Play the sentence | 문장 듣기 |
 | `voice.gotIt` | Got it. Tap to speak again | 들었어요. 다시 말하려면 누르세요 |
@@ -423,6 +422,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.random` | Random question | 무작위 질문 |
 | `home.tile.goTo` | Go to # | 번호로 이동 |
 | `home.tile.coach` | AI coach | AI 코치 |
+| `home.tile.star` | 65/20 questions | 65/20 질문 |
 
 ## Lines marked ⚠ (meaning differs a little)
 

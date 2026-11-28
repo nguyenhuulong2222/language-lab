@@ -318,7 +318,6 @@
   "coach.kind.streetAddress": "도로명 주소",
   "coach.kind.zipCode": "주 이름이 붙은 우편번호",
   "coach.notice.limits": "이 확인은 주소와 우편번호도 찾지만 이름은 찾을 수 없습니다. 실제 사람의 이름을 말하거나 입력하지 마세요.",
-  "home.textSizeHint": "글자가 너무 작나요? 위쪽의 글자 크기를 누르세요.",
   "audio.playing": "재생 중…",
   "audio.playSentence": "문장 듣기",
   "voice.gotIt": "들었어요. 다시 말하려면 누르세요",
@@ -404,5 +403,6 @@
   "home.tile.seeAll": "모두 보기",
   "home.tile.random": "무작위 질문",
   "home.tile.goTo": "번호로 이동",
-  "home.tile.coach": "AI 코치"
+  "home.tile.coach": "AI 코치",
+  "home.tile.star": "65/20 질문"
 }

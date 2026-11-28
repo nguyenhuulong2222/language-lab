@@ -147,3 +147,7 @@ button {
     scroll-behavior: auto !important;
   }
 }
+/* A form number ("N-400") stays on one line (FormNumbers.tsx). Only this short token, never text. */
+.no-break {
+  white-space: nowrap;
+}

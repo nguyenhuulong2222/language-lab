@@ -337,7 +337,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `coach.kind.streetAddress` | a street address | адрес |
 | `coach.kind.zipCode` | a ZIP code with a state | почтовый индекс (ZIP) со штатом |
 | `coach.notice.limits` | The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name. | Проверка также ищет адреса и почтовые индексы, но не может найти имена. Не называйте и не вводите имя реального человека. |
-| `home.textSizeHint` | Text too small? Tap Text size at the top. | Текст слишком мелкий? Нажмите «Размер текста» вверху. |
 | `audio.playing` | Playing… | Воспроизведение… |
 | `audio.playSentence` | Play the sentence | Прослушать предложение |
 | `voice.gotIt` | Got it. Tap to speak again | Готово. Нажмите, чтобы сказать снова |
@@ -423,6 +422,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.random` | Random question | Случайный вопрос |
 | `home.tile.goTo` | Go to # | К вопросу № |
 | `home.tile.coach` | AI coach | ИИ-тренер |
+| `home.tile.star` | 65/20 questions | Вопросы для 65/20 |
 
 ## Lines marked ⚠ (meaning differs a little)
 

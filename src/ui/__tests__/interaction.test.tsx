@@ -271,9 +271,8 @@ describe("header settings", () => {
     expect(toggle.getAttribute("aria-checked")).toBe("true");
     expect(toggle.textContent).toContain(EN["settings.slow.on"]);
   });
-  it("the first Home says where Text size is, in the page (no pop-up)", () => {
+  it("Home has no pop-up (the text-size hint line was removed in pass 1c)", () => {
     app();
-    expect(document.body.textContent).toContain(EN["home.textSizeHint"]);
     expect(document.querySelector("[role='dialog']")).toBeNull();
   });
 });

@@ -318,7 +318,6 @@
   "coach.kind.streetAddress": "um endereço",
   "coach.kind.zipCode": "um CEP (ZIP) com um estado",
   "coach.notice.limits": "A verificação também procura endereços e códigos ZIP, mas não consegue encontrar nomes. Não diga nem digite o nome de uma pessoa real.",
-  "home.textSizeHint": "O texto está pequeno? Toque em Tamanho do texto no alto.",
   "audio.playing": "Tocando…",
   "audio.playSentence": "Ouvir a frase",
   "voice.gotIt": "Pronto. Toque para falar de novo",
@@ -404,5 +403,6 @@
   "home.tile.seeAll": "Ver todas",
   "home.tile.random": "Pergunta aleatória",
   "home.tile.goTo": "Ir ao nº",
-  "home.tile.coach": "Treinador IA"
+  "home.tile.coach": "Treinador IA",
+  "home.tile.star": "Perguntas para 65/20"
 }

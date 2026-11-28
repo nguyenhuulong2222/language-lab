@@ -337,7 +337,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `coach.kind.streetAddress` | a street address | 一個街道地址 |
 | `coach.kind.zipCode` | a ZIP code with a state | 一個附有州名的郵遞區號 |
 | `coach.notice.limits` | The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name. | 這項檢查也會找街道地址和郵遞區號，但無法找出姓名。請不要說出或輸入真實人物的姓名。 |
-| `home.textSizeHint` | Text too small? Tap Text size at the top. | 字太小嗎？請點選上方的「文字大小」。 |
 | `audio.playing` | Playing… | 正在播放… |
 | `audio.playSentence` | Play the sentence | 播放句子 |
 | `voice.gotIt` | Got it. Tap to speak again | 收到了。點一下再說一次 |
@@ -423,3 +422,4 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.random` | Random question | 隨機問題 |
 | `home.tile.goTo` | Go to # | 前往第幾題 |
 | `home.tile.coach` | AI coach | AI 教練 |
+| `home.tile.star` | 65/20 questions | 65/20 的問題 |

@@ -318,7 +318,6 @@
   "coach.kind.streetAddress": "ທີ່ຢູ່ຖະໜົນ",
   "coach.kind.zipCode": "ລະຫັດໄປສະນີ ZIP ພ້ອມຊື່ລັດ",
   "coach.notice.limits": "ການກວດນີ້ຍັງຊອກຫາທີ່ຢູ່ ແລະ ລະຫັດ ZIP, ແຕ່ຊອກຫາຊື່ບໍ່ໄດ້. ຢ່າເວົ້າ ຫຼື ພິມຊື່ຂອງຄົນແທ້.",
-  "home.textSizeHint": "ຕົວໜັງສືນ້ອຍເກີນໄປບໍ? ແຕະ ຂະໜາດຕົວໜັງສື ຢູ່ທາງເທິງ.",
   "audio.playing": "ກຳລັງຫຼິ້ນ…",
   "audio.playSentence": "ຟັງປະໂຫຍກ",
   "voice.gotIt": "ໄດ້ຍິນແລ້ວ. ແຕະເພື່ອເວົ້າອີກ",
@@ -404,5 +403,6 @@
   "home.tile.seeAll": "ເບິ່ງທັງໝົດ",
   "home.tile.random": "ຄຳຖາມສຸ່ມ",
   "home.tile.goTo": "ໄປທີ່ຂໍ້",
-  "home.tile.coach": "ຄູຝຶກ AI"
+  "home.tile.coach": "ຄູຝຶກ AI",
+  "home.tile.star": "ຄຳຖາມສຳລັບ 65/20"
 }

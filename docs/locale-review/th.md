@@ -337,7 +337,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `coach.kind.streetAddress` | a street address | ที่อยู่ตามถนน |
 | `coach.kind.zipCode` | a ZIP code with a state | รหัสไปรษณีย์พร้อมชื่อรัฐ |
 | `coach.notice.limits` | The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name. | การตรวจนี้ยังมองหาที่อยู่และรหัสไปรษณีย์ด้วย แต่ไม่สามารถหาชื่อคนได้ อย่าพูดหรือพิมพ์ชื่อของคนจริง |
-| `home.textSizeHint` | Text too small? Tap Text size at the top. | ตัวอักษรเล็กเกินไปใช่ไหม แตะ ขนาดตัวอักษร ที่ด้านบน |
 | `audio.playing` | Playing… | กำลังเล่น… |
 | `audio.playSentence` | Play the sentence | ฟังประโยค |
 | `voice.gotIt` | Got it. Tap to speak again | ได้ยินแล้ว แตะเพื่อพูดอีกครั้ง |
@@ -423,6 +422,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.random` | Random question | คำถามสุ่ม |
 | `home.tile.goTo` | Go to # | ไปที่ข้อ |
 | `home.tile.coach` | AI coach | โค้ช AI |
+| `home.tile.star` | 65/20 questions | คำถามสำหรับ 65/20 |
 
 ## Lines marked ⚠ (meaning differs a little)
 

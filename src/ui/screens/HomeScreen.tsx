@@ -10,7 +10,7 @@
  * the starred questions), and the practice test and civics start with it chosen in setup
  * (decisions log Q). No progress is stored or shown.
  */
-import { useEffect, useId, useState, type ReactElement } from "react";
+import { useEffect, useId, useRef, useState, type ReactElement } from "react";
 import type { AgeException } from "../../engine/exceptions";
 import { LegalText } from "../components/LegalText";
 import type { PracticeMode } from "../../engine/practice-flow";
@@ -56,7 +56,8 @@ export interface RandomQuestion {
 
 /** Gives the random question tile a question, or null when there is none (answer key locked or not loaded). */
 export interface RandomQuestionSource {
-  (): Promise<RandomQuestion | null>;
+  /** `exclude`: the id shown now, so the next question is never the same one twice in a row. */
+  (exclude?: string): Promise<RandomQuestion | null>;
 }
 const WHO_CARDS: ReadonlyArray<{ value: Who; title: MessageKey; text: MessageKey; icon: (p: { className?: string }) => ReactElement }> = [
   { value: "none", title: "home.who.most.title", text: "home.who.most.text", icon: PersonIcon },
@@ -79,8 +80,8 @@ interface HomeScreenProps {
   onWho?: (who: Who) => void;
   /** The home screen is shown again after "back to home": focus then moves to its heading. */
   focusOnFirstRender?: boolean;
-  /** Show the one-line text-size hint (the first visit of this page; nothing is stored). */
-  showTextSizeHint?: boolean;
+  /** The picture across the top of the Practice test tile (decorative). */
+  heroPicture?: PictureEntry | null;
   /** The number of questions in each test (data/test-rules.json); the first is shown on the Study tile. */
   questionCounts?: ReadonlyArray<{ version: CivicsTestVersion; count: number }>;
   /** The number of 65/20 questions (the starred ones). */
@@ -98,19 +99,34 @@ function RandomQuestionTile({ load }: { load: RandomQuestionSource }) {
   const t = useT();
   const [question, setQuestion] = useState<RandomQuestion | null>(null);
   const [shown, setShown] = useState(false);
+  // True after "Next question": the new question then takes focus (not on the first load).
+  const [moved, setMoved] = useState(false);
   const answersId = useId();
   const labelId = useId();
+  const questionRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     void load().then(setQuestion);
   }, [load]);
+  useEffect(() => {
+    if (moved) questionRef.current?.focus();
+  }, [moved, question]);
   if (question === null) return null;
+  const next = () => {
+    void load(question.id).then((q) => {
+      if (q === null) return;
+      setShown(false);
+      setMoved(true);
+      setQuestion(q);
+    });
+  };
   return (
     <section className="tile home-tile home-tile--random" aria-labelledby={labelId}>
       <QuestionCover picture={question.picture} />
       <p id={labelId} className="label-caps">
         {t("home.tile.random")}
       </p>
-      <p className="home-tile__question" lang="en">
+      {/* Polite: a screen reader says the new question after "Next question"; focus moves to it too. */}
+      <p ref={questionRef} className="home-tile__question" lang="en" tabIndex={-1} aria-live="polite">
         {question.questionText}
       </p>
       {shown && question.answers !== null && (
@@ -120,13 +136,17 @@ function RandomQuestionTile({ load }: { load: RandomQuestionSource }) {
           ))}
         </ul>
       )}
-      {question.answers !== null && (
-        <div className="btn-row">
+      {/* Side by side when they fit; stacked on a narrow phone with large text (whole words). */}
+      <div className="btn-row">
+        {question.answers !== null && (
           <button type="button" className="btn btn--secondary" aria-expanded={shown} aria-controls={answersId} onClick={() => setShown((v) => !v)}>
             {t("study.mode.see")}
           </button>
-        </div>
-      )}
+        )}
+        <button type="button" className="btn btn--secondary" onClick={next}>
+          {t("civics.next")}
+        </button>
+      </div>
     </section>
   );
 }
@@ -175,7 +195,7 @@ export function HomeScreen({
   who = "none",
   onWho = () => {},
   focusOnFirstRender = false,
-  showTextSizeHint = false,
+  heroPicture = null,
   questionCounts = [],
   specialCount,
   onStudyAt,
@@ -184,6 +204,7 @@ export function HomeScreen({
 }: HomeScreenProps) {
   const t = useT();
   const whoTitleId = useId();
+  const partsTitleId = useId();
   const eligibilityId = useId();
   // Reading and Writing are not required for any exception; they stay usable.
   const exempt = who !== "none";
@@ -263,7 +284,6 @@ export function HomeScreen({
     <div className="screen screen--home">
       <HomeLanguage />
       <TakeHeader stage="home" title={t("home.title")} lead={t("home.lead")} focusOnFirstRender={focusOnFirstRender} />
-      {showTextSizeHint && <p className="home__hint">{t("home.textSizeHint")}</p>}
       {/* While civics is locked, say first what this build can do, and offer only that. */}
       {civicsLocked && (
         <div className="panel" role="note">
@@ -278,6 +298,7 @@ export function HomeScreen({
           <ActionCard
             primary
             className="home-tile home-tile--hero"
+            {...(heroPicture !== null ? { media: <QuestionCover picture={heroPicture} /> } : {})}
             title={t("home.full.title")}
             verb={t("home.go.start")}
             onClick={() => onChoose("full")}
@@ -307,7 +328,7 @@ export function HomeScreen({
           <ActionCard
             className="home-tile home-tile--small"
             figure={<><StarIcon className="home-tile__star" /> {specialCount}</>}
-            title={t("study.special.label")}
+            title={t("home.tile.star")}
             verb={t("home.go.open")}
             onClick={() => studyAt({ version: mainCount!.version, specialOnly: true })}
           />
@@ -321,7 +342,13 @@ export function HomeScreen({
           />
         )}
         {randomQuestion !== undefined && !civicsLocked && <RandomQuestionTile load={randomQuestion} />}
-        <h2 className="home__section home__grid-title">{t("home.parts.title")}</h2>
+      </div>
+      {/* "Or practice one part": its heading first, then the part tiles in their own grid. */}
+      <section className="home__parts" aria-labelledby={partsTitleId}>
+        <h2 id={partsTitleId} className="home__section home__grid-title">
+          {t("home.parts.title")}
+        </h2>
+        <div className="bento bento--parts">
         {partCard("n400", "home-tile home-tile--pink")}
         <div className="tile home-tile home-tile--blue home-tile--pair">
           {partCard("reading", "home-tile__inner")}
@@ -338,7 +365,8 @@ export function HomeScreen({
             onClick={onChooseCoach}
           />
         )}
-      </div>
+        </div>
+      </section>
       {whoSection}
       <HowItWorks />
       <EnglishNotice always />

@@ -318,7 +318,6 @@
   "coach.kind.streetAddress": "ที่อยู่ตามถนน",
   "coach.kind.zipCode": "รหัสไปรษณีย์พร้อมชื่อรัฐ",
   "coach.notice.limits": "การตรวจนี้ยังมองหาที่อยู่และรหัสไปรษณีย์ด้วย แต่ไม่สามารถหาชื่อคนได้ อย่าพูดหรือพิมพ์ชื่อของคนจริง",
-  "home.textSizeHint": "ตัวอักษรเล็กเกินไปใช่ไหม แตะ ขนาดตัวอักษร ที่ด้านบน",
   "audio.playing": "กำลังเล่น…",
   "audio.playSentence": "ฟังประโยค",
   "voice.gotIt": "ได้ยินแล้ว แตะเพื่อพูดอีกครั้ง",
@@ -404,5 +403,6 @@
   "home.tile.seeAll": "ดูทั้งหมด",
   "home.tile.random": "คำถามสุ่ม",
   "home.tile.goTo": "ไปที่ข้อ",
-  "home.tile.coach": "โค้ช AI"
+  "home.tile.coach": "โค้ช AI",
+  "home.tile.star": "คำถามสำหรับ 65/20"
 }

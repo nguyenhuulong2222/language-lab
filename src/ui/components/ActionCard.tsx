@@ -8,6 +8,7 @@
  */
 import { useId, type ReactNode, type Ref } from "react";
 import { ArrowRightIcon } from "./icons";
+import { withFormNumbers } from "./FormNumbers";
 import "./ActionCard.css";
 
 interface ActionCardProps {
@@ -56,7 +57,7 @@ export function ActionCard({ title, text, meta, verb, onClick, primary = false, 
           </span>
         )}
         <span id={titleId} className="action-card__title">
-          {title}
+          {withFormNumbers(title)}
           {badge}
         </span>
         {figure !== undefined && (

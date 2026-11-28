@@ -3,6 +3,7 @@
  * removed for older learners: the stepper above says "Step 3 of 6: Reading" in plain words. The
  * heading takes focus when `focusKey` changes, so screen readers start at the new content.
  */
+import { withFormNumbers } from "./FormNumbers";
 import { useEffect, useRef, type ReactNode } from "react";
 import type { SessionStage } from "../../contracts";
 import "./Screen.css";
@@ -46,7 +47,7 @@ export function TakeHeader({ stage, title, lead, focusKey = "screen", focusOnFir
     <header className="take" data-stage={stage}>
       
       <h1 className="take__title" ref={heading} tabIndex={-1}>
-        {title}
+        {withFormNumbers(title)}
       </h1>
       {lead !== undefined && <p className="take__lead">{lead}</p>}
     </header>

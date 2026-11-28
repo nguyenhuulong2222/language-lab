@@ -337,7 +337,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `coach.kind.streetAddress` | a street address | ib qho chaw nyob ntawm txoj kev |
 | `coach.kind.zipCode` | a ZIP code with a state | ib tus ZIP code nrog lub xeev |
 | `coach.notice.limits` | The check also looks for street addresses and ZIP codes, but it cannot find names. Do not say or type a real person's name. | Qhov kuaj no kuj nrhiav chaw nyob thiab ZIP code, tab sis nws nrhiav tsis tau npe. Tsis txhob hais los yog ntaus ib tus neeg tiag tiag lub npe. |
-| `home.textSizeHint` | Text too small? Tap Text size at the top. | Cov ntawv me dhau? Kov Qhov loj ntawm cov ntawv nyob saum toj. |
 | `audio.playing` | Playing… | Tab tom tso suab… |
 | `audio.playSentence` | Play the sentence | Mloog kab lus |
 | `voice.gotIt` | Got it. Tap to speak again | Tau lawm. Nias los hais dua |
@@ -423,6 +422,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.random` | Random question | Lo lus nug random |
 | `home.tile.goTo` | Go to # | Mus rau tus lej |
 | `home.tile.coach` | AI coach | Tus kws qhia AI |
+| `home.tile.star` | 65/20 questions | Cov lus nug rau 65/20 |
 
 ## Lines marked ⚠ (meaning differs a little)
 

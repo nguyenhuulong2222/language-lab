@@ -318,7 +318,6 @@
   "coach.kind.streetAddress": "một địa chỉ nhà",
   "coach.kind.zipCode": "một mã ZIP kèm tên tiểu bang",
   "coach.notice.limits": "Phần kiểm tra cũng tìm địa chỉ nhà và mã ZIP, nhưng không thể tìm ra tên người. Đừng nói hay gõ tên của một người thật.",
-  "home.textSizeHint": "Chữ quá nhỏ? Chạm vào Cỡ chữ ở trên cùng.",
   "audio.playing": "Đang phát…",
   "audio.playSentence": "Nghe câu",
   "voice.gotIt": "Đã nghe. Chạm để nói lại",
@@ -404,5 +403,6 @@
   "home.tile.seeAll": "Xem hết",
   "home.tile.random": "Câu ngẫu nhiên",
   "home.tile.goTo": "Tìm số câu",
-  "home.tile.coach": "Huấn luyện AI"
+  "home.tile.coach": "Huấn luyện AI",
+  "home.tile.star": "Câu hỏi diện 65/20"
 }
