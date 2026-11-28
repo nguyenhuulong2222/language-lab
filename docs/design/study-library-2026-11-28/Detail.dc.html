@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mở một câu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1d3fa8}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;min-height:1100px;box-sizing:border-box;display:flex;flex-direction:column;background:#eef1f7;color:#0d1f3c;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:17px;line-height:1.45">
+
+<section style="position:relative;height:380px;background:#1b1f2a">
+<button aria-label="Phóng to hình: Thomas Jefferson" style="display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in"><img src="/_blob/80c61ad45187e3a73a22be2ad4f7d901" alt="Engraved portrait of Thomas Jefferson, about 1800" style="width:100%;height:100%;object-fit:contain"></button>
+<a href="Library.dc.html" style="position:absolute;left:14px;top:14px;display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.94);color:#0d2052;font-weight:800;font-size:16px;text-decoration:none">‹ 128 câu</a>
+<span style="position:absolute;right:14px;top:14px;display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.94);color:#0d2052;font-weight:800;font-size:16px">78 / 128</span>
+<span style="position:absolute;right:14px;bottom:14px;padding:6px 12px;border-radius:99px;background:rgba(13,32,82,.9);color:#fff;font-size:15px;font-weight:600">David Edwin · Smithsonian · CC0</span>
+</section>
+
+<main style="flex:1;display:flex;flex-direction:column;gap:12px;margin-top:-28px;padding:0 14px 20px;position:relative">
+<section style="display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:28px;background:#fff">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:800;color:#b22234">CÂU 78</span><button aria-label="Nghe câu hỏi" style="width:52px;height:52px;border:0;border-radius:99px;background:#f0f3fa;color:#0d2052;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 010 6"/></svg></button></div>
+<h1 lang="en" style="margin:0;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:#0d2052">Who wrote the Declaration of Independence?</h1>
+</section>
+
+<div role="tablist" aria-label="Cách học" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:20px;background:#dde2ef">
+<button role="tab" aria-selected="true" style="min-height:52px;border:0;border-radius:16px;background:#fff;color:#0d2052;font-size:16px;font-weight:800">Xem đáp án</button>
+<button role="tab" aria-selected="false" style="min-height:52px;border:0;border-radius:16px;background:transparent;color:#334166;font-size:16px;font-weight:700">Tự kiểm tra</button>
+</div>
+
+<section style="display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:24px;background:#e6f4ea;color:#0f3d24">
+<span style="font-size:15px;font-weight:800">ĐÁP ÁN CHÍNH THỨC</span>
+<p lang="en" style="margin:0;font-size:24px;font-weight:800">(Thomas) Jefferson</p>
+<button style="align-self:flex-start;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:0;border-radius:14px;background:#fff;color:#0f3d24;font-size:16px;font-weight:700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 010 6"/></svg>Nghe đáp án</button>
+</section>
+</main>
+
+<div style="display:flex;gap:8px;padding:12px 14px 28px;background:#fff;border-radius:28px 28px 0 0">
+<button aria-label="Câu trước" style="flex:none;width:64px;min-height:64px;border:0;border-radius:20px;background:#f0f3fa;color:#0d2052;font-size:24px;font-weight:800">‹</button>
+<button style="flex:1;min-height:64px;border:0;border-radius:20px;background:#0d2052;color:#fff;font-size:19px;font-weight:800">Câu tiếp theo</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
