@@ -159,7 +159,7 @@ describe.each(CASES)("$name", ({ ui, src, alt, caption, credit }) => {
 });
 
 describe("inside Study first (section history)", () => {
-  it("Back closes the picture and stays in Study; the next Back goes Home", async () => {
+  it("Back closes the picture and stays on the question; the next Back goes to the library, then Home", async () => {
     render(
       <AppProviders>
         <PracticeApp now={() => "2026-11-27T10:00:00.000Z"} seed={() => 7} />
@@ -167,10 +167,9 @@ describe("inside Study first (section history)", () => {
     );
     fireEvent.click(screen.getAllByRole("button", { name: (n) => n.startsWith(EN["home.study.title"]) }).at(-1)!);
     fireEvent.click((await screen.findAllByRole("button", { name: (n) => n.startsWith(EN["study.version.2008"]) })).at(-1)!);
-    // Step to the first question with a picture.
-    for (let i = 0; i < 40 && screen.queryAllByRole("button", { name: EN["picture.zoom.label"] }).length === 0; i++) {
-      fireEvent.click((await screen.findAllByRole("button", { name: EN["civics.next"] })).at(-1)!);
-    }
+    // The first question of the 2008 test has a picture.
+    fireEvent.click((await screen.findAllByRole("button", { name: EN["study.lib.start"] })).at(-1)!);
+    await screen.findByRole("button", { name: EN["picture.zoom.label"] });
     const sectionLength = window.history.length;
     expect(window.history.state).toMatchObject({ languageLabSection: true });
     fireEvent.click(opener());
@@ -189,9 +188,13 @@ describe("inside Study first (section history)", () => {
     expect(window.history.length).toBe(sectionLength + 1);
     expect(screen.queryAllByRole("button", { name: EN["civics.next"] }).length).toBeGreaterThan(0);
     expect(window.history.state).toMatchObject({ languageLabSection: true });
-    // The section's own Back still goes Home.
+    // Back: the library (the question's own entry); Back again: the section's own Back goes Home.
     window.history.back();
     await waitFor(() => expect(screen.queryAllByRole("button", { name: EN["civics.next"] })).toHaveLength(0));
+    expect(document.querySelectorAll(".study-card").length).toBeGreaterThan(0);
+    window.history.back();
+    await waitFor(() => expect(document.querySelectorAll(".study-card")).toHaveLength(0));
+    expect(document.querySelector(".screen--home")).not.toBeNull();
   });
 });
 

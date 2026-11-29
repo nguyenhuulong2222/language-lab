@@ -60,6 +60,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `report.line.civics.stoppedIncorrect` | The practice test stopped after {incorrect} incorrect answers, before the practice passing score of {score} was reached. | Bài thi luyện tập dừng lại sau {incorrect} câu trả lời sai, trước khi đạt điểm đạt khi luyện tập là {score}. |
 | `report.line.civics.notReached` | The practice passing score is {score} correct answers, and it was not reached. | Điểm đạt khi luyện tập là {score} câu trả lời đúng, và chưa đạt được. |
 | `home.exceptions.timing` | USCIS counts the age and the years as a permanent resident on the day the N-400 is filed. | USCIS tính tuổi và số năm thường trú vào ngày nộp đơn N-400. |
+| `study.lib.lead` | Official USCIS answers, with pictures | Đáp án chính thức của USCIS, kèm hình |
 
 ## 3. All other lines
 
@@ -282,12 +283,10 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Chọn ngôn ngữ |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | Còn thêm các ngôn ngữ đang được kiểm tra. Chúng sẽ xuất hiện ở đây sau khi có người xem lại. |
 | `home.study.title` | Study | Học |
-| `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Xem từng câu hỏi civics một. Mỗi câu hiện đáp án chính thức. Không chấm điểm và không lưu gì. |
 | `study.version.legend` | Which civics test do you want to study? | Bạn muốn học bài kiểm tra civics nào? |
 | `study.version.2008` | 2008 civics test | Bài kiểm tra civics 2008 |
 | `study.version.2025` | 2025 civics test | Bài kiểm tra civics 2025 |
 | `study.prev` | Previous question | Câu hỏi trước |
-| `study.change` | Choose another test | Chọn bài kiểm tra khác |
 | `footer.credits` | Picture credits | Nguồn hình ảnh |
 | `credits.title` | Picture credits | Nguồn hình ảnh |
 | `credits.back` | Back to the practice | Quay lại phần luyện tập |
@@ -318,7 +317,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `compare.note.shortAdded` | You added the short word “{said}”. This still counts. | Bạn đã thêm từ ngắn “{said}”. Vẫn được tính. |
 | `compare.honest.heard` | This result uses the words your phone or computer heard. If it heard you wrong, try again or type your answer. | Kết quả này dựa trên những từ điện thoại hoặc máy tính nghe được. Nếu nó nghe sai, hãy thử lại hoặc gõ câu trả lời. |
 | `compare.honest.typed` | This result is based on the words you typed. | Kết quả này dựa trên những từ bạn đã gõ. |
-| `study.special.label` | Only the questions for 65/20 (marked with a star) | Chỉ các câu hỏi cho diện 65/20 (có đánh dấu sao) |
 | `report.line.civics.none` | No civics questions were scored. | Không có câu hỏi kiến thức công dân nào được chấm. |
 | `report.line.civics.correct` | Civics questions answered correctly: {correct} of {scored}. | Số câu hỏi kiến thức công dân trả lời đúng: {correct} trên {scored}. |
 | `report.line.civics.unscored` | No score for these, because the answer changes over time or we cannot check it: {names}. They do not count as right or wrong. | Không chấm điểm các câu này, vì đáp án thay đổi theo thời gian hoặc chúng tôi không kiểm tra được: {names}. Không tính là đúng hay sai. |
@@ -410,10 +408,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.mode.test` | Test myself | Tự kiểm tra |
 | `study.check` | Check | Kiểm tra |
 | `study.tryAgain` | Try again | Thử lại |
-| `study.list.open` | Question list | Danh sách câu hỏi |
 | `study.list.search` | Find a question | Tìm câu hỏi |
 | `study.list.none` | No question matches | Không có câu hỏi nào khớp |
-| `study.list.close` | Close | Đóng |
 | `study.go.label` | Go to question number | Đến câu số |
 | `study.go.submit` | Go | Đến |
 | `study.go.invalid` | Type a number from 1 to {total}. | Hãy nhập một số từ 1 đến {total}. |
@@ -423,6 +419,14 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.goTo` | Go to # | Tìm số câu |
 | `home.tile.coach` | AI coach | Huấn luyện AI |
 | `home.tile.star` | 65/20 questions | Câu hỏi diện 65/20 |
+| `study.lib.title` | {count} questions | {count} câu hỏi |
+| `study.lib.version` | Civics test {year} | Bài thi công dân {year} |
+| `study.lib.start` | Study from question 1 | Học lần lượt từ câu 1 |
+| `study.lib.filter.all` | All {count} | Tất cả {count} |
+| `study.lib.filter.pictures` | With pictures | Có hình |
+| `study.lib.more` | Show more questions | Xem thêm câu |
+| `study.lib.back` | {count} questions | {count} câu |
+| `study.lib.cardName` | Question {n}: {text} | Câu {n}: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

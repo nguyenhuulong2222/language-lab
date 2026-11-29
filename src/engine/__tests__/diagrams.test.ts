@@ -9,6 +9,7 @@ import ANSWERS_2025 from "../../../data/civics-answers/2025.json";
 import CLASSES_JSON from "../../../data/images/question-classes.json";
 import MAPPING_JSON from "../../../data/images/question-images.json";
 import { flagShapes, flagSvg, FLAG } from "../../../tools/images/flag.mjs";
+import { hemicycleSeats, NUMBER_DIAGRAMS, numberDiagramSvg } from "../../../tools/images/number-diagrams.mjs";
 import { checkDiagramData, diagramAsPicture, diagramForQuestion, DIAGRAMS, DIAGRAM_LEGAL_BASIS, type DiagramEntry, type DiagramManifest } from "../diagrams";
 import { pictureUrl } from "../question-images";
 const classes = (CLASSES_JSON as { classes: Record<string, string> }).classes;
@@ -106,5 +107,58 @@ describe("checkDiagramData refuses", () => {
     expect(p).toContain("over the 150 kB target");
     expect(p).toContain("over 1200px");
     expect(p).toContain("legal basis");
+  });
+});
+describe("the NUMBER diagrams (seats and terms, drawn from the official answer)", () => {
+  const answers = new Map(ANSWERS_2025.entries.map((e) => [e.id, e.acceptedAnswers]));
+  const numbersIn = (text: string) => text.match(/\d+/g) ?? [];
+  it("are paired with NUMBER questions only and credit the USCIS answer", () => {
+    for (const n of NUMBER_DIAGRAMS) {
+      const d = DIAGRAMS.images.find((x) => x.id === n.id)!;
+      expect(d, n.id).toBeDefined();
+      expect(d.questions).toEqual(n.questions);
+      for (const q of d.questions) expect(classes[q], `${n.id} ${q}`).toBe("NUMBER");
+      expect(d.creditLine).toBe("Drawn from the official USCIS answer");
+      expect(d.drawnFrom?.[0]).toContain("https://www.uscis.gov/");
+    }
+  });
+  it("are approved by the owner (2026-11-29), and each file is still the approved one", async () => {
+    // The files' bytes, as base64 data URLs (Vite's ?inline), hashed with Web Crypto.
+    const inline = import.meta.glob("../../../public/images/diagrams/*.webp", { eager: true, query: "?inline", import: "default" }) as Record<string, string>;
+    const bytesOf = (file: string) => {
+      const url = Object.entries(inline).find(([k]) => k.endsWith(`/${file}`))?.[1] ?? "";
+      return Uint8Array.from(atob(url.slice(url.indexOf(",") + 1)), (c) => c.charCodeAt(0));
+    };
+    for (const n of NUMBER_DIAGRAMS) {
+      const d = DIAGRAMS.images.find((x) => x.id === n.id)!;
+      expect(d.reviewed, n.id).toBe(true);
+      // A redrawn file would need a new review: its SHA-256 must be the one recorded in the manifest.
+      const bytes = bytesOf(d.file);
+      expect(bytes.length, n.id).toBe(d.bytes);
+      const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+      expect(hash, n.id).toBe(d.sha256);
+    }
+  });
+  it("use no number that is not in the question's official answer, in the picture or its texts", () => {
+    for (const n of NUMBER_DIAGRAMS) {
+      const official = new Set(n.questions.flatMap((q) => answers.get(q)!.flatMap(numbersIn)));
+      const svgText = [...numberDiagramSvg(n.id).svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]!).join(" ");
+      for (const text of [svgText, n.label, n.sublabel ?? "", n.caption, n.alt, n.title]) {
+        for (const num of numbersIn(text)) expect(official.has(num), `${n.id}: "${num}" in "${text}"`).toBe(true);
+      }
+    }
+  });
+  it("draw the counts of the answer", () => {
+    const count = (id: string, re: RegExp) => numberDiagramSvg(id).svg.match(re)?.length ?? 0;
+    expect(count("constitution-27-amendments", /<rect [^>]*rx="8" fill="#b22234"/g)).toBe(27);
+    expect(count("senate-100-seats", /<circle /g)).toBe(100);
+    expect(count("senators-per-state", /<circle [^>]*fill="#ffffff"/g)).toBe(2);
+    expect(count("house-435-seats", /<circle /g)).toBe(435);
+    expect(hemicycleSeats(435)).toHaveLength(435);
+    expect(count("supreme-court-9-seats", /<rect [^>]*height="190"[^>]*fill="#b22234"/g)).toBe(9);
+    expect(count("supreme-court-5-justices", /<rect [^>]*height="190"[^>]*fill="#b22234"/g)).toBe(5);
+    expect(count("senate-term-6-years", /<rect [^>]*height="70"/g)).toBe(6);
+    expect(count("house-term-2-years", /<rect [^>]*height="70"/g)).toBe(2);
+    expect(count("president-term-4-years", /<rect [^>]*height="70"/g)).toBe(4);
   });
 });

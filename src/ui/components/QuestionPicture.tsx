@@ -41,11 +41,36 @@ interface ZoomablePictureProps {
   caption: ReactNode;
 }
 
+/** The full-screen view of a picture: the same file, its caption and credit, one Close button. */
+function ZoomDialog({ modal, src, alt, width, height, altLang, caption }: { modal: ReturnType<typeof useModalDialog>; src: string; alt: string; width: number; height: number; altLang: string; caption: ReactNode }) {
+  const t = useT();
+  const captionId = useId();
+  return (
+    <dialog
+      ref={modal.dialogRef}
+      className="picture-dialog"
+      aria-labelledby={captionId}
+      // A tap outside the picture and its caption (the dark backdrop) closes it.
+      onClick={modal.onDialogClick}
+    >
+      <div className="picture-dialog__bar">
+        <button ref={modal.closeRef} type="button" className="btn btn--primary picture-dialog__close" onClick={() => modal.close()}>
+          {t("picture.zoom.close")}
+        </button>
+      </div>
+      <img className="picture-dialog__image" src={src} alt={alt} lang={altLang} width={width} height={height} loading="lazy" decoding="async" />
+      <div id={captionId} className="picture-dialog__caption">
+        {caption}
+      </div>
+    </dialog>
+  );
+}
+
 function ZoomablePicture({ src, alt, width, height, altLang, figureClass, caption }: ZoomablePictureProps) {
   const t = useT();
-  const { dialogRef, closeRef, open, close, onDialogClick } = useModalDialog(PICTURE_STATE);
+  const modal = useModalDialog(PICTURE_STATE);
+  const { open } = modal;
   const captionId = useId();
-  const dialogCaptionId = useId();
 
   return (
     <figure className={figureClass === undefined ? "question-picture" : `question-picture ${figureClass}`}>
@@ -77,24 +102,22 @@ function ZoomablePicture({ src, alt, width, height, altLang, figureClass, captio
       <figcaption id={captionId} className="question-picture__caption">
         {caption}
       </figcaption>
-      <dialog
-        ref={dialogRef}
-        className="picture-dialog"
-        aria-labelledby={dialogCaptionId}
-        // A tap outside the picture and its caption (the dark backdrop) closes it.
-        onClick={onDialogClick}
-      >
-        <div className="picture-dialog__bar">
-          <button ref={closeRef} type="button" className="btn btn--primary picture-dialog__close" onClick={() => close()}>
-            {t("picture.zoom.close")}
-          </button>
-        </div>
-        <img className="picture-dialog__image" src={src} alt={alt} lang={altLang} width={width} height={height} loading="lazy" decoding="async" />
-        <div id={dialogCaptionId} className="picture-dialog__caption">
-          {caption}
-        </div>
-      </dialog>
+      <ZoomDialog modal={modal} src={src} alt={alt} width={width} height={height} altLang={altLang} caption={caption} />
     </figure>
+  );
+}
+
+/** The caption and credit of a picture, in English. */
+function pictureCaption(picture: PictureEntry): ReactNode {
+  return (
+    <span lang="en">
+      {picture.caption}
+      <span className="question-picture__credit">
+        {" "}
+        {/* A diagram's credit line is the whole credit ("Drawn from U.S. Census Bureau data"). */}
+        {picture.kind === "diagram" ? `(${picture.creator})` : `(${picture.creator}, ${picture.date})`}
+      </span>
+    </span>
   );
 }
 
@@ -106,17 +129,64 @@ export function QuestionPicture({ picture }: { picture: PictureEntry }) {
       width={picture.width}
       height={picture.height}
       altLang="en"
-      caption={
-        <span lang="en">
-          {picture.caption}
-          <span className="question-picture__credit">
-            {" "}
-            {/* A diagram's credit line is the whole credit ("Drawn from U.S. Census Bureau data"). */}
-            {picture.kind === "diagram" ? `(${picture.creator})` : `(${picture.creator}, ${picture.date})`}
-          </span>
-        </span>
-      }
+      caption={pictureCaption(picture)}
     />
+  );
+}
+
+/**
+ * The picture at the top of a Study question (Detail): the whole picture on a dark band
+ * (object-fit: contain, so portraits are not cropped), a tap opens the full-screen view, and the
+ * credit sits on a solid chip in the corner. `children`: the pills floating over the band (back,
+ * position). Study only: the practice question view never shows a picture before grading.
+ */
+export function QuestionHero({
+  picture,
+  credit,
+  children,
+  ref,
+}: {
+  picture: PictureEntry;
+  credit: string;
+  children?: ReactNode;
+  /** Takes focus when the question opens, so a screen reader starts at the top (audit A11Y-05). */
+  ref?: React.Ref<HTMLElement>;
+}) {
+  const t = useT();
+  const modal = useModalDialog(PICTURE_STATE);
+  return (
+    <section className="question-hero" ref={ref} tabIndex={-1} aria-label={picture.alt}>
+      <button
+        type="button"
+        className="question-hero__zoom"
+        aria-label={t("picture.zoom.label")}
+        aria-haspopup="dialog"
+        onClick={(event) => modal.open(event.currentTarget)}
+      >
+        <img
+          className="question-hero__image"
+          src={pictureUrl(picture)}
+          alt={picture.alt}
+          lang="en"
+          width={picture.width}
+          height={picture.height}
+          decoding="async"
+        />
+      </button>
+      {children}
+      <p className="question-hero__credit" lang="en">
+        {credit}
+      </p>
+      <ZoomDialog
+        modal={modal}
+        src={pictureUrl(picture)}
+        alt={picture.alt}
+        width={picture.width}
+        height={picture.height}
+        altLang="en"
+        caption={pictureCaption(picture)}
+      />
+    </section>
   );
 }
 
@@ -165,13 +235,45 @@ export function QuestionThumb({ picture, size = 56 }: { picture: PictureEntry; s
 }
 
 /**
- * The cover picture of the Home random-question tile: the same file, cropped to fill a band
- * (object-fit: cover). Decorative (alt=""): the English question is printed under it.
+ * A reviewed AI illustration as a cover (a Study library card): the same file, cropped, always with
+ * its visible label "AI-generated illustration" on a solid navy chip over the picture. The picture
+ * and the label come together or not at all, and an unreviewed illustration never renders.
+ * Decorative (alt=""): the question is printed beside it. `labelId`: the chip's id, so the card can
+ * point to it (aria-describedby).
  */
-export function QuestionCover({ picture }: { picture: PictureEntry }) {
+export function IllustrationCover({ illustration, className, labelId }: { illustration: IllustrationEntry; className?: string; labelId?: string }) {
+  // Defence in depth: the library is only given reviewed entries.
+  if (illustration.reviewed !== true) return null;
+  const classes = ["question-cover", illustration.height > illustration.width ? "question-cover--portrait" : "", className ?? ""].filter((c) => c !== "").join(" ");
+  return (
+    <>
+      <img
+        className={classes}
+        src={illustrationUrl(illustration)}
+        alt=""
+        width={illustration.width}
+        height={illustration.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <span className="illustration-chip" {...(labelId === undefined ? {} : { id: labelId })}>
+        <LegalText messageKey="illustration.label" />
+      </span>
+    </>
+  );
+}
+
+/**
+ * A cover picture: the same file, cropped to fill its box (object-fit: cover). Used by the Home
+ * tiles, the Study library cards, its hero and mosaic. Decorative (alt=""): the question or the
+ * title is printed beside it.
+ */
+export function QuestionCover({ picture, className }: { picture: PictureEntry; className?: string }) {
+  // A portrait is cropped from the top, so faces stay in the frame.
+  const classes = ["question-cover", picture.height > picture.width ? "question-cover--portrait" : "", className ?? ""].filter((c) => c !== "").join(" ");
   return (
     <img
-      className="question-cover"
+      className={classes}
       src={pictureUrl(picture)}
       alt=""
       width={picture.width}

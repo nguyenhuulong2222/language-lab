@@ -60,6 +60,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `report.line.civics.stoppedIncorrect` | The practice test stopped after {incorrect} incorrect answers, before the practice passing score of {score} was reached. | Tès pratik la te kanpe apre {incorrect} move repons, anvan ou rive nan nòt pou pase pratik la, {score}. |
 | `report.line.civics.notReached` | The practice passing score is {score} correct answers, and it was not reached. | Nòt pou pase pratik la se {score} bon repons, epi ou pa t rive ladan l. |
 | `home.exceptions.timing` | USCIS counts the age and the years as a permanent resident on the day the N-400 is filed. | USCIS konte laj la ak ane kòm rezidan pèmanan jou yo depoze N-400 la. |
+| `study.lib.lead` | Official USCIS answers, with pictures | Repons ofisyèl USCIS, ak foto |
 
 ## 3. All other lines
 
@@ -282,12 +283,10 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Chwazi yon lang |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | Gen plis lang k ap revize. Y ap parèt isit la apre yon moun fin tcheke yo. |
 | `home.study.title` | Study | Etidye |
-| `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Gade kesyon edikasyon sivik yo youn apre lòt. Chak kesyon montre repons ofisyèl yo. Anyen pa jwenn nòt ni pa sove. |
 | `study.version.legend` | Which civics test do you want to study? | Ki tès edikasyon sivik ou vle etidye? |
 | `study.version.2008` | 2008 civics test | Tès edikasyon sivik 2008 |
 | `study.version.2025` | 2025 civics test | Tès edikasyon sivik 2025 |
 | `study.prev` | Previous question | Kesyon anvan an |
-| `study.change` | Choose another test | Chwazi yon lòt tès |
 | `footer.credits` | Picture credits | Kredi imaj yo |
 | `credits.title` | Picture credits | Kredi imaj yo |
 | `credits.back` | Back to the practice | Tounen nan pratik la |
@@ -318,7 +317,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `compare.note.shortAdded` | You added the short word “{said}”. This still counts. | Ou ajoute mo kout “{said}”. Sa toujou konte. |
 | `compare.honest.heard` | This result uses the words your phone or computer heard. If it heard you wrong, try again or type your answer. | Rezilta sa a sèvi ak mo telefòn oswa òdinatè w tande. Si li tande w mal, eseye ankò oswa tape repons ou. |
 | `compare.honest.typed` | This result is based on the words you typed. | Rezilta sa a baze sou mo ou tape yo. |
-| `study.special.label` | Only the questions for 65/20 (marked with a star) | Sèlman kesyon pou 65/20 yo (make ak yon zetwal) |
 | `report.line.civics.none` | No civics questions were scored. | Pa gen okenn kesyon edikasyon sivik ki te resevwa nòt. |
 | `report.line.civics.correct` | Civics questions answered correctly: {correct} of {scored}. | Kesyon edikasyon sivik ou reponn kòrèkteman: {correct} sou {scored}. |
 | `report.line.civics.unscored` | No score for these, because the answer changes over time or we cannot check it: {names}. They do not count as right or wrong. | Pa gen nòt pou sa yo, paske repons lan chanje ak tan oswa nou pa ka tcheke l: {names}. Yo pa konte ni bon ni move. |
@@ -410,10 +408,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.mode.test` | Test myself | Teste tèt mwen |
 | `study.check` | Check | Verifye |
 | `study.tryAgain` | Try again | Eseye ankò |
-| `study.list.open` | Question list | Lis kesyon yo |
 | `study.list.search` | Find a question | Chèche yon kesyon |
 | `study.list.none` | No question matches | Okenn kesyon pa koresponn |
-| `study.list.close` | Close | Fèmen |
 | `study.go.label` | Go to question number | Ale nan kesyon nimewo |
 | `study.go.submit` | Go | Ale |
 | `study.go.invalid` | Type a number from 1 to {total}. | Tape yon nimewo ant 1 ak {total}. |
@@ -423,3 +419,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.goTo` | Go to # | Ale nan # |
 | `home.tile.coach` | AI coach | Antrenè AI |
 | `home.tile.star` | 65/20 questions | Kesyon pou 65/20 |
+| `study.lib.title` | {count} questions | {count} kesyon |
+| `study.lib.version` | Civics test {year} | Egzamen sivik {year} |
+| `study.lib.start` | Study from question 1 | Etidye depi kesyon 1 |
+| `study.lib.filter.all` | All {count} | Tout {count} |
+| `study.lib.filter.pictures` | With pictures | Ak foto |
+| `study.lib.more` | Show more questions | Montre plis kesyon |
+| `study.lib.back` | {count} questions | {count} kesyon |
+| `study.lib.cardName` | Question {n}: {text} | Kesyon {n}: {text} |

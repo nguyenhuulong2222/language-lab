@@ -60,6 +60,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `report.line.civics.stoppedIncorrect` | The practice test stopped after {incorrect} incorrect answers, before the practice passing score of {score} was reached. | ການທົດສອບຝຶກຢຸດຫຼັງຈາກຕອບຜິດ {incorrect} ຂໍ້, ກ່ອນຮອດຄະແນນຜ່ານຂອງການຝຶກ {score}. |
 | `report.line.civics.notReached` | The practice passing score is {score} correct answers, and it was not reached. | ຄະແນນຜ່ານຂອງການຝຶກແມ່ນຕອບຖືກ {score} ຂໍ້, ແລະ ຍັງບໍ່ຮອດ. |
 | `home.exceptions.timing` | USCIS counts the age and the years as a permanent resident on the day the N-400 is filed. | USCIS ນັບອາຍຸ ແລະ ຈຳນວນປີທີ່ເປັນຜູ້ຢູ່ອາໄສຖາວອນ ໃນມື້ທີ່ຍື່ນ N-400. |
+| `study.lib.lead` | Official USCIS answers, with pictures | ຄຳຕອບທາງການຂອງ USCIS ພ້ອມຮູບ |
 
 ## 3. All other lines
 
@@ -282,12 +283,10 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | ເລືອກພາສາ |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | ຍັງມີພາສາອື່ນທີ່ກຳລັງກວດຢູ່. ພາສາເຫຼົ່ານັ້ນຈະປາກົດຢູ່ບ່ອນນີ້ຫຼັງຈາກມີຄົນກວດແລ້ວ. |
 | `home.study.title` | Study | ຮຽນ |
-| `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | ເບິ່ງຄໍາຖາມວິຊາພົນລະເມືອງເທື່ອລະຂໍ້. ແຕ່ລະຂໍ້ສະແດງຄໍາຕອບທາງການ. ບໍ່ມີການໃຫ້ຄະແນນ ແລະ ບໍ່ບັນທຶກຫຍັງ. |
 | `study.version.legend` | Which civics test do you want to study? | ທ່ານຢາກສຶກສາບົດສອບວິຊາພົນລະເມືອງຊຸດໃດ? |
 | `study.version.2008` | 2008 civics test | ບົດສອບວິຊາພົນລະເມືອງ ປີ 2008 |
 | `study.version.2025` | 2025 civics test | ບົດສອບວິຊາພົນລະເມືອງ ປີ 2025 |
 | `study.prev` | Previous question | ຄໍາຖາມກ່ອນໜ້າ |
-| `study.change` | Choose another test | ເລືອກບົດສອບຊຸດອື່ນ |
 | `footer.credits` | Picture credits | ເຄຣດິດຮູບພາບ |
 | `credits.title` | Picture credits | ເຄຣດິດຮູບພາບ |
 | `credits.back` | Back to the practice | ກັບໄປຫາການຝຶກ |
@@ -318,7 +317,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `compare.note.shortAdded` | You added the short word “{said}”. This still counts. | ທ່ານເພີ່ມຄໍາສັ້ນ “{said}”. ແບບນີ້ຍັງນັບໄດ້. |
 | `compare.honest.heard` | This result uses the words your phone or computer heard. If it heard you wrong, try again or type your answer. | ຜົນນີ້ໃຊ້ຄຳທີ່ໂທລະສັບ ຫຼື ຄອມພິວເຕີໄດ້ຍິນ. ຖ້າໄດ້ຍິນຜິດ ໃຫ້ລອງອີກ ຫຼື ພິມຄຳຕອບ. |
 | `compare.honest.typed` | This result is based on the words you typed. | ຜົນນີ້ອີງໃສ່ຄໍາທີ່ທ່ານພິມ. |
-| `study.special.label` | Only the questions for 65/20 (marked with a star) | ສະເພາະຄຳຖາມສຳລັບ 65/20 (ມີເຄື່ອງໝາຍດາວ) |
 | `report.line.civics.none` | No civics questions were scored. | ບໍ່ມີຄຳຖາມວິຊາພົນລະເມືອງໃດຖືກໃຫ້ຄະແນນ. |
 | `report.line.civics.correct` | Civics questions answered correctly: {correct} of {scored}. | ຄຳຖາມວິຊາພົນລະເມືອງທີ່ຕອບຖືກ: {correct} ຈາກ {scored}. |
 | `report.line.civics.unscored` | No score for these, because the answer changes over time or we cannot check it: {names}. They do not count as right or wrong. | ບໍ່ມີຄະແນນສຳລັບຂໍ້ເຫຼົ່ານີ້ ເພາະຄຳຕອບປ່ຽນຕາມເວລາ ຫຼື ພວກເຮົາກວດບໍ່ໄດ້: {names}. ບໍ່ນັບວ່າຖືກ ຫຼື ຜິດ. |
@@ -410,10 +408,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.mode.test` | Test myself | ທົດສອບຕົນເອງ |
 | `study.check` | Check | ກວດ |
 | `study.tryAgain` | Try again | ລອງອີກຄັ້ງ |
-| `study.list.open` | Question list | ລາຍການຄຳຖາມ |
 | `study.list.search` | Find a question | ຊອກຫາຄຳຖາມ |
 | `study.list.none` | No question matches | ບໍ່ມີຄຳຖາມທີ່ກົງກັນ |
-| `study.list.close` | Close | ປິດ |
 | `study.go.label` | Go to question number | ໄປທີ່ຄຳຖາມຂໍ້ |
 | `study.go.submit` | Go | ໄປ |
 | `study.go.invalid` | Type a number from 1 to {total}. | ພິມຕົວເລກຕັ້ງແຕ່ 1 ຫາ {total}. |
@@ -423,6 +419,14 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.goTo` | Go to # | ໄປທີ່ຂໍ້ |
 | `home.tile.coach` | AI coach | ຄູຝຶກ AI |
 | `home.tile.star` | 65/20 questions | ຄຳຖາມສຳລັບ 65/20 |
+| `study.lib.title` | {count} questions | {count} ຄຳຖາມ |
+| `study.lib.version` | Civics test {year} | ບົດສອບໜ້າທີ່ພົນລະເມືອງ {year} |
+| `study.lib.start` | Study from question 1 | ຮຽນຕັ້ງແຕ່ຂໍ້ 1 |
+| `study.lib.filter.all` | All {count} | ທັງໝົດ {count} |
+| `study.lib.filter.pictures` | With pictures | ມີຮູບ |
+| `study.lib.more` | Show more questions | ສະແດງຄຳຖາມເພີ່ມ |
+| `study.lib.back` | {count} questions | {count} ຂໍ້ |
+| `study.lib.cardName` | Question {n}: {text} | ຂໍ້ {n}: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

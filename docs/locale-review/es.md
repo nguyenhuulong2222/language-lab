@@ -60,6 +60,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `report.line.civics.stoppedIncorrect` | The practice test stopped after {incorrect} incorrect answers, before the practice passing score of {score} was reached. | La prueba de práctica se detuvo después de {incorrect} respuestas incorrectas, antes de alcanzar la puntuación de práctica para aprobar, {score}. |
 | `report.line.civics.notReached` | The practice passing score is {score} correct answers, and it was not reached. | La puntuación de práctica para aprobar es de {score} respuestas correctas, y no se alcanzó. |
 | `home.exceptions.timing` | USCIS counts the age and the years as a permanent resident on the day the N-400 is filed. | USCIS cuenta la edad y los años como residente permanente el día en que se presenta el N-400. |
+| `study.lib.lead` | Official USCIS answers, with pictures | Respuestas oficiales de USCIS, con imágenes |
 
 ## 3. All other lines
 
@@ -282,12 +283,10 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Elija un idioma |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | Hay más idiomas en revisión. Aparecerán aquí cuando una persona los haya revisado. |
 | `home.study.title` | Study | Estudiar |
-| `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Revise las preguntas de educación cívica una por una. Cada una muestra las respuestas oficiales. No se califica ni se guarda nada. |
 | `study.version.legend` | Which civics test do you want to study? | ¿Qué examen de educación cívica quiere estudiar? |
 | `study.version.2008` | 2008 civics test | Examen de educación cívica de 2008 |
 | `study.version.2025` | 2025 civics test | Examen de educación cívica de 2025 |
 | `study.prev` | Previous question | Pregunta anterior |
-| `study.change` | Choose another test | Elegir otro examen |
 | `footer.credits` | Picture credits | Créditos de las imágenes |
 | `credits.title` | Picture credits | Créditos de las imágenes |
 | `credits.back` | Back to the practice | Volver a la práctica |
@@ -318,7 +317,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `compare.note.shortAdded` | You added the short word “{said}”. This still counts. | Usted agregó la palabra corta “{said}”. Esto sigue contando. |
 | `compare.honest.heard` | This result uses the words your phone or computer heard. If it heard you wrong, try again or type your answer. | Este resultado usa las palabras que oyó su teléfono o computadora. Si le oyó mal, inténtelo otra vez o escriba su respuesta. |
 | `compare.honest.typed` | This result is based on the words you typed. | Este resultado se basa en las palabras que usted escribió. |
-| `study.special.label` | Only the questions for 65/20 (marked with a star) | Solo las preguntas para 65/20 (marcadas con un asterisco) |
 | `report.line.civics.none` | No civics questions were scored. | No se calificó ninguna pregunta de educación cívica. |
 | `report.line.civics.correct` | Civics questions answered correctly: {correct} of {scored}. | Preguntas de educación cívica contestadas correctamente: {correct} de {scored}. |
 | `report.line.civics.unscored` | No score for these, because the answer changes over time or we cannot check it: {names}. They do not count as right or wrong. | Sin puntaje para estas, porque la respuesta cambia con el tiempo o no podemos revisarla: {names}. No cuentan como correctas ni incorrectas. |
@@ -410,10 +408,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.mode.test` | Test myself | Ponerme a prueba |
 | `study.check` | Check | Comprobar |
 | `study.tryAgain` | Try again | Intentar de nuevo |
-| `study.list.open` | Question list | Lista de preguntas |
 | `study.list.search` | Find a question | Buscar una pregunta |
 | `study.list.none` | No question matches | Ninguna pregunta coincide |
-| `study.list.close` | Close | Cerrar |
 | `study.go.label` | Go to question number | Ir a la pregunta número |
 | `study.go.submit` | Go | Ir |
 | `study.go.invalid` | Type a number from 1 to {total}. | Escriba un número del 1 al {total}. |
@@ -423,3 +419,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.goTo` | Go to # | Ir al n.º |
 | `home.tile.coach` | AI coach | Entrenador IA |
 | `home.tile.star` | 65/20 questions | Preguntas para 65/20 |
+| `study.lib.title` | {count} questions | {count} preguntas |
+| `study.lib.version` | Civics test {year} | Examen de educación cívica {year} |
+| `study.lib.start` | Study from question 1 | Estudiar desde la pregunta 1 |
+| `study.lib.filter.all` | All {count} | Todas ({count}) |
+| `study.lib.filter.pictures` | With pictures | Con imágenes |
+| `study.lib.more` | Show more questions | Mostrar más preguntas |
+| `study.lib.back` | {count} questions | {count} preguntas |
+| `study.lib.cardName` | Question {n}: {text} | Pregunta {n}: {text} |

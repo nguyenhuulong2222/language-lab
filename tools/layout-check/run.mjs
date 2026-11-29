@@ -326,14 +326,14 @@ async function checkConfiguration(cdp, size, lang) {
   const checkPictureDialog = async () => {
     const isOpen = () => cdp.evaluate(`!!document.querySelector("dialog.picture-dialog[open]")`);
     const open = async () => {
-      await cdp.evaluate(`document.querySelector(".question-picture__button").click()`);
+      await cdp.evaluate(`document.querySelector(".question-picture__button, .question-hero__zoom").click()`);
       await waitFor(isOpen, "the picture dialog");
       await waitFor(() => cdp.evaluate(`(() => { const i = document.querySelector("dialog[open] img"); return !!i && i.complete && i.naturalWidth > 0; })()`), "the picture in the dialog");
     };
     const closed = async (how) => {
       await waitFor(async () => !(await isOpen()), `the picture dialog to close with ${how}`);
       await sleep(150);
-      const state = await cdp.evaluate(`({ focus: !!(document.activeElement && document.activeElement.matches(".question-picture__button")), picture: !!(history.state && history.state.languageLabPicture), section: !!(history.state && history.state.languageLabSection), study: !!document.querySelector(".question-picture__button"), locked: document.documentElement.classList.contains("ll-picture-open") })`);
+      const state = await cdp.evaluate(`({ focus: !!(document.activeElement && document.activeElement.matches(".question-picture__button, .question-hero__zoom")), picture: !!(history.state && history.state.languageLabPicture), section: !!(history.state && history.state.languageLabSection), study: !!document.querySelector(".question-picture__button, .question-hero__zoom"), locked: document.documentElement.classList.contains("ll-picture-open") })`);
       if (!state.focus) throw new Error(`${how}: focus did not go back to the picture`);
       if (state.picture || !state.section) throw new Error(`${how}: the history is not back on the section entry`);
       if (!state.study) throw new Error(`${how}: Study first did not stay open`);
@@ -429,19 +429,26 @@ async function checkConfiguration(cdp, size, lang) {
   }
   if (await cdp.evaluate(`window.__lab.has(${js(L("home.study.title"))})`)) {
     await click(L("home.study.title"));
-    await record("study-choose");
-    await click(L("study.version.2008"));
-    // The answer key is fetched first: make sure a question is really on screen.
-    await waitFor(() => lab(`has(${js(L("civics.next"))})`), "a Study first question");
-    await record("study-question");
-    // The question list (a modal: Close is its one primary button), then a jump from it.
-    await click(L("study.list.open"));
-    await waitFor(() => cdp.evaluate(`!!document.querySelector("dialog.study-list[open]")`), "the question list");
+    // The library: the cards come once the answer key has arrived; a picture must have loaded.
+    const loadedPicture = (selector) => `(() => { const img = document.querySelector(${js(selector)}); return !!img && img.complete && img.naturalWidth > 0; })()`;
+    await waitFor(() => cdp.evaluate(`document.querySelectorAll(".study-card").length > 0`), "the Study library");
+    // Card pictures load lazily: bring the first one into view (one column at 320px), then go back up.
+    await cdp.evaluate(`document.querySelector(".study-card__picture").scrollIntoView({ block: "center" })`);
+    await waitFor(() => cdp.evaluate(loadedPicture(".study-card__picture")), "a picture in the Study library");
+    await cdp.evaluate("window.scrollTo(0, 0)");
+    await record("study-library");
+    // "Show more questions" adds 24 cards.
+    const before = await cdp.evaluate(`document.querySelectorAll(".study-card").length`);
+    await click(L("study.lib.more"));
+    await waitFor(async () => (await cdp.evaluate(`document.querySelectorAll(".study-card").length`)) > before, "more Study cards");
     await sleep(150);
-    await record("study-list");
-    await cdp.evaluate(`document.querySelectorAll("dialog.study-list[open] .study-list__row")[1].click()`);
-    await waitFor(async () => !(await cdp.evaluate(`!!document.querySelector("dialog.study-list[open]")`)), "the question list to close after a jump");
+    await record("study-library-more");
+    // A question with a federal picture (not an AI illustration card): Detail with the picture at the top.
+    await cdp.evaluate(`window.scrollTo(0, 0); [...document.querySelectorAll(".study-card--feature, .study-card--picture")].find((c) => !c.querySelector(".illustration-chip")).click()`);
+    await waitFor(() => cdp.evaluate(loadedPicture(".question-hero__image")), "the picture of a Study question");
     await sleep(150);
+    await record("study-detail-picture");
+    await checkPictureDialog();
     // Test myself: before Check (Check is the one primary), and a checked answer (Next is).
     await choose(L("study.mode.test"));
     await record("study-test");
@@ -451,19 +458,13 @@ async function checkConfiguration(cdp, size, lang) {
     await sleep(150);
     await record("study-checked");
     await choose(L("study.mode.see"));
-    await click(L("study.prev"));
-    // Study first must show pictures: step through the questions until one is on screen and has loaded.
-    let picture = false;
-    for (let step = 0; step < 40 && !picture; step++) {
-      picture = await cdp.evaluate(`(() => { const img = document.querySelector(".question-picture__image"); return !!img && img.complete && img.naturalWidth > 0; })()`);
-      if (!picture) {
-        await click(L("civics.next"));
-        await sleep(250);
-      }
-    }
-    if (!picture) throw new Error("Study first showed no loaded picture in the first 40 questions");
-    await record("study-picture");
-    await checkPictureDialog();
+    // Back to the library, then a question without a picture.
+    await cdp.evaluate(`document.querySelector(".study-pill--back").click()`);
+    await waitFor(() => cdp.evaluate(`document.querySelectorAll(".study-card").length > 0`), "the Study library again");
+    await cdp.evaluate(`document.querySelector(".study-card--plain").click()`);
+    await waitFor(() => cdp.evaluate(`!!document.querySelector(".study-detail") && !document.querySelector(".question-hero")`), "a Study question without a picture");
+    await sleep(150);
+    await record("study-detail-plain");
     await click(L("report.home"));
   }
   await click(L("footer.credits"));

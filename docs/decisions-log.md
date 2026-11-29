@@ -704,3 +704,47 @@ uses one of three AI voices for the officer, chosen at random once and kept to t
     unchanged.
   - The header button is now "Text size and voice" (it was "Text size"), so the voice settings can be
     found.
+
+## U. Pictures for 2025 questions that had none (2026-11-28, branch ui/study-library)
+Goal: give a picture to 2025 questions that were class NONE where one now helps, without AI and
+without loosening the rights rules. Each change of class is in `data/images/question-classes.json`
+(`_changes`, with its reason) and in the table of `docs/image-plan.md`.
+- **New class NUMBER, 10 questions** (2025-007, 021, 022, 024, 025, 027, 036, 053, 054, 055). The answer
+  is a number or a length of time. These get a diagram drawn by code (`tools/images/number-diagrams.mjs`,
+  rendered by `draw-diagrams.mjs`): shapes to count (27 pages, two seats for each state, 435 seats in a
+  half circle, 9 chairs with 5 in red), year blocks on one scale for the 6-, 2- and 4-year terms, and
+  "for life" as a line with no end. The only fact in each one is that question's official answer
+  (`data/civics-answers/2025.json`); the label is English and its only numbers are the answer's own,
+  which a test checks. NUMBER is one of the classes that never get an AI illustration. Why a new class
+  and not CONCEPT: CONCEPT questions may get AI illustrations. The credit line is "Drawn from the
+  official USCIS answer" and the source is the USCIS 128-question PDF, so `uscis.gov` was added to the
+  hosts a diagram's source may come from. The labels use the app's typeface (Plus Jakarta Sans, OFL),
+  turned from the dev dependency's WOFF into TTF in a temp folder (`tools/images/woff.mjs`), because
+  resvg reads TTF only. All 10 are `reviewed: false`, so they are not shown until the owner approves
+  them in `docs/image-review-diagrams-2.md`. The eight earlier diagrams were redrawn byte for byte
+  (same SHA-256), so their review stands.
+- **Federal photos, 9 questions** (Library of Congress, "No known restrictions on publication"). Picked
+  historical photos, no living private person as the subject: the Buffalo house where Vice President
+  Theodore Roosevelt became President in 1901 (2025-040); President Franklin D. Roosevelt signing a bill,
+  1934 (2025-041, 043); President Lincoln with officers at Antietam, 1862 (2025-042); Roosevelt's veto of
+  the bonus bill read to Congress, 1935 (2025-044); President Coolidge and his Cabinet, 1923 (2025-046,
+  048); men after registering for the draft, 1917 (2025-072); a Memorial Day parade, 1925 (2025-126).
+  Classes: EVENT, and SYMBOL for the holiday (the plan puts national holidays under SYMBOL). Four
+  pictures are cropped, recorded as edits: the magazine page's printed text, a caption scratched into a
+  glass negative, a broken negative corner, negative edges. The 1917 photo keeps the "Federal
+  registration, Register here" sign in the scene, because it shows what the men did. They are in
+  `docs/image-review.md` (the mapping stays `needsHumanReview: true`) for the owner to check.
+- **Not found:** 2025-045 (who appoints federal judges) stays NONE: no photo of a President with a judge
+  he appointed came up with an accepted rights statement before loc.gov started timing out. The Selective
+  Service posters found (Territory of Hawaii, 1917) carry Chinese, Portuguese or Hawaiian text that is not
+  reviewed, so a photo was used instead. The National Archives Catalog answered with a web page instead
+  of data after one search, so no more searches were sent there.
+- **Left without a picture on purpose:** 2025-074, 2025-075, 2025-116, 2025-117. American Indians before
+  the Europeans, the people taken and sold as slaves, a U.S. military conflict after September 11, 2001,
+  and American Indian tribes are sensitive subjects: no AI picture and no quick pick. 2025-116 keeps its
+  class EVENT and its open note in `docs/image-todo.md`; the other three stay NONE.
+- **Owner review (Long, 2026-11-29):** the 10 NUMBER diagrams are approved (`reviewed: true`; a test
+  checks each file's SHA-256 against the manifest, so a redrawn file would need a new review) and the 9
+  new photo pairings are marked OK in `docs/image-review.md`; `needsHumanReview` of the mapping is
+  unchanged. The Home random-question tile never picks a NUMBER question (`src/ui/random-question.ts`),
+  because its diagram states the answer and the tile keeps the answers hidden until asked.

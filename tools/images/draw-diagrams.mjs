@@ -11,8 +11,15 @@
  *   atlantic-coast, pacific-coast, canada-border-states, mexico-border-states
  *   us-territories             the 1:20m states plus the four small territories from the 1:500,000 file
  *
+ * and, for questions whose answer is a number or a length of time (class NUMBER), diagrams drawn
+ * only from that question's official answer in data/civics-answers/2025.json: the 27 amendments,
+ * the 100 Senate seats (two for each state), the 435 House seats, the 9 Supreme Court seats and the
+ * 5 justices, the 6-, 2- and 4-year terms, and "for life" as an open-ended line.
+ *
  * One base style in the formN400 palette (navy #0d2052, red #b22234, background #f7f8fc, border
- * #dde2ef). No text labels: only highlights.
+ * #dde2ef). The maps and the flag have no text. The NUMBER diagrams carry one short English label
+ * (Plus Jakarta Sans, the app's typeface) whose only numbers are the official answer's own; a test
+ * checks that against the answer key.
  *
  * Source data is downloaded once (federal URLs only). What is kept in data/images/sources/:
  *   - the 1:20m state archive itself (186 kB);
@@ -40,6 +47,8 @@ import { geoConicEqualArea, geoEquirectangular, geoPath } from "d3-geo";
 import * as shapefile from "shapefile";
 import { flagShapes, flagSvg } from "./flag.mjs";
 import { imageSize, toWebp } from "./webp.mjs";
+import { woffFilesAsTtf } from "./woff.mjs";
+import { NUMBER_DIAGRAMS, numberDiagramSvg } from "./number-diagrams.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SRC = path.join(ROOT, "data/images/sources");
 const OUT = path.join(ROOT, "public/images/diagrams");
@@ -376,6 +385,22 @@ const DIAGRAMS = [
   },
 ];
 const LEGAL_BASIS = "U.S. Government work, public domain (17 U.S.C. §105)";
+// The labels of the NUMBER diagrams: Plus Jakarta Sans (OFL), from the dev dependency, as TTF in a temp folder.
+const FONT_DIR = path.join(ROOT, "node_modules/@fontsource/plus-jakarta-sans/files");
+const fontFiles = woffFilesAsTtf(
+  ["plus-jakarta-sans-latin-700-normal.woff", "plus-jakarta-sans-latin-800-normal.woff"].map((f) => path.join(FONT_DIR, f)),
+  path.join(TMP, "fonts")
+);
+const RENDER_FONTS = { fontFiles, loadSystemFonts: false, defaultFontFamily: "Plus Jakarta Sans" };
+const USCIS_2025 = "https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf";
+for (const d of NUMBER_DIAGRAMS) {
+  DIAGRAMS.push({
+    ...d,
+    creditLine: "Drawn from the official USCIS answer",
+    sources: [],
+    basis: d.questions.map((q) => `USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question ${Number(q.slice(5))} (${USCIS_2025})`),
+  });
+}
 
 await ensureSources();
 const states = await loadStates();
@@ -384,8 +409,9 @@ const rivers = JSON.parse(fs.readFileSync(path.join(SRC, "usgs-streaml010g-misso
 const old = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")).images : [];
 const images = [];
 for (const d of DIAGRAMS) {
-  const drawn = d.id === "us-flag-50" ? { svg: flagSvg(600) } : drawMap(d.id, states, territories, rivers);
-  const png = new Resvg(drawn.svg, { fitTo: { mode: "width", value: Math.min(1200, drawn.width ?? 1140) } }).render().asPng();
+  const numbered = NUMBER_DIAGRAMS.some((n) => n.id === d.id);
+  const drawn = d.id === "us-flag-50" ? { svg: flagSvg(600) } : numbered ? numberDiagramSvg(d.id) : drawMap(d.id, states, territories, rivers);
+  const png = new Resvg(drawn.svg, { fitTo: { mode: "width", value: Math.min(1200, drawn.width ?? 1140) }, ...(numbered ? { font: RENDER_FONTS } : {}) }).render().asPng();
   const input = path.join(TMP, `${d.id}.png`);
   fs.writeFileSync(input, png);
   const target = path.join(OUT, `${d.id}.webp`);

@@ -137,3 +137,4 @@ node:sqlite binds numbered parameters only from 22.20; Node was pinned in `.node
   `docs/contract-requests.md`.
 
 UI layout reference mockups were made with Claude (Anthropic) design tool; all app code was written in Kiro.
+The Study library mockups (docs/design/study-library-2026-11-28/) were made with Claude (Anthropic); the code was written in Kiro.

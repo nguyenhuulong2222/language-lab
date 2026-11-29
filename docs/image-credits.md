@@ -6,7 +6,7 @@ The pictures in civics practice are works from official U.S. federal sources. Ea
 
 Using these pictures does not mean the Library of Congress, any other agency or any person in them endorses Language Lab. Language Lab is not affiliated with USCIS or any government agency.
 
-46 pictures.
+53 pictures.
 
 ## George Washington
 
@@ -471,9 +471,83 @@ Using these pictures does not mean the Library of Congress, any other agency or 
 - **Rights statement (copied from the source record):** "Use restriction: Unrestricted. Access restriction: Unrestricted."
 - **Used for questions:** 2025-114
 
+## The new president takes the oath of office. The Wilcox home in which President Roosevelt was sworn in
+
+- **Picture id:** `roosevelt-oath-house-1901` (file `roosevelt-oath-house-1901.webp`)
+- **Creator:** Dunn, Robert Lee, photographer
+- **Date:** [1901 Sept.]
+- **Source page:** <https://www.loc.gov/item/89708594/>
+- **File downloaded from:** <https://tile.loc.gov/storage-services/master/pnp/cph/3b40000/3b42000/3b42600/3b42635u.tif> on 2026-11-29 (SHA-256 of the download: `746c8950b8d17df1890bc6a0ba5492859fd52dcefd91fd805ef315f725270816`)
+- **Edit:** Cropped to the photo inside the magazine page, leaving out its printed title and captions.
+- **Rights statement (copied from the source record):** "No known restrictions on publication."
+- **Used for questions:** 2025-040
+
+## PRESIDENT ROOSEVELT SIGNS NAVY BILL
+
+- **Picture id:** `fdr-signs-navy-bill-1934` (file `fdr-signs-navy-bill-1934.webp`)
+- **Creator:** Harris & Ewing, photographer
+- **Date:** [1934]
+- **Source page:** <https://www.loc.gov/item/2016883439/>
+- **File downloaded from:** <https://tile.loc.gov/storage-services/service/pnp/hec/47000/47000v.jpg> on 2026-11-29 (SHA-256 of the download: `be5160b38d3ca3f12a7e5601013f1c3e633ee2d5deaa6162d946aa41691b5d5b`)
+- **Rights statement (copied from the source record):** "No known restrictions on publication. For more information, see Harris & Ewing Photographs - Rights and Restrictions Information https://www.loc.gov/rr/print/res/140_harr.html"
+- **Used for questions:** 2025-041, 2025-043
+
+## [Abraham Lincoln on battlefield at Antietam, Maryland, cropped version that highlights McLellan and Lincoln]
+
+- **Picture id:** `lincoln-antietam-1862` (file `lincoln-antietam-1862.webp`)
+- **Creator:** Gardner, Alexander, 1821-1882, photographer
+- **Date:** [1862 October 3, printed later]
+- **Source page:** <https://www.loc.gov/item/98504543/>
+- **File downloaded from:** <https://tile.loc.gov/storage-services/master/pnp/cph/3a00000/3a05000/3a05900/3a05990u.tif> on 2026-11-29 (SHA-256 of the download: `7584692a320c4c9a729d586fc8cb40efac3c2b35badb527fda20915466918569`)
+- **Rights statement (copied from the source record):** "No known restrictions on publication."
+- **Used for questions:** 2025-042
+
+## PRESIDENT ROOSEVELT VETOS BONUS BILL
+
+- **Picture id:** `fdr-veto-bonus-bill-1935` (file `fdr-veto-bonus-bill-1935.webp`)
+- **Creator:** Harris & Ewing, photographer
+- **Date:** [1935]
+- **Source page:** <https://www.loc.gov/item/2016883550/>
+- **File downloaded from:** <https://tile.loc.gov/storage-services/service/pnp/hec/47100/47112v.jpg> on 2026-11-29 (SHA-256 of the download: `a4288598fd0a3dac7d2c32995aa72f83be2574da32297c50f220333526f145cd`)
+- **Edit:** Cropped to leave out the broken corner of the glass negative and its dark edges.
+- **Rights statement (copied from the source record):** "No known restrictions on publication. For more information, see Harris & Ewing Photographs - Rights and Restrictions Information https://www.loc.gov/rr/print/res/140_harr.html"
+- **Used for questions:** 2025-044
+
+## First full meeting of Coolidge cabinet
+
+- **Picture id:** `coolidge-cabinet-1923` (file `coolidge-cabinet-1923.webp`)
+- **Creator:** Unknown
+- **Date:** [1923 Sept 11]
+- **Source page:** <https://www.loc.gov/item/95512738/>
+- **File downloaded from:** <https://tile.loc.gov/storage-services/master/pnp/cph/3a30000/3a32000/3a32900/3a32916u.tif> on 2026-11-29 (SHA-256 of the download: `59678263851ddccef30fba3235a63dbbdb209781806ad738585f20abaaed6c0e`)
+- **Rights statement (copied from the source record):** "No known restrictions on publication."
+- **Used for questions:** 2025-046, 2025-048
+
+## After registering
+
+- **Picture id:** `draft-registration-1917` (file `draft-registration-1917.webp`)
+- **Creator:** Bain News Service, publisher
+- **Date:** [1917 June 5]
+- **Source page:** <https://www.loc.gov/item/2014704755/>
+- **File downloaded from:** <https://tile.loc.gov/storage-services/service/pnp/ggbain/24500/24573v.jpg> on 2026-11-29 (SHA-256 of the download: `a22486c8bd3642a4e4bffb52d7bfa0e0006ec643cdaf89a1bed3ef42eee01550`)
+- **Edit:** Cropped to leave out the caption and number scratched into the top of the glass negative and its dark edges.
+- **Rights statement (copied from the source record):** "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html"
+- **Used for questions:** 2025-072
+
+## American Legion, Memorial Day Parade, 5/30/25
+
+- **Picture id:** `memorial-day-parade-1925` (file `memorial-day-parade-1925.webp`)
+- **Creator:** Unknown
+- **Date:** [19]25 May 30.
+- **Source page:** <https://www.loc.gov/item/2016850430/>
+- **File downloaded from:** <https://tile.loc.gov/storage-services/service/pnp/npcc/27000/27096v.jpg> on 2026-11-29 (SHA-256 of the download: `0ebc59b36bce44c072a5d64ea7ce7ae9a1b86be2a7377764bde7100b05ed80ff`)
+- **Edit:** Cropped to leave out the edges of the glass negative.
+- **Rights statement (copied from the source record):** "No known restrictions on publication. For more information, see National Photo Company Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/275_npco.html"
+- **Used for questions:** 2025-126
+
 # Diagrams drawn from federal data
 
-Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Census Bureau and USGS data and from the U.S. flag code. The source data and the drawings are U.S. Government works in the public domain (17 U.S.C. §105). A diagram is shown only after the owner has reviewed it.
+Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Census Bureau and USGS data and from the U.S. flag code, and diagrams of seats and terms drawn from the question's official USCIS answer (no AI). The source data and the drawings are U.S. Government works in the public domain (17 U.S.C. §105). A diagram is shown only after the owner has reviewed it.
 
 ## The 50-star flag of the United States
 
@@ -549,6 +623,96 @@ Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Ce
 - **Data:** U.S. Census Bureau, <https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_state_20m.zip>, downloaded 2026-11-26 (SHA-256 `0fd2d6562708ff8182c00d5d25b5556d049ecf2794d97b89ed2dac4d5e9e2c8d`)
 - **Reviewed by the owner:** yes (shown in the app)
 - **Used for questions:** 2008-093
+
+## The amendments to the U.S. Constitution
+
+- **Diagram id:** `constitution-27-amendments` (file `constitution-27-amendments.webp`, drawn on 2026-11-29, SHA-256 `18ff6b3e2b75136b1543c394f5d9681aeec128a10f71057bf45663e5038a5e6e`)
+- **Credit line:** Drawn from the official USCIS answer
+- **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
+- **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 7 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
+- **Reviewed by the owner:** yes (shown in the app)
+- **Used for questions:** 2025-007
+
+## The seats of the U.S. Senate
+
+- **Diagram id:** `senate-100-seats` (file `senate-100-seats.webp`, drawn on 2026-11-29, SHA-256 `a83775febf9c3f96307d7a248ea51874da258958b6d8a0e81249989e9d4afab9`)
+- **Credit line:** Drawn from the official USCIS answer
+- **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
+- **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 21 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
+- **Reviewed by the owner:** yes (shown in the app)
+- **Used for questions:** 2025-021
+
+## The term of a U.S. senator
+
+- **Diagram id:** `senate-term-6-years` (file `senate-term-6-years.webp`, drawn on 2026-11-29, SHA-256 `89902009be1864ae80da6ec0b1e2817e36275f6d3c69b8559878b3c759d53136`)
+- **Credit line:** Drawn from the official USCIS answer
+- **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
+- **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 22 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
+- **Reviewed by the owner:** yes (shown in the app)
+- **Used for questions:** 2025-022
+
+## The voting seats of the House of Representatives
+
+- **Diagram id:** `house-435-seats` (file `house-435-seats.webp`, drawn on 2026-11-29, SHA-256 `24caa60789ea8becc54123ae8ff534cfa39911e8f35e3406fd15c1c18850e1e9`)
+- **Credit line:** Drawn from the official USCIS answer
+- **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
+- **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 24 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
+- **Reviewed by the owner:** yes (shown in the app)
+- **Used for questions:** 2025-024
+
+## The term of a member of the House of Representatives
+
+- **Diagram id:** `house-term-2-years` (file `house-term-2-years.webp`, drawn on 2026-11-29, SHA-256 `4ecb2d2ef8d42f897c80b4314a8700c0e0156714fd5e2fa67bcf3213cce85abf`)
+- **Credit line:** Drawn from the official USCIS answer
+- **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
+- **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 25 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
+- **Reviewed by the owner:** yes (shown in the app)
+- **Used for questions:** 2025-025
+
+## The senators of each state
+
+- **Diagram id:** `senators-per-state` (file `senators-per-state.webp`, drawn on 2026-11-29, SHA-256 `46b9e9e8b22ac7daaca50f8c72e15514bdabf16052d48e2a1c5de3103f2bef1f`)
+- **Credit line:** Drawn from the official USCIS answer
+- **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
+- **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 27 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
+- **Reviewed by the owner:** yes (shown in the app)
+- **Used for questions:** 2025-027
+
+## The term of the President
+
+- **Diagram id:** `president-term-4-years` (file `president-term-4-years.webp`, drawn on 2026-11-29, SHA-256 `0fb5e7af2142dbd2fb12e397ae1b8c717dab53144ac784532b021b1be8b246f1`)
+- **Credit line:** Drawn from the official USCIS answer
+- **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
+- **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 36 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
+- **Reviewed by the owner:** yes (shown in the app)
+- **Used for questions:** 2025-036
+
+## The seats of the Supreme Court
+
+- **Diagram id:** `supreme-court-9-seats` (file `supreme-court-9-seats.webp`, drawn on 2026-11-29, SHA-256 `7607125f5659225d157ffa2acdae89a08e72280b75320bdf0c8f55d444aa82d1`)
+- **Credit line:** Drawn from the official USCIS answer
+- **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
+- **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 53 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
+- **Reviewed by the owner:** yes (shown in the app)
+- **Used for questions:** 2025-053
+
+## The justices usually needed to decide a case
+
+- **Diagram id:** `supreme-court-5-justices` (file `supreme-court-5-justices.webp`, drawn on 2026-11-29, SHA-256 `b9b5255ff76a173e88cc764e352965faafad732725b21dec2fb595e3640a55ba`)
+- **Credit line:** Drawn from the official USCIS answer
+- **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
+- **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 54 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
+- **Reviewed by the owner:** yes (shown in the app)
+- **Used for questions:** 2025-054
+
+## How long Supreme Court justices serve
+
+- **Diagram id:** `justices-for-life` (file `justices-for-life.webp`, drawn on 2026-11-29, SHA-256 `f4aa20888168a1016727f7e3dea6ab26ba37d584dc9ddfad42f4773c3253ac0b`)
+- **Credit line:** Drawn from the official USCIS answer
+- **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
+- **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 55 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
+- **Reviewed by the owner:** yes (shown in the app)
+- **Used for questions:** 2025-055
 
 # AI-generated illustrations
 

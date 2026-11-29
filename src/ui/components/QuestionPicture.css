@@ -153,3 +153,62 @@ html.ll-picture-open body {
   border-radius: 20px;
   background: var(--surface-2);
 }
+.question-cover--portrait {
+  object-position: top;
+}
+/* The Study Detail picture: the whole picture on a dark band (#1b1f2a), the credit under it in white
+   (15.9:1 on the band). */
+.question-hero {
+  position: relative;
+  margin-inline: calc(-1 * var(--gutter));
+  background: #1b1f2a;
+}
+.question-hero__zoom {
+  display: block;
+  width: 100%;
+  height: 21.112rem; /* 380px */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.question-hero__zoom:focus-visible {
+  outline: var(--focus-width) solid var(--on-accent);
+  outline-offset: calc(-2 * var(--focus-width));
+}
+.question-hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.question-hero__credit {
+  margin: 0;
+  /* Under the picture, on the dark band; the question card overlaps the band's last 28px. */
+  padding: var(--space-2) var(--space-4) calc(28px + var(--space-3));
+  color: var(--on-accent);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  text-align: right;
+}
+.question-hero:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* The visible label of an AI illustration on a cover (Study library card): a solid navy chip
+   (white on navy 15.6:1, AAA), at the bottom of the picture, wrapping on narrow cards. */
+.illustration-chip {
+  position: absolute;
+  bottom: var(--space-2);
+  left: var(--space-2);
+  max-width: calc(100% - 2 * var(--space-2));
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 16px; /* the minimum: the chip should cover as little of the picture as it can */
+  font-weight: 700;
+  line-height: 1.25;
+}

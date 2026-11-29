@@ -25,9 +25,11 @@ interface ReportScreenProps {
   session: InterviewSession;
   /** The picture of the question with this English text, for its thumbnail in the review list. */
   pictureForText?: (questionText: string) => PictureEntry | null;
+  /** Opens the question with this English text in Study, when it is one. */
+  openQuestion?: (questionText: string) => (() => void) | undefined;
 }
 
-export function ReportScreen({ session, pictureForText = () => null }: ReportScreenProps) {
+export function ReportScreen({ session, pictureForText = () => null, openQuestion }: ReportScreenProps) {
   const t = useT();
   const language = useLanguage();
   const report = session.finalReport;
@@ -108,10 +110,22 @@ export function ReportScreen({ session, pictureForText = () => null }: ReportScr
               const own = reviewItemKey(item);
               // A question (English text): its thumbnail when it has a picture.
               const picture = own === null ? pictureForText(item) : null;
-              return (
-                <li key={index} className="report__review-item" {...(own === null ? { lang: "en" } : {})}>
+              const onOpen = own === null ? openQuestion?.(item) : undefined;
+              const body = (
+                <>
                   {picture !== null ? <QuestionThumb picture={picture} /> : <ReviewIcon className="report__review-icon" />}
                   <span className="report__review-text">{own === null ? item : t(own)}</span>
+                </>
+              );
+              return (
+                <li key={index} className="report__review-item" {...(own === null ? { lang: "en" } : {})}>
+                  {onOpen === undefined ? (
+                    body
+                  ) : (
+                    <button type="button" className="review-row__button" onClick={onOpen}>
+                      {body}
+                    </button>
+                  )}
                 </li>
               );
             })}

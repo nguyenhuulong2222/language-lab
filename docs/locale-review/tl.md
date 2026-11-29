@@ -60,6 +60,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `report.line.civics.stoppedIncorrect` | The practice test stopped after {incorrect} incorrect answers, before the practice passing score of {score} was reached. | Huminto ang practice test pagkatapos ng {incorrect} maling sagot, bago maabot ang practice passing score na {score}. |
 | `report.line.civics.notReached` | The practice passing score is {score} correct answers, and it was not reached. | Ang practice passing score ay {score} tamang sagot, at hindi ito naabot. |
 | `home.exceptions.timing` | USCIS counts the age and the years as a permanent resident on the day the N-400 is filed. | Binibilang ng USCIS ang edad at mga taon bilang permanenteng residente sa araw na isinumite ang N-400. |
+| `study.lib.lead` | Official USCIS answers, with pictures | Opisyal na mga sagot ng USCIS, may mga larawan |
 
 ## 3. All other lines
 
@@ -282,12 +283,10 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | Pumili ng wika |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | May mga karagdagang wika na sinusuri. Lalabas ang mga ito rito pagkatapos itong suriin ng isang tao. |
 | `home.study.title` | Study | Mag-aral |
-| `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | Tingnan ang mga tanong sa civics nang isa-isa. Ipinapakita ng bawat isa ang mga opisyal na sagot. Walang iniiskor o sine-save. |
 | `study.version.legend` | Which civics test do you want to study? | Aling civics test ang gusto ninyong pag-aralan? |
 | `study.version.2008` | 2008 civics test | Civics test ng 2008 |
 | `study.version.2025` | 2025 civics test | Civics test ng 2025 |
 | `study.prev` | Previous question | Nakaraang tanong |
-| `study.change` | Choose another test | Pumili ng ibang test |
 | `footer.credits` | Picture credits | Mga kredito ng larawan |
 | `credits.title` | Picture credits | Mga kredito ng larawan |
 | `credits.back` | Back to the practice | Bumalik sa pagsasanay |
@@ -318,7 +317,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `compare.note.shortAdded` | You added the short word “{said}”. This still counts. | Nagdagdag kayo ng maikling salitang “{said}”. Bilang pa rin ito. |
 | `compare.honest.heard` | This result uses the words your phone or computer heard. If it heard you wrong, try again or type your answer. | Ginagamit ng resultang ito ang mga salitang narinig ng iyong phone o computer. Kung mali ang pagkarinig, subukan ulit o i-type ang iyong sagot. |
 | `compare.honest.typed` | This result is based on the words you typed. | Batay ang resultang ito sa mga salitang in-type ninyo. |
-| `study.special.label` | Only the questions for 65/20 (marked with a star) | Mga tanong lang para sa 65/20 (may tandang bituin) |
 | `report.line.civics.none` | No civics questions were scored. | Walang tanong sa sibika na naiskor. |
 | `report.line.civics.correct` | Civics questions answered correctly: {correct} of {scored}. | Mga tanong sa sibika na tama ang sagot: {correct} sa {scored}. |
 | `report.line.civics.unscored` | No score for these, because the answer changes over time or we cannot check it: {names}. They do not count as right or wrong. | Walang iskor ang mga ito, dahil nagbabago ang sagot sa paglipas ng panahon o hindi namin ito masuri: {names}. Hindi sila binibilang na tama o mali. |
@@ -410,10 +408,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.mode.test` | Test myself | Subukan ang sarili ko |
 | `study.check` | Check | Suriin |
 | `study.tryAgain` | Try again | Subukan ulit |
-| `study.list.open` | Question list | Listahan ng mga tanong |
 | `study.list.search` | Find a question | Maghanap ng tanong |
 | `study.list.none` | No question matches | Walang tanong na tumutugma |
-| `study.list.close` | Close | Isara |
 | `study.go.label` | Go to question number | Pumunta sa tanong bilang |
 | `study.go.submit` | Go | Pumunta |
 | `study.go.invalid` | Type a number from 1 to {total}. | Mag-type ng numero mula 1 hanggang {total}. |
@@ -423,6 +419,14 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.goTo` | Go to # | Pumunta sa # |
 | `home.tile.coach` | AI coach | Coach na AI |
 | `home.tile.star` | 65/20 questions | Mga tanong para sa 65/20 |
+| `study.lib.title` | {count} questions | {count} na tanong |
+| `study.lib.version` | Civics test {year} | Pagsusulit sa sibika {year} |
+| `study.lib.start` | Study from question 1 | Mag-aral mula sa tanong 1 |
+| `study.lib.filter.all` | All {count} | Lahat ({count}) |
+| `study.lib.filter.pictures` | With pictures | May larawan |
+| `study.lib.more` | Show more questions | Ipakita ang higit pang tanong |
+| `study.lib.back` | {count} questions | {count} na tanong |
+| `study.lib.cardName` | Question {n}: {text} | Tanong {n}: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

@@ -28,11 +28,14 @@ export function PartReportScreen({
   report,
   onHome,
   pictureForText = () => null,
+  openQuestion,
 }: {
   report: PartReport;
   onHome: () => void;
   /** The picture of the question with this English text, for its thumbnail in the review list. */
   pictureForText?: (questionText: string) => PictureEntry | null;
+  /** Opens the question with this English text in Study, when it is one. */
+  openQuestion?: (questionText: string) => (() => void) | undefined;
 }) {
   const t = useT();
   const language = useLanguage();
@@ -40,7 +43,7 @@ export function PartReportScreen({
     <div className="screen">
       <TakeHeader stage="report" title={t(TITLE[report.part])} lead={<LegalText messageKey="partReport.scope" />} />
       <div className="screen__body">
-        <PartBody report={report} pictureForText={pictureForText} />
+        <PartBody report={report} pictureForText={pictureForText} {...(openQuestion === undefined ? {} : { openQuestion })} />
         <Disclaimer variant="prominent" id="part-report-disclaimer" messageKey="disclaimer.report" />
         <p className="progress-line">{t("report.generated", { datetime: formatDateTime(report.generatedAt, language) })}</p>
         <div className="action-bar">
@@ -64,7 +67,15 @@ function ResultHeadline({ passed }: { passed: boolean }) {
     </h2>
   );
 }
-function PartBody({ report, pictureForText }: { report: PartReport; pictureForText: (questionText: string) => PictureEntry | null }) {
+function PartBody({
+  report,
+  pictureForText,
+  openQuestion,
+}: {
+  report: PartReport;
+  pictureForText: (questionText: string) => PictureEntry | null;
+  openQuestion?: (questionText: string) => (() => void) | undefined;
+}) {
   const t = useT();
 
   if (report.part === "n400_interview") {
@@ -111,7 +122,7 @@ function PartBody({ report, pictureForText }: { report: PartReport; pictureForTe
             <h2 className="panel__title">{t("partReport.review")}</h2>
             <ul className="review-rows" lang="en">
               {report.reviewItems.map((item, i) => (
-                <ReviewRow key={i} text={item} picture={pictureForText(item)} />
+                <ReviewRow key={i} text={item} picture={pictureForText(item)} onOpen={openQuestion?.(item)} />
               ))}
             </ul>
           </section>

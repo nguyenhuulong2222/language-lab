@@ -2,7 +2,8 @@
  * src/engine/diagrams.ts
  *
  * Diagrams (kind "diagram"): maps and the 50-star flag drawn by tools/images/draw-diagrams.mjs from
- * U.S. Census Bureau and USGS data and the U.S. flag code. Pure: no React, no fetch.
+ * U.S. Census Bureau and USGS data and the U.S. flag code, and the NUMBER diagrams (seats, terms)
+ * drawn from the question's official USCIS answer. Pure: no React, no fetch.
  *
  *   data/images/diagrams-manifest.json   every diagram, its questions and its federal sources
  *
@@ -15,8 +16,8 @@ import DIAGRAMS_JSON from "../../data/images/diagrams-manifest.json" with { type
 import CLASSES_JSON from "../../data/images/question-classes.json" with { type: "json" };
 import type { PictureEntry } from "./question-images.ts";
 export const DIAGRAM_LEGAL_BASIS = "U.S. Government work, public domain (17 U.S.C. §105)";
-/** Hosts a diagram's source data may come from: the Census Bureau, USGS (and its National Map download host), the flag law. */
-export const DIAGRAM_SOURCE_HOSTS: readonly string[] = ["census.gov", "usgs.gov", "prd-tnm.s3.amazonaws.com", "govinfo.gov", "archives.gov"];
+/** Hosts a diagram's source data may come from: the Census Bureau, USGS (and its National Map download host), the flag law, the USCIS answers. */
+export const DIAGRAM_SOURCE_HOSTS: readonly string[] = ["census.gov", "usgs.gov", "prd-tnm.s3.amazonaws.com", "govinfo.gov", "archives.gov", "uscis.gov"];
 export interface DiagramSource {
   id: string;
   publisher: string;

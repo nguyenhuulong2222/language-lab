@@ -10,23 +10,23 @@ Every question of both answer keys, with one picture class and the reason. The c
 | EVENT | a war, a movement or a purchase | federal public-domain photo or print; for wars and attacks, a memorial instead |
 | SYMBOL | the flag, the anthem, national holidays | federal public-domain photo or print; the 50-star flag drawn from the flag code |
 | CONCEPT | an abstract idea | AI illustration, shown only after the owner reviews it |
+| NUMBER | the answer is a number or a length of time (seats, terms) | a diagram drawn by code from the official answer only; never an AI illustration |
 | DYNAMIC | the answer changes (current officeholders, the user's own state) | none |
 | NONE | a picture would not help, or would risk a stereotype | none |
 
-AI illustrations are only ever prepared for CONCEPT questions. PERSON, PLACE, DOCUMENT, EVENT, SYMBOL and
+AI illustrations are only ever prepared for CONCEPT questions. PERSON, PLACE, DOCUMENT, EVENT, SYMBOL, NUMBER and
 DYNAMIC questions never get one: an AI picture of a real person, place, event or document
 would be a made-up likeness or a made-up record.
 
 ## Counts
-
-A picture can help on **167 of the 228 questions** (all classes except DYNAMIC and NONE). The other 61 are left without one on purpose.
-
-- **Federal pictures** (LOC, National Archives, Smithsonian, NPS): 105 questions.
+A picture can help on **186 of the 228 questions** (all classes except DYNAMIC and NONE). The other 42 are left without one on purpose.
+- **Federal pictures** (LOC, National Archives, Smithsonian, NPS): 114 questions (9 of them added on 2026-11-28, see the changes below; those 9 pairings checked by the owner on 2026-11-29).
 - **Diagrams drawn from federal data** (Census Bureau, USGS, the flag code): 10 questions, reviewed by the owner.
+- **Diagrams of seats and terms** (NUMBER, drawn from the official answer): 10 questions, reviewed by the owner on 2026-11-29 (`docs/image-review-diagrams-2.md`). Never picked for the Home random-question tile, because the diagram states the answer.
 - **AI illustrations** (CONCEPT only): 51 questions, all reviewed by the owner (4 of them from 3 redone illustrations).
-- **Total with a picture prepared:** 166 of 167. Shown in the app: 166 of 167, all reviewed by the owner.
+- **Total with a picture prepared:** 185 of 186. Shown in the app: 185 of 186.
 - **Still missing:** 1 (2025-116); see `docs/image-todo.md`.
-
+- **Changes of class after the plan (2026-11-28):** 19 questions of the 2025 key moved from NONE, each with its reason in the table below and in `data/images/question-classes.json` (`_changes`): 10 to NUMBER (diagrams), 8 to EVENT and 1 to SYMBOL (federal photos). 2025-045 stays NONE: no fitting federal photo was found. 2025-074, 2025-075, 2025-116 and 2025-117 stay without a picture on purpose (see `docs/decisions-log.md`).
 Each question counts once per answer key. Before this work (step P0) 49 questions had a picture.
 
 | Class | Questions | Federal | Diagram | AI (reviewed) | AI (waiting) | No picture |
@@ -167,7 +167,7 @@ the model page (<https://developers.openai.com/api/docs/models/gpt-image-2.6-fla
 | 2025-004 | The U.S. Constitution starts with the words “We the People.” What does “We the People” mean? | DOCUMENT | the U.S. Constitution itself (its first page shows the words of the question) | federal (`constitution-page-one`) |
 | 2025-005 | How are changes made to the U.S. Constitution? | CONCEPT | an amendment is a change to a document: an idea, not a thing | AI (`amendment-change`) |
 | 2025-006 | What does the Bill of Rights protect? | DOCUMENT | the Bill of Rights document | federal (`bill-of-rights`) |
-| 2025-007 | How many amendments does the U.S. Constitution have? | NONE | the answer is a number of seats, years or votes; a picture would not help | no |
+| 2025-007 | How many amendments does the U.S. Constitution have? | NUMBER | changed from NONE on 2026-11-28: the 27 amendments can be shown as 27 pages to count; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture | diagram (`constitution-27-amendments`) |
 | 2025-008 | Why is the Declaration of Independence important? | DOCUMENT | the Declaration of Independence | federal (`declaration-of-independence-engraving`) |
 | 2025-009 | What founding document said the American colonies were free from Britain? | DOCUMENT | the Declaration of Independence | federal (`declaration-of-independence-engraving`) |
 | 2025-010 | Name two important ideas from the Declaration of Independence and the U.S. Constitution. | CONCEPT | ideas from the founding documents (equality, liberty): ideas | AI (`founding-ideas`) |
@@ -181,13 +181,13 @@ the model page (<https://developers.openai.com/api/docs/models/gpt-image-2.6-fla
 | 2025-018 | What part of the federal government writes laws? | PLACE | Congress: the U.S. Capitol | federal (`us-capitol-1875`) |
 | 2025-019 | What are the two parts of the U.S. Congress? | PLACE | Congress: the U.S. Capitol | federal (`us-capitol-1875`) |
 | 2025-020 | Name one power of the U.S. Congress. | PLACE | Congress: the U.S. Capitol | federal (`us-capitol-1875`) |
-| 2025-021 | How many U.S. senators are there? | NONE | the answer is a number of seats, years or votes; a picture would not help | no |
-| 2025-022 | How long is a term for a U.S. senator? | NONE | the answer is a number of seats, years or votes; a picture would not help | no |
+| 2025-021 | How many U.S. senators are there? | NUMBER | changed from NONE on 2026-11-28: the 100 seats can be shown as two seats for each state, to count; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture | diagram (`senate-100-seats`) |
+| 2025-022 | How long is a term for a U.S. senator? | NUMBER | changed from NONE on 2026-11-28: a 6-year term can be shown as six equal blocks, one for each year; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture | diagram (`senate-term-6-years`) |
 | 2025-023 | Who is one of your state’s U.S. senators now? | DYNAMIC | the answer changes (current officeholders or a state's own answer); no picture | no |
-| 2025-024 | How many voting members are in the House of Representatives? | NONE | the answer is a number of seats, years or votes; a picture would not help | no |
-| 2025-025 | How long is a term for a member of the House of Representatives? | NONE | the answer is a number of seats, years or votes; a picture would not help | no |
+| 2025-024 | How many voting members are in the House of Representatives? | NUMBER | changed from NONE on 2026-11-28: the 435 voting seats can be shown as a half circle of 435 seats; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture | diagram (`house-435-seats`) |
+| 2025-025 | How long is a term for a member of the House of Representatives? | NUMBER | changed from NONE on 2026-11-28: a 2-year term can be shown as two equal blocks, one for each year; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture | diagram (`house-term-2-years`) |
 | 2025-026 | Why do U.S. representatives serve shorter terms than U.S. senators? | CONCEPT | why a rule exists (terms, two senators, term limits, life tenure): an idea | AI (`shorter-terms`) |
-| 2025-027 | How many senators does each state have? | NONE | the answer is a number of seats, years or votes; a picture would not help | no |
+| 2025-027 | How many senators does each state have? | NUMBER | changed from NONE on 2026-11-28: two seats for each state can be shown with one state's pair in red; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture | diagram (`senators-per-state`) |
 | 2025-028 | Why does each state have two senators? | CONCEPT | why a rule exists (terms, two senators, term limits, life tenure): an idea | AI (`two-senators-each`) |
 | 2025-029 | Name your U.S. representative. | DYNAMIC | the answer changes (current officeholders or a state's own answer); no picture | no |
 | 2025-030 | What is the name of the Speaker of the House of Representatives now? | DYNAMIC | the answer changes (current officeholders or a state's own answer); no picture | no |
@@ -196,26 +196,26 @@ the model page (<https://developers.openai.com/api/docs/models/gpt-image-2.6-fla
 | 2025-033 | Who does a member of the House of Representatives represent? | CONCEPT | who a member of Congress represents: an idea (the people of a state or district) | AI (`house-member-district`) |
 | 2025-034 | Who elects members of the House of Representatives? | CONCEPT | citizens elect their representatives: an idea | AI (`citizens-elect`) |
 | 2025-035 | Some states have more representatives than other states. Why? | CONCEPT | representation by population: an idea | AI (`seats-by-population`) |
-| 2025-036 | The President of the United States is elected for how many years? | NONE | the answer is a number of seats, years or votes; a picture would not help | no |
+| 2025-036 | The President of the United States is elected for how many years? | NUMBER | changed from NONE on 2026-11-28: a 4-year term can be shown as four equal blocks, one for each year; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture | diagram (`president-term-4-years`) |
 | 2025-037 | The President of the United States can serve only two terms. Why? | CONCEPT | why a rule exists (terms, two senators, term limits, life tenure): an idea | AI, waiting (`two-term-limit`) |
 | 2025-038 | What is the name of the President of the United States now? | DYNAMIC | the answer changes (current officeholders or a state's own answer); no picture | no |
 | 2025-039 | What is the name of the Vice President of the United States now? | DYNAMIC | the answer changes (current officeholders or a state's own answer); no picture | no |
-| 2025-040 | If the president can no longer serve, who becomes president? | NONE | who becomes President: a rule of succession; a picture of an officeholder would be a current person | no |
-| 2025-041 | Name one power of the president. | NONE | the answer is the President's role; a picture would show a person or be decoration | no |
-| 2025-042 | Who is Commander in Chief of the U.S. military? | NONE | the answer is the President's role; a picture would show a person or be decoration | no |
-| 2025-043 | Who signs bills to become laws? | NONE | the answer is the President's role; a picture would show a person or be decoration | no |
-| 2025-044 | Who vetoes bills? | NONE | the answer is the President's role; a picture would show a person or be decoration | no |
+| 2025-040 | If the president can no longer serve, who becomes president? | EVENT | changed from NONE on 2026-11-28: a historical moment that shows the rule: the house where Vice President Theodore Roosevelt became President in 1901 | federal (`roosevelt-oath-house-1901`) |
+| 2025-041 | Name one power of the president. | EVENT | changed from NONE on 2026-11-28: a historical bill signing (President Franklin D. Roosevelt, 1934) shows one power of the President | federal (`fdr-signs-navy-bill-1934`) |
+| 2025-042 | Who is Commander in Chief of the U.S. military? | EVENT | changed from NONE on 2026-11-28: a historical visit of a President to the army (Lincoln at Antietam, 1862) | federal (`lincoln-antietam-1862`) |
+| 2025-043 | Who signs bills to become laws? | EVENT | changed from NONE on 2026-11-28: a historical bill signing (President Franklin D. Roosevelt, 1934) | federal (`fdr-signs-navy-bill-1934`) |
+| 2025-044 | Who vetoes bills? | EVENT | changed from NONE on 2026-11-28: a historical veto read to Congress by the President (1935) | federal (`fdr-veto-bonus-bill-1935`) |
 | 2025-045 | Who appoints federal judges? | NONE | the answer is the President's role; a picture would show a person or be decoration | no |
-| 2025-046 | The executive branch has many parts. Name one. | NONE | a list of offices; a picture would not help | no |
+| 2025-046 | The executive branch has many parts. Name one. | EVENT | changed from NONE on 2026-11-28: a historical photo of a President and his Cabinet (1923) | federal (`coolidge-cabinet-1923`) |
 | 2025-047 | What does the President’s Cabinet do? | CONCEPT | the Cabinet advises the President: an idea | AI (`cabinet-advises`) |
-| 2025-048 | What are two Cabinet-level positions? | NONE | a list of offices; a picture would not help | no |
+| 2025-048 | What are two Cabinet-level positions? | EVENT | changed from NONE on 2026-11-28: a historical photo of a President and his Cabinet (1923) | federal (`coolidge-cabinet-1923`) |
 | 2025-049 | Why is the Electoral College important? | CONCEPT | the Electoral College: an idea | AI (`electoral-college`) |
 | 2025-050 | What is one part of the judicial branch? | PLACE | the Supreme Court building | federal (`supreme-court-1931`) |
 | 2025-051 | What does the judicial branch do? | CONCEPT | what courts do: an idea | AI, waiting (`judicial-branch`) |
 | 2025-052 | What is the highest court in the United States? | PLACE | the Supreme Court building | federal (`supreme-court-1931`) |
-| 2025-053 | How many seats are on the Supreme Court? | NONE | the answer is a number of seats, years or votes; a picture would not help | no |
-| 2025-054 | How many Supreme Court justices are usually needed to decide a case? | NONE | the answer is a number of seats, years or votes; a picture would not help | no |
-| 2025-055 | How long do Supreme Court justices serve? | NONE | the answer is a number of seats, years or votes; a picture would not help | no |
+| 2025-053 | How many seats are on the Supreme Court? | NUMBER | changed from NONE on 2026-11-28: the 9 seats can be shown as nine chairs behind one bench; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture | diagram (`supreme-court-9-seats`) |
+| 2025-054 | How many Supreme Court justices are usually needed to decide a case? | NUMBER | changed from NONE on 2026-11-28: 5 justices can be shown as five red chairs among the Court's chairs; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture | diagram (`supreme-court-5-justices`) |
+| 2025-055 | How long do Supreme Court justices serve? | NUMBER | changed from NONE on 2026-11-28: "for life" can be shown as a line from the appointment that has no end; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture | diagram (`justices-for-life`) |
 | 2025-056 | Supreme Court justices serve for life. Why? | CONCEPT | why a rule exists (terms, two senators, term limits, life tenure): an idea | AI (`judges-serve-for-life`) |
 | 2025-057 | Who is the Chief Justice of the United States now? | DYNAMIC | the answer changes (current officeholders or a state's own answer); no picture | no |
 | 2025-058 | Name one power that is only for the federal government. | CONCEPT | federal and state powers: an idea | AI (`federal-powers`) |
@@ -232,7 +232,7 @@ the model page (<https://developers.openai.com/api/docs/models/gpt-image-2.6-fla
 | 2025-069 | What are two examples of civic participation in the United States? | CONCEPT | taking part in democracy and serving the country: ideas | AI (`civic-participation`) |
 | 2025-070 | What is one way Americans can serve their country? | CONCEPT | taking part in democracy and serving the country: ideas | AI (`serving-the-country`) |
 | 2025-071 | Why is it important to pay federal taxes? | CONCEPT | why people pay taxes: an idea | AI, waiting (`paying-taxes`) |
-| 2025-072 | It is important for all men age 18 through 25 to register for the Selective Service. Name one reason why. | NONE | registering for the Selective Service: a rule; a picture would not help | no |
+| 2025-072 | It is important for all men age 18 through 25 to register for the Selective Service. Name one reason why. | EVENT | changed from NONE on 2026-11-28: a historical draft registration day (1917) | federal (`draft-registration-1917`) |
 | 2025-073 | The colonists came to America for many reasons. Name one. | EVENT | the colonists' arrival in America | federal (`landing-of-the-pilgrims-rothermel`) |
 | 2025-074 | Who lived in America before the Europeans arrived? | NONE | American Indians: a picture of one people or tribe risks a stereotype; the words are enough | no |
 | 2025-075 | What group of people was taken and sold as slaves? | NONE | the enslaved people taken to America: not shown as a picture out of respect; the words are enough | no |
@@ -286,6 +286,6 @@ the model page (<https://developers.openai.com/api/docs/models/gpt-image-2.6-fla
 | 2025-123 | What is the name of the national anthem? | SYMBOL | the national anthem | federal (`star-spangled-banner-music`) |
 | 2025-124 | The Nation’s first motto was “E Pluribus Unum.” What does that mean? | CONCEPT | the meaning of the motto "E Pluribus Unum" (out of many, one): an idea | AI (`out-of-many-one`) |
 | 2025-125 | What is Independence Day? | SYMBOL | Independence Day, a national holiday | federal (`fourth-of-july-fireworks`) |
-| 2025-126 | Name three national U.S. holidays. | NONE | a list of holidays; one picture would show only one | no |
+| 2025-126 | Name three national U.S. holidays. | SYMBOL | changed from NONE on 2026-11-28: a historical national holiday parade (Memorial Day, 1925); national holidays are SYMBOL in the plan | federal (`memorial-day-parade-1925`) |
 | 2025-127 | What is Memorial Day? | SYMBOL | Memorial Day, a national holiday | federal (`decoration-day-1917`) |
 | 2025-128 | What is Veterans Day? | SYMBOL | Veterans Day, a national holiday | federal (`armistice-day-1922`) |

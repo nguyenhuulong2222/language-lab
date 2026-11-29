@@ -60,6 +60,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `report.line.civics.stoppedIncorrect` | The practice test stopped after {incorrect} incorrect answers, before the practice passing score of {score} was reached. | 答錯 {incorrect} 題後，練習測驗在達到練習及格分數 {score} 之前停止了。 |
 | `report.line.civics.notReached` | The practice passing score is {score} correct answers, and it was not reached. | 練習及格分數是答對 {score} 題，這次沒有達到。 |
 | `home.exceptions.timing` | USCIS counts the age and the years as a permanent resident on the day the N-400 is filed. | USCIS 以遞交 N-400 當天計算年齡和永久居民年數。 |
+| `study.lib.lead` | Official USCIS answers, with pictures | USCIS 官方答案，附圖片 |
 
 ## 3. All other lines
 
@@ -282,12 +283,10 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | 選擇語言 |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | 还有更多语言正在审核中。有人检查后，它们会出现在这里。 |
 | `home.study.title` | Study | 學習 |
-| `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | 一次看一道公民常識題目。每題都會顯示官方答案。不計分，也不儲存任何內容。 |
 | `study.version.legend` | Which civics test do you want to study? | 您想學習哪一種公民常識測驗？ |
 | `study.version.2008` | 2008 civics test | 2008 年公民常識測驗 |
 | `study.version.2025` | 2025 civics test | 2025 年公民常識測驗 |
 | `study.prev` | Previous question | 上一題 |
-| `study.change` | Choose another test | 選擇其他測驗 |
 | `footer.credits` | Picture credits | 圖片來源 |
 | `credits.title` | Picture credits | 圖片來源 |
 | `credits.back` | Back to the practice | 回到練習 |
@@ -318,7 +317,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `compare.note.shortAdded` | You added the short word “{said}”. This still counts. | 您多加了短字「{said}」。這樣仍然算數。 |
 | `compare.honest.heard` | This result uses the words your phone or computer heard. If it heard you wrong, try again or type your answer. | 這個結果用的是您的手機或電腦聽到的字。如果聽錯了，請再試一次或輸入您的回答。 |
 | `compare.honest.typed` | This result is based on the words you typed. | 這個結果是根據您輸入的字詞。 |
-| `study.special.label` | Only the questions for 65/20 (marked with a star) | 只看 65/20 的問題（標有星號） |
 | `report.line.civics.none` | No civics questions were scored. | 沒有任何公民常識問題被計分。 |
 | `report.line.civics.correct` | Civics questions answered correctly: {correct} of {scored}. | 公民常識問題答對：{scored} 題中答對 {correct} 題。 |
 | `report.line.civics.unscored` | No score for these, because the answer changes over time or we cannot check it: {names}. They do not count as right or wrong. | 這些不評分，因為答案會隨時間改變，或我們無法核對：{names}。不算對也不算錯。 |
@@ -410,10 +408,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.mode.test` | Test myself | 自我測驗 |
 | `study.check` | Check | 檢查 |
 | `study.tryAgain` | Try again | 再試一次 |
-| `study.list.open` | Question list | 問題清單 |
 | `study.list.search` | Find a question | 尋找問題 |
 | `study.list.none` | No question matches | 沒有符合的問題 |
-| `study.list.close` | Close | 關閉 |
 | `study.go.label` | Go to question number | 前往第幾題 |
 | `study.go.submit` | Go | 前往 |
 | `study.go.invalid` | Type a number from 1 to {total}. | 請輸入 1 到 {total} 之間的數字。 |
@@ -423,3 +419,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.goTo` | Go to # | 前往第幾題 |
 | `home.tile.coach` | AI coach | AI 教練 |
 | `home.tile.star` | 65/20 questions | 65/20 的問題 |
+| `study.lib.title` | {count} questions | {count} 個問題 |
+| `study.lib.version` | Civics test {year} | {year} 年公民考試 |
+| `study.lib.start` | Study from question 1 | 從第 1 題開始學習 |
+| `study.lib.filter.all` | All {count} | 全部 {count} |
+| `study.lib.filter.pictures` | With pictures | 有圖片 |
+| `study.lib.more` | Show more questions | 顯示更多問題 |
+| `study.lib.back` | {count} questions | {count} 題 |
+| `study.lib.cardName` | Question {n}: {text} | 第 {n} 題：{text} |

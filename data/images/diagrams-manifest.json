@@ -240,6 +240,236 @@
    "height": 760,
    "bytes": 26656,
    "reviewed": true
+  },
+  {
+   "id": "constitution-27-amendments",
+   "kind": "diagram",
+   "file": "constitution-27-amendments.webp",
+   "questions": [
+    "2025-007"
+   ],
+   "title": "The amendments to the U.S. Constitution",
+   "alt": "Rows of small red pages, one for each amendment, with the words 27 amendments.",
+   "caption": "27 amendments",
+   "creditLine": "Drawn from the official USCIS answer",
+   "legalBasis": "U.S. Government work, public domain (17 U.S.C. §105)",
+   "sources": [],
+   "drawnFrom": [
+    "USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 7 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)"
+   ],
+   "drawnOn": "2026-11-29",
+   "sha256": "18ff6b3e2b75136b1543c394f5d9681aeec128a10f71057bf45663e5038a5e6e",
+   "width": 1200,
+   "height": 598,
+   "bytes": 19182,
+   "reviewed": true
+  },
+  {
+   "id": "senate-100-seats",
+   "kind": "diagram",
+   "file": "senate-100-seats.webp",
+   "questions": [
+    "2025-021"
+   ],
+   "title": "The seats of the U.S. Senate",
+   "alt": "A grid of boxes, one for each state, each holding two red seats, with the words 100 senators.",
+   "caption": "100 senators",
+   "creditLine": "Drawn from the official USCIS answer",
+   "legalBasis": "U.S. Government work, public domain (17 U.S.C. §105)",
+   "sources": [],
+   "drawnFrom": [
+    "USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 21 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)"
+   ],
+   "drawnOn": "2026-11-29",
+   "sha256": "a83775febf9c3f96307d7a248ea51874da258958b6d8a0e81249989e9d4afab9",
+   "width": 1200,
+   "height": 568,
+   "bytes": 40058,
+   "reviewed": true
+  },
+  {
+   "id": "senate-term-6-years",
+   "kind": "diagram",
+   "file": "senate-term-6-years.webp",
+   "questions": [
+    "2025-022"
+   ],
+   "title": "The term of a U.S. senator",
+   "alt": "A red bar made of six equal blocks, one for each year, under a bracket with the words 6 years, and the words One Senate term.",
+   "caption": "A Senate term: 6 years",
+   "creditLine": "Drawn from the official USCIS answer",
+   "legalBasis": "U.S. Government work, public domain (17 U.S.C. §105)",
+   "sources": [],
+   "drawnFrom": [
+    "USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 22 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)"
+   ],
+   "drawnOn": "2026-11-29",
+   "sha256": "89902009be1864ae80da6ec0b1e2817e36275f6d3c69b8559878b3c759d53136",
+   "width": 1200,
+   "height": 520,
+   "bytes": 8558,
+   "reviewed": true
+  },
+  {
+   "id": "house-435-seats",
+   "kind": "diagram",
+   "file": "house-435-seats.webp",
+   "questions": [
+    "2025-024"
+   ],
+   "title": "The voting seats of the House of Representatives",
+   "alt": "A half circle of many small red dots, like the seats of a large hall, with the words 435 voting members.",
+   "caption": "435 voting members",
+   "creditLine": "Drawn from the official USCIS answer",
+   "legalBasis": "U.S. Government work, public domain (17 U.S.C. §105)",
+   "sources": [],
+   "drawnFrom": [
+    "USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 24 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)"
+   ],
+   "drawnOn": "2026-11-29",
+   "sha256": "24caa60789ea8becc54123ae8ff534cfa39911e8f35e3406fd15c1c18850e1e9",
+   "width": 1200,
+   "height": 760,
+   "bytes": 91360,
+   "reviewed": true
+  },
+  {
+   "id": "house-term-2-years",
+   "kind": "diagram",
+   "file": "house-term-2-years.webp",
+   "questions": [
+    "2025-025"
+   ],
+   "title": "The term of a member of the House of Representatives",
+   "alt": "A short red bar made of two equal blocks, one for each year, under a bracket with the words 2 years, and the words One House term.",
+   "caption": "A House term: 2 years",
+   "creditLine": "Drawn from the official USCIS answer",
+   "legalBasis": "U.S. Government work, public domain (17 U.S.C. §105)",
+   "sources": [],
+   "drawnFrom": [
+    "USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 25 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)"
+   ],
+   "drawnOn": "2026-11-29",
+   "sha256": "4ecb2d2ef8d42f897c80b4314a8700c0e0156714fd5e2fa67bcf3213cce85abf",
+   "width": 1200,
+   "height": 520,
+   "bytes": 7126,
+   "reviewed": true
+  },
+  {
+   "id": "senators-per-state",
+   "kind": "diagram",
+   "file": "senators-per-state.webp",
+   "questions": [
+    "2025-027"
+   ],
+   "title": "The senators of each state",
+   "alt": "A grid of grey boxes, one for each state, each holding two seats. One box is red, with its two seats in white, and the words 2 senators for each state.",
+   "caption": "2 senators for each state",
+   "creditLine": "Drawn from the official USCIS answer",
+   "legalBasis": "U.S. Government work, public domain (17 U.S.C. §105)",
+   "sources": [],
+   "drawnFrom": [
+    "USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 27 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)"
+   ],
+   "drawnOn": "2026-11-29",
+   "sha256": "46b9e9e8b22ac7daaca50f8c72e15514bdabf16052d48e2a1c5de3103f2bef1f",
+   "width": 1200,
+   "height": 568,
+   "bytes": 29502,
+   "reviewed": true
+  },
+  {
+   "id": "president-term-4-years",
+   "kind": "diagram",
+   "file": "president-term-4-years.webp",
+   "questions": [
+    "2025-036"
+   ],
+   "title": "The term of the President",
+   "alt": "A red bar made of four equal blocks, one for each year, under a bracket with the words 4 years, and the words One presidential term.",
+   "caption": "A presidential term: 4 years",
+   "creditLine": "Drawn from the official USCIS answer",
+   "legalBasis": "U.S. Government work, public domain (17 U.S.C. §105)",
+   "sources": [],
+   "drawnFrom": [
+    "USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 36 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)"
+   ],
+   "drawnOn": "2026-11-29",
+   "sha256": "0fb5e7af2142dbd2fb12e397ae1b8c717dab53144ac784532b021b1be8b246f1",
+   "width": 1200,
+   "height": 520,
+   "bytes": 8814,
+   "reviewed": true
+  },
+  {
+   "id": "supreme-court-9-seats",
+   "kind": "diagram",
+   "file": "supreme-court-9-seats.webp",
+   "questions": [
+    "2025-053"
+   ],
+   "title": "The seats of the Supreme Court",
+   "alt": "A long dark bench with a row of red chairs behind it, one for each seat, with the words 9 seats.",
+   "caption": "9 seats",
+   "creditLine": "Drawn from the official USCIS answer",
+   "legalBasis": "U.S. Government work, public domain (17 U.S.C. §105)",
+   "sources": [],
+   "drawnFrom": [
+    "USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 53 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)"
+   ],
+   "drawnOn": "2026-11-29",
+   "sha256": "7607125f5659225d157ffa2acdae89a08e72280b75320bdf0c8f55d444aa82d1",
+   "width": 1200,
+   "height": 620,
+   "bytes": 7706,
+   "reviewed": true
+  },
+  {
+   "id": "supreme-court-5-justices",
+   "kind": "diagram",
+   "file": "supreme-court-5-justices.webp",
+   "questions": [
+    "2025-054"
+   ],
+   "title": "The justices usually needed to decide a case",
+   "alt": "A long dark bench with a row of chairs behind it. Five chairs are red and the others are grey, with the words 5 justices.",
+   "caption": "5 justices",
+   "creditLine": "Drawn from the official USCIS answer",
+   "legalBasis": "U.S. Government work, public domain (17 U.S.C. §105)",
+   "sources": [],
+   "drawnFrom": [
+    "USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 54 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)"
+   ],
+   "drawnOn": "2026-11-29",
+   "sha256": "b9b5255ff76a173e88cc764e352965faafad732725b21dec2fb595e3640a55ba",
+   "width": 1200,
+   "height": 620,
+   "bytes": 7894,
+   "reviewed": true
+  },
+  {
+   "id": "justices-for-life",
+   "kind": "diagram",
+   "file": "justices-for-life.webp",
+   "questions": [
+    "2025-055"
+   ],
+   "title": "How long Supreme Court justices serve",
+   "alt": "A red line that starts at a dot marked Appointed and runs on past the right edge of the picture, with the words For life.",
+   "caption": "Justices serve for life",
+   "creditLine": "Drawn from the official USCIS answer",
+   "legalBasis": "U.S. Government work, public domain (17 U.S.C. §105)",
+   "sources": [],
+   "drawnFrom": [
+    "USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 55 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)"
+   ],
+   "drawnOn": "2026-11-29",
+   "sha256": "f4aa20888168a1016727f7e3dea6ab26ba37d584dc9ddfad42f4773c3253ac0b",
+   "width": 1200,
+   "height": 480,
+   "bytes": 6142,
+   "reviewed": true
   }
  ]
 }

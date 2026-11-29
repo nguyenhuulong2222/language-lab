@@ -62,7 +62,7 @@ export function buildCredits(
   }
   L.push("# Diagrams drawn from federal data", "");
   L.push(
-    "Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Census Bureau and USGS data and from the U.S. flag code. The source data and the drawings are U.S. Government works in the public domain (17 U.S.C. §105). A diagram is shown only after the owner has reviewed it.",
+    "Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Census Bureau and USGS data and from the U.S. flag code, and diagrams of seats and terms drawn from the question's official USCIS answer (no AI). The source data and the drawings are U.S. Government works in the public domain (17 U.S.C. §105). A diagram is shown only after the owner has reviewed it.",
     ""
   );
   if (diagrams.images.length === 0) L.push("None.", "");

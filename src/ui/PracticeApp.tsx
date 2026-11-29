@@ -32,6 +32,7 @@ import {
   type PracticeState,
 } from "../engine/practice-flow";
 import { useT } from "../i18n/react";
+import { randomTileCandidates } from "./random-question";
 import { HelpSessionProvider } from "./help-session";
 import { useSettings } from "./settings";
 import { OfficerVoiceProvider } from "./voice/officer-voice";
@@ -105,16 +106,23 @@ export function PracticeApp({ engine: given, now = defaultNow, seed = defaultSee
     dispatch({ type: "restart" });
   }, []);
 
-  // Leaving Study first lands on the home heading (focus), as after a restart.
+  // Leaving Study lands on the home heading (focus), as after a restart. Opened from a report, the
+  // practice is over: Home starts fresh.
   const exitStudy = () => {
     setStudying(false);
     setStudyOpen(null);
     setOfficer("officer-a");
     setRestarts((n) => n + 1);
+    if (state.phase !== "home") {
+      setCoachEntry("choice");
+      setOwnName(undefined);
+      dispatch({ type: "restart" });
+    }
   };
   const steps = state.mode === null ? undefined : sessionSteps(state.mode, state.setup?.exception ?? "none");
 
-  if (studying && state.phase === "home") {
+  // Study opens from Home, or from a report's "questions to review" (then leaving it goes Home).
+  if (studying) {
     return (
       <HelpSessionProvider>
         <OfficerVoiceProvider voice={voice}>
@@ -124,6 +132,7 @@ export function PracticeApp({ engine: given, now = defaultNow, seed = defaultSee
             {...(specialConsiderationOffered(engine.env) ? { designated: (v) => engine.env.designated!(v) } : {})}
             initialSpecialOnly={studyOpen?.specialOnly ?? who === "65/20"}
             {...(studyOpen === null ? {} : { initialVersion: studyOpen.version, focusGoTo: studyOpen.goTo === true })}
+            {...(studyOpen?.questionId === undefined ? {} : { initialQuestionId: studyOpen.questionId })}
             interpreterNote={who !== "none"}
             {...(engine.env.prepareCivics === undefined ? {} : { prepare: (v) => engine.env.prepareCivics!(v) })}
             onHome={exitStudy}
@@ -238,11 +247,26 @@ export function Screen({
   const ownNameOffered = env.content.profiles.some((p) => p.id === OWN_NAME_SCRIPT.baseProfileId);
   // The 65/20 practice, when this build offers it (verified rules and the designated list).
   const specialRules = specialConsiderationOffered(env) ? env.specialRules!() : null;
-  // Home tiles: the size of each question bank (data/test-rules.json), the 2025 test first.
-  const questionCounts = useMemo(
-    () => (["2025", "2008"] as const).map((version) => ({ version, count: env.civicsRules(version).questionPoolSize.value })),
-    [env]
-  );
+  // The Study tile: the number of questions Study shows for the 2025 test (the static ones, as in the
+  // library), known once that answer key has arrived; no number until then.
+  const studyCount = useCallback(() => {
+    const loaded = env.answerKey("2025");
+    return loaded.status === "ready" ? studyQuestions(loaded.key).length : undefined;
+  }, [env]);
+  const [count2025, setCount2025] = useState<number | undefined>(() => (civicsLockedInBuild ? undefined : studyCount()));
+  useEffect(() => {
+    if (civicsLockedInBuild || count2025 !== undefined) return;
+    let live = true;
+    void (env.prepareCivics?.("2025") ?? Promise.resolve())
+      .catch(() => {})
+      .then(() => {
+        if (live) setCount2025(studyCount());
+      });
+    return () => {
+      live = false;
+    };
+  }, [env, civicsLockedInBuild, count2025, studyCount]);
+  const questionCounts = useMemo(() => [{ version: "2025" as const, ...(count2025 === undefined ? {} : { count: count2025 }) }], [count2025]);
   // The Practice test tile's picture: the U.S. Capitol, a federal photo already in the bank.
   const heroPicture = useMemo(() => PICTURE_MANIFEST.images.find((p) => p.id === "us-capitol-1875") ?? null, []);
   // The Study tile's collage: four pictures of 2025 questions, spread evenly across the bank so they
@@ -267,12 +291,9 @@ export function Screen({
       const loaded = env.answerKey("2025");
       if (loaded.status !== "ready") return null;
       const questions = studyQuestions(loaded.key);
-      // Only questions that have a picture (a federal picture or a reviewed diagram).
-      // Never the question shown now (unless it is the only one).
-      const all = questions.flatMap((entry, i) => {
-        const picture = pictureForQuestion(entry.id);
-        return picture === null ? [] : [{ entry, number: i + 1, picture }];
-      });
+      // Only questions that have a picture (a federal picture or a reviewed diagram), never one whose
+      // picture states the answer (NUMBER diagrams). Never the question shown now (unless it is the only one).
+      const all = randomTileCandidates(questions);
       const withPicture = all.length > 1 ? all.filter((q) => q.entry.id !== exclude) : all;
       if (withPicture.length === 0) return null;
       // Not the practice's seed: this tile is not part of a practice, and must not change its officer or questions.
@@ -280,7 +301,7 @@ export function Screen({
       return {
         id: pick.entry.id,
         number: pick.number,
-        total: questions.length,
+        total: loaded.key.size,
         questionText: pick.entry.questionText,
         answers: officialAnswerLines("2025", pick.entry.id),
         picture: pick.picture,
@@ -421,14 +442,31 @@ export function Screen({
       const loaded = version === null ? null : env.answerKey(version);
       const byText = new Map<string, string>();
       if (loaded !== null && loaded.status === "ready") for (const entry of loaded.key.values()) byText.set(entry.questionText, entry.id);
+      // A question to review opens in Study (Detail), on the version of this practice.
+      const openQuestion =
+        version === null || onStudyAt === undefined
+          ? undefined
+          : (text: string) => {
+              const id = byText.get(text);
+              return id === undefined ? undefined : () => onStudyAt({ version, questionId: id });
+            };
       const pictureForText = (text: string) => {
         const id = byText.get(text);
         return id === undefined ? null : pictureForQuestion(id);
       };
-      if (state.partReport !== null) return <PartReportScreen report={state.partReport} onHome={restart} pictureForText={pictureForText} />;
+      if (state.partReport !== null)
+        return <PartReportScreen report={state.partReport} onHome={restart} pictureForText={pictureForText} {...(openQuestion === undefined ? {} : { openQuestion })} />;
       const session = engine.buildSession(state);
       if (session === null) return null;
-      return <ReportPage session={session} restart={restart} exception={state.setup?.exception ?? "none"} pictureForText={pictureForText} />;
+      return (
+        <ReportPage
+          session={session}
+          restart={restart}
+          exception={state.setup?.exception ?? "none"}
+          pictureForText={pictureForText}
+          {...(openQuestion === undefined ? {} : { openQuestion })}
+        />
+      );
     }
   }
 }
@@ -440,11 +478,13 @@ function ReportPage({
   restart,
   exception,
   pictureForText,
+  openQuestion,
 }: {
   session: InterviewSession;
   restart: () => void;
   exception: AgeException;
   pictureForText: (questionText: string) => PictureEntry | null;
+  openQuestion?: (questionText: string) => (() => void) | undefined;
 }) {
   const t = useT();
   const container = useRef<HTMLDivElement>(null);
@@ -453,7 +493,7 @@ function ReportPage({
   }, []);
   return (
     <div className="screen" ref={container}>
-      <ReportScreen session={session} pictureForText={pictureForText} />
+      <ReportScreen session={session} pictureForText={pictureForText} {...(openQuestion === undefined ? {} : { openQuestion })} />
       {/* The choice made on Home or in setup, by name: "Practice as 55/15". */}
       {exception !== "none" && <p className="progress-line report__exception">{t("report.exception", { exception })}</p>}
       <p className="note"><LegalText messageKey="report.n400Note" /></p>

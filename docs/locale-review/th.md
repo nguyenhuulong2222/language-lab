@@ -60,6 +60,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `report.line.civics.stoppedIncorrect` | The practice test stopped after {incorrect} incorrect answers, before the practice passing score of {score} was reached. | การทดสอบฝึกหยุดหลังตอบผิด {incorrect} ข้อ ก่อนถึงคะแนนผ่านของการฝึก {score} |
 | `report.line.civics.notReached` | The practice passing score is {score} correct answers, and it was not reached. | คะแนนผ่านของการฝึกคือตอบถูก {score} ข้อ และยังไม่ถึง |
 | `home.exceptions.timing` | USCIS counts the age and the years as a permanent resident on the day the N-400 is filed. | USCIS นับอายุและจำนวนปีที่เป็นผู้มีถิ่นที่อยู่ถาวร ณ วันที่ยื่น N-400 |
+| `study.lib.lead` | Official USCIS answers, with pictures | คำตอบทางการของ USCIS พร้อมภาพ |
 
 ## 3. All other lines
 
@@ -282,12 +283,10 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | เลือกภาษา |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | ยังมีภาษาอื่นที่กำลังรอการตรวจ ภาษาเหล่านั้นจะปรากฏที่นี่หลังจากมีคนตรวจแล้ว |
 | `home.study.title` | Study | เรียน |
-| `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | ดูคำถามความรู้พลเมืองทีละข้อ แต่ละข้อแสดงคำตอบอย่างเป็นทางการ ไม่มีการให้คะแนนและไม่บันทึกอะไร |
 | `study.version.legend` | Which civics test do you want to study? | คุณต้องการศึกษาข้อสอบความรู้พลเมืองชุดไหน |
 | `study.version.2008` | 2008 civics test | ข้อสอบความรู้พลเมือง ปี 2008 |
 | `study.version.2025` | 2025 civics test | ข้อสอบความรู้พลเมือง ปี 2025 |
 | `study.prev` | Previous question | คำถามก่อนหน้า |
-| `study.change` | Choose another test | เลือกข้อสอบชุดอื่น |
 | `footer.credits` | Picture credits | เครดิตรูปภาพ |
 | `credits.title` | Picture credits | เครดิตรูปภาพ |
 | `credits.back` | Back to the practice | กลับไปที่การฝึก |
@@ -318,7 +317,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `compare.note.shortAdded` | You added the short word “{said}”. This still counts. | คุณเพิ่มคำสั้น “{said}” แบบนี้ยังนับได้ |
 | `compare.honest.heard` | This result uses the words your phone or computer heard. If it heard you wrong, try again or type your answer. | ผลนี้ใช้คำที่โทรศัพท์หรือคอมพิวเตอร์ได้ยิน ถ้าได้ยินผิด ให้ลองอีกครั้งหรือพิมพ์คำตอบ |
 | `compare.honest.typed` | This result is based on the words you typed. | ผลนี้อิงจากคำที่คุณพิมพ์ |
-| `study.special.label` | Only the questions for 65/20 (marked with a star) | เฉพาะคำถามสำหรับ 65/20 (มีเครื่องหมายดอกจัน) |
 | `report.line.civics.none` | No civics questions were scored. | ไม่มีคำถามความรู้พลเมืองที่ได้รับคะแนน |
 | `report.line.civics.correct` | Civics questions answered correctly: {correct} of {scored}. | คำถามความรู้พลเมืองที่ตอบถูก: {correct} จาก {scored} |
 | `report.line.civics.unscored` | No score for these, because the answer changes over time or we cannot check it: {names}. They do not count as right or wrong. | ข้อเหล่านี้ไม่มีคะแนน เพราะคำตอบเปลี่ยนไปตามเวลาหรือเราตรวจไม่ได้: {names} ไม่นับว่าถูกหรือผิด |
@@ -410,10 +408,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.mode.test` | Test myself | ทดสอบตัวเอง |
 | `study.check` | Check | ตรวจคำตอบ |
 | `study.tryAgain` | Try again | ลองอีกครั้ง |
-| `study.list.open` | Question list | รายการคำถาม |
 | `study.list.search` | Find a question | ค้นหาคำถาม |
 | `study.list.none` | No question matches | ไม่มีคำถามที่ตรงกัน |
-| `study.list.close` | Close | ปิด |
 | `study.go.label` | Go to question number | ไปที่คำถามข้อ |
 | `study.go.submit` | Go | ไป |
 | `study.go.invalid` | Type a number from 1 to {total}. | พิมพ์ตัวเลขตั้งแต่ 1 ถึง {total} |
@@ -423,6 +419,14 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.goTo` | Go to # | ไปที่ข้อ |
 | `home.tile.coach` | AI coach | โค้ช AI |
 | `home.tile.star` | 65/20 questions | คำถามสำหรับ 65/20 |
+| `study.lib.title` | {count} questions | {count} คำถาม |
+| `study.lib.version` | Civics test {year} | ข้อสอบหน้าที่พลเมือง {year} |
+| `study.lib.start` | Study from question 1 | เรียนตั้งแต่ข้อ 1 |
+| `study.lib.filter.all` | All {count} | ทั้งหมด {count} |
+| `study.lib.filter.pictures` | With pictures | มีภาพ |
+| `study.lib.more` | Show more questions | แสดงคำถามเพิ่ม |
+| `study.lib.back` | {count} questions | {count} ข้อ |
+| `study.lib.cardName` | Question {n}: {text} | ข้อ {n}: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

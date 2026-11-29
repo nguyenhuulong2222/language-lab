@@ -60,6 +60,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `report.line.civics.stoppedIncorrect` | The practice test stopped after {incorrect} incorrect answers, before the practice passing score of {score} was reached. | अभ्यास का पास स्कोर {score} पूरा होने से पहले, {incorrect} गलत उत्तरों के बाद अभ्यास परीक्षा रुक गई। |
 | `report.line.civics.notReached` | The practice passing score is {score} correct answers, and it was not reached. | अभ्यास का पास स्कोर {score} सही उत्तर है, और वह पूरा नहीं हुआ। |
 | `home.exceptions.timing` | USCIS counts the age and the years as a permanent resident on the day the N-400 is filed. | USCIS उम्र और स्थायी निवासी के रूप में साल N-400 जमा होने के दिन गिनता है। |
+| `study.lib.lead` | Official USCIS answers, with pictures | USCIS के आधिकारिक उत्तर, चित्रों के साथ |
 
 ## 3. All other lines
 
@@ -282,12 +283,10 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `lang.menu.title` | Choose a language | भाषा चुनें |
 | `lang.menu.inReview` | More languages are in review. They will appear here after a person has checked them. | और भाषाएँ समीक्षा में हैं। किसी व्यक्ति के जाँच लेने के बाद वे यहाँ दिखाई देंगी। |
 | `home.study.title` | Study | पढ़ाई करें |
-| `study.lead` | Look through the civics questions one at a time. Each one shows the official answers. Nothing is scored or saved. | नागरिक शास्त्र के प्रश्न एक-एक करके देखें। हर प्रश्न के साथ आधिकारिक उत्तर दिखते हैं। कुछ भी स्कोर या सहेजा नहीं जाता। |
 | `study.version.legend` | Which civics test do you want to study? | आप नागरिक शास्त्र की कौन-सी परीक्षा पढ़ना चाहते हैं? |
 | `study.version.2008` | 2008 civics test | 2008 की नागरिक शास्त्र परीक्षा |
 | `study.version.2025` | 2025 civics test | 2025 की नागरिक शास्त्र परीक्षा |
 | `study.prev` | Previous question | पिछला प्रश्न |
-| `study.change` | Choose another test | दूसरी परीक्षा चुनें |
 | `footer.credits` | Picture credits | तस्वीरों का श्रेय |
 | `credits.title` | Picture credits | तस्वीरों का श्रेय |
 | `credits.back` | Back to the practice | अभ्यास पर वापस जाएँ |
@@ -318,7 +317,6 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `compare.note.shortAdded` | You added the short word “{said}”. This still counts. | आपने छोटा शब्द “{said}” जोड़ा। यह फिर भी गिना जाएगा। |
 | `compare.honest.heard` | This result uses the words your phone or computer heard. If it heard you wrong, try again or type your answer. | यह नतीजा आपके फ़ोन या कंप्यूटर के सुने शब्दों पर आधारित है। अगर उसने गलत सुना, तो फिर कोशिश करें या अपना उत्तर टाइप करें। |
 | `compare.honest.typed` | This result is based on the words you typed. | यह नतीजा उन शब्दों पर आधारित है जो आपने टाइप किए। |
-| `study.special.label` | Only the questions for 65/20 (marked with a star) | केवल 65/20 के प्रश्न (तारे से चिह्नित) |
 | `report.line.civics.none` | No civics questions were scored. | नागरिक शास्त्र का कोई प्रश्न अंकित नहीं हुआ। |
 | `report.line.civics.correct` | Civics questions answered correctly: {correct} of {scored}. | नागरिक शास्त्र के सही उत्तर वाले प्रश्न: {scored} में से {correct}। |
 | `report.line.civics.unscored` | No score for these, because the answer changes over time or we cannot check it: {names}. They do not count as right or wrong. | इनके कोई अंक नहीं, क्योंकि उत्तर समय के साथ बदलता है या हम उसे जाँच नहीं सकते: {names}। ये सही या गलत नहीं गिने जाते। |
@@ -410,10 +408,8 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.mode.test` | Test myself | खुद को परखें |
 | `study.check` | Check | जाँचें |
 | `study.tryAgain` | Try again | फिर से कोशिश करें |
-| `study.list.open` | Question list | प्रश्नों की सूची |
 | `study.list.search` | Find a question | प्रश्न खोजें |
 | `study.list.none` | No question matches | कोई प्रश्न मेल नहीं खाता |
-| `study.list.close` | Close | बंद करें |
 | `study.go.label` | Go to question number | प्रश्न संख्या पर जाएँ |
 | `study.go.submit` | Go | जाएँ |
 | `study.go.invalid` | Type a number from 1 to {total}. | 1 से {total} तक की कोई संख्या लिखें। |
@@ -423,3 +419,11 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `home.tile.goTo` | Go to # | क्रमांक पर जाएँ |
 | `home.tile.coach` | AI coach | AI कोच |
 | `home.tile.star` | 65/20 questions | 65/20 के प्रश्न |
+| `study.lib.title` | {count} questions | {count} प्रश्न |
+| `study.lib.version` | Civics test {year} | नागरिक शास्त्र परीक्षा {year} |
+| `study.lib.start` | Study from question 1 | प्रश्न 1 से पढ़ें |
+| `study.lib.filter.all` | All {count} | सभी {count} |
+| `study.lib.filter.pictures` | With pictures | चित्र वाले |
+| `study.lib.more` | Show more questions | और प्रश्न दिखाएँ |
+| `study.lib.back` | {count} questions | {count} प्रश्न |
+| `study.lib.cardName` | Question {n}: {text} | प्रश्न {n}: {text} |
