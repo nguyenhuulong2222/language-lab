@@ -748,3 +748,20 @@ without loosening the rights rules. Each change of class is in `data/images/ques
   new photo pairings are marked OK in `docs/image-review.md`; `needsHumanReview` of the mapping is
   unchanged. The Home random-question tile never picks a NUMBER question (`src/ui/random-question.ts`),
   because its diagram states the answer and the tile keeps the answers hidden until asked.
+
+## V. Demo video: four owner decisions (2026-11-29, branch docs/video-script-v2)
+The demo video script was rewritten for the app on `main` 39bf682 (`docs/submission/video-script.md`,
+`video-narration.txt`, `video-youtube.md`). The contest rules ask for no third-party trademarks in the
+video. The owner decided:
+- **Anthropic attribution:** it stays in the app. The coach screens keep "Powered by Claude
+  (Anthropic)" and the consent notice keeps "Anthropic, an AI company", because the attribution
+  (section M) and informed consent need them. In the video the coach is shown briefly, with no zoom on
+  the attribution line. No logo appears anywhere (the app has none).
+- **Voice notice:** the notice before the first "Tap to speak" names browser makers ("such as Google or
+  Apple"). It is accepted off camera before recording; the app shows it once per page load, so the
+  page is not reloaded between shots. The app is unchanged.
+- **GitHub:** in the repository shot, the GitHub header and logo stay out of the frame, and
+  `docs/design/` is never opened (the Claude Design mockups are disclosed in
+  `docs/submission/kiro-usage.md` and are not shown in the video).
+- **YouTube "altered or synthetic content":** answered Yes, because the officer voices heard in the
+  video are AI-generated speech.
