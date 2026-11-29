@@ -12,6 +12,10 @@
  * the browser's Back) returns to the library with the same filter, search, cards and scroll position.
  * Previous and Next follow the library's current filter and search.
  *
+ * Every number shown is the question's official USCIS number (from its id: 2025-024 is 24), never
+ * its place in the list; Detail shows "24 / 128" (the whole bank). "Go to question number" takes the
+ * official number; a question Study does not show (answers that change) gets the note that says so.
+ *
  * The questions and the audio come from the same answer key and clips as the practice. When the
  * answer key is still locked (production build, waiting for a person to review it) the screen says
  * so instead of showing answers.
@@ -34,8 +38,9 @@ import { QuestionHero, QuestionIllustration } from "../components/QuestionPictur
 import { SpeakButton } from "../components/SpeakButton";
 import { TakeHeader } from "../components/TakeHeader";
 import { pictureCredit } from "../picture-credit";
+import { officialNumber } from "../question-number";
 import { addSectionExtra, removeSectionExtra } from "../section-history";
-import { PAGE_SIZE, StudyLibrary, type LibraryFilter, type LibraryItem } from "./StudyLibrary";
+import { PAGE_SIZE, StudyLibrary, type GoToResult, type LibraryFilter, type LibraryItem } from "./StudyLibrary";
 import "../components/Screen.css";
 import "./StudyScreen.css";
 
@@ -75,11 +80,11 @@ export function searchable(text: string): string {
   return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
-/** The questions whose English text contains the search words, with their number in the set (1-based). */
+/** The questions whose English text contains the search words, with their official number. */
 export function findQuestions(questions: readonly CivicsAnswerEntry[], query: string): Array<{ number: number; entry: CivicsAnswerEntry }> {
   const wanted = searchable(query);
   return questions
-    .map((entry, i) => ({ number: i + 1, entry }))
+    .map((entry, i) => ({ number: officialNumber(entry.id) ?? i + 1, entry }))
     .filter(({ entry }) => wanted === "" || searchable(entry.questionText).includes(wanted));
 }
 
@@ -101,7 +106,7 @@ export function libraryItems(all: readonly LibraryItem[], filter: LibraryFilter,
   const wanted = searchable(query);
   return all.filter(
     (item) =>
-      (filter === "all" || (filter === "pictures" && item.picture !== null) || (filter === "star" && item.star)) &&
+      (filter === "all" || (filter === "pictures" && (item.picture !== null || (item.illustration ?? null) !== null)) || (filter === "star" && item.star)) &&
       (wanted === "" || searchable(item.entry.questionText).includes(wanted))
   );
 }
@@ -181,8 +186,19 @@ export function StudyScreen({
   const allItems = useMemo<LibraryItem[]>(() => {
     if (key === null) return [];
     const star = new Set(designated?.(version) ?? []);
-    return studyQuestions(key).map((entry, i) => ({ entry, number: i + 1, picture: pictureFor(entry.id), star: star.has(entry.id) }));
-  }, [key, version, designated, pictureFor]);
+    return studyQuestions(key).map((entry, i) => {
+      const picture = pictureFor(entry.id);
+      // Only a reviewed AI illustration, and only when there is no federal picture or diagram.
+      const drawn = picture === null ? illustrationFor(entry.id) : null;
+      return {
+        entry,
+        number: officialNumber(entry.id) ?? i + 1,
+        picture,
+        illustration: drawn !== null && drawn.reviewed === true ? drawn : null,
+        star: star.has(entry.id),
+      };
+    });
+  }, [key, version, designated, pictureFor, illustrationFor]);
   const items = useMemo(() => libraryItems(allItems, filter, query), [allItems, filter, query]);
   // The wide-screen mosaic: five different photos, people, places, events and symbols first (the
   // question classes of data/images/question-classes.json), documents only to fill up.
@@ -255,6 +271,7 @@ export function StudyScreen({
         version={version}
         item={opened}
         total={allItems.length}
+        bank={key.size}
         answerKey={key}
         mode={mode}
         onMode={setMode}
@@ -296,16 +313,19 @@ export function StudyScreen({
         setQuery(q);
         setShown(PAGE_SIZE);
       }}
-      onGoTo={(n) => {
-        const item = allItems[n - 1];
-        if (item === undefined) return false;
+      onGoTo={(n): GoToResult => {
+        const entry = [...key.values()].find((e) => officialNumber(e.id) === n);
+        if (entry === undefined) return "invalid";
+        const item = allItems.find((i) => i.entry.id === entry.id);
+        // A question with answers that change: Study does not show it (the note says why).
+        if (item === undefined) return "dynamic";
         // A number outside the current filter or search shows the whole test around it.
         if (!items.includes(item)) {
           setFilter("all");
           setQuery("");
         }
         open(item.entry.id);
-        return true;
+        return "open";
       }}
       onOpen={open}
       shown={shown}
@@ -322,7 +342,10 @@ export function StudyScreen({
 interface StudyDetailProps {
   version: CivicsTestVersion;
   item: LibraryItem;
+  /** Questions Study shows (the Back pill). */
   total: number;
+  /** Questions in the whole bank (the "24 / 128" pill). */
+  bank: number;
   answerKey: ReadonlyMap<string, CivicsAnswerEntry>;
   mode: StudyMode;
   onMode: (mode: StudyMode) => void;
@@ -339,7 +362,7 @@ interface CheckedAnswer extends StudyCheck {
 }
 
 /** One question: the picture, the question card, the two ways to study, Previous and Next. */
-function StudyDetail({ version, item, total, answerKey, mode, onMode, onBack, onPrev, onNext, onHome, illustrationFor }: StudyDetailProps) {
+function StudyDetail({ version, item, total, bank, answerKey, mode, onMode, onBack, onPrev, onNext, onHome, illustrationFor }: StudyDetailProps) {
   const t = useT();
   const tEnglish = useTWithEnglish();
   const { entry, number } = item;
@@ -378,7 +401,7 @@ function StudyDetail({ version, item, total, answerKey, mode, onMode, onBack, on
         <span aria-hidden="true">‹</span> {t("study.lib.back", { count: total })}
       </button>
       <p className="study-pill study-pill--position">
-        {number} / {total}
+        {number} / {bank}
       </p>
     </>
   );

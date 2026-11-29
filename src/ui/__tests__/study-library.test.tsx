@@ -20,6 +20,7 @@ import { PracticeApp } from "../PracticeApp";
 import { PartReportScreen } from "../screens/PartReportScreen";
 import { cardKinds, gridColumns, PAGE_SIZE, type LibraryItem } from "../screens/StudyLibrary";
 import { findQuestions, libraryItems, questionIndexFor, searchable, StudyScreen, studyQuestions } from "../screens/StudyScreen";
+import { officialNumber } from "../question-number";
 import { SettingsProvider } from "../settings";
 
 const key2008 = loadAnswerKey("2008", { production: false });
@@ -30,6 +31,7 @@ const special2025 = static2025.filter((e) => designatedQuestionIds("2025").inclu
 const KEYS = { "2008": { status: "ready" as const, key: key2008 }, "2025": { status: "ready" as const, key: key2025 } };
 const PHOTO: PictureEntry = PICTURE_MANIFEST.images[0]!;
 const AI: IllustrationEntry = { ...(ILLUSTRATIONS.images.find((e) => e.source === "ai") ?? ILLUSTRATIONS.images[0]!), reviewed: true };
+const UNREVIEWED_AI: IllustrationEntry = { ...AI, reviewed: false, caption: "Unreviewed caption for the test" };
 
 let fetchSpy: ReturnType<typeof vi.fn>;
 let scrollTo: ReturnType<typeof vi.fn>;
@@ -207,6 +209,46 @@ describe("helpers", () => {
   });
 });
 
+describe("official numbers", () => {
+  it("a question's number comes from its id", () => {
+    expect(officialNumber("2025-024")).toBe(24);
+    expect(officialNumber("2008-005")).toBe(5);
+    expect(officialNumber("2025-128")).toBe(128);
+    for (const bad of ["x", "2025-", "2025-000", "24"]) expect(officialNumber(bad), bad).toBeNull();
+    expect(findQuestions(static2025, "").find((r) => r.entry.id === "2025-024")!.number).toBe(24);
+  });
+  it("card 24 shows 24 and the 2025-024 question, though 23 is left out", async () => {
+    await study("2025");
+    expect(key2025.get("2025-023")!.answerType).not.toBe("static");
+    const card = cards().find((c) => c.getAttribute("aria-label") === `Question 24: ${key2025.get("2025-024")!.questionText}`)!;
+    expect(card).toBeTruthy();
+    expect(card.querySelector(".study-card__badge, .study-card__number")!.textContent).toBe("24");
+    expect(cards().some((c) => c.getAttribute("aria-label")!.startsWith("Question 23:"))).toBe(false);
+    // The search results keep the official number too.
+    fireEvent.change(screen.getByLabelText(EN["study.list.search"]), { target: { value: key2025.get("2025-024")!.questionText } });
+    expect(cards()[0]!.getAttribute("aria-label")!.startsWith("Question 24:")).toBe(true);
+  });
+  it("Go to 23 explains why it is not here; Go to 24 opens 2025-024, '24 / 128'; Next from 22 is 24", async () => {
+    await study("2025");
+    const box = screen.getByLabelText(EN["study.go.label"]) as HTMLInputElement;
+    fireEvent.change(box, { target: { value: "23" } });
+    fireEvent.submit(box.closest("form")!);
+    const message = document.getElementById(box.getAttribute("aria-describedby")!)!;
+    expect(message.textContent).toContain(`of the ${key2025.size} questions have answers that change`);
+    expect(box.getAttribute("aria-invalid")).toBe("false");
+    expect(document.querySelector(".study-detail")).toBeNull();
+    fireEvent.change(box, { target: { value: "24" } });
+    fireEvent.submit(box.closest("form")!);
+    expect(prompt()).toBe(key2025.get("2025-024")!.questionText);
+    expect(screen.getByText(`24 / ${key2025.size}`)).toBeTruthy();
+    expect(screen.getByText(EN["n400.number"].replace("{current}", "24"))).toBeTruthy();
+    // Previous follows the list: 24 back to 22 (23 is not shown).
+    fireEvent.click(screen.getByRole("button", { name: EN["study.prev"] }));
+    expect(prompt()).toBe(key2025.get("2025-022")!.questionText);
+    fireEvent.click(button(EN["civics.next"]));
+    expect(prompt()).toBe(key2025.get("2025-024")!.questionText);
+  });
+});
 describe("counts match", () => {
   it("the Home Study tile shows the number of questions Study shows (not the full bank)", async () => {
     render(
@@ -246,9 +288,9 @@ describe("the library", () => {
     }
   });
 
-  it("card variants: picture, feature, and no-picture; an AI illustration counts as no picture", () => {
+  it("card variants: picture, feature, and no-picture", () => {
     const withPicture = new Set(["2008-001", "2008-003", "2008-004"]);
-    library({ pictureFor: (id) => (withPicture.has(id) ? PHOTO : null), illustrationFor: () => AI });
+    library({ pictureFor: (id) => (withPicture.has(id) ? PHOTO : null) });
     const byNumber = (n: number) => cards().find((c) => c.getAttribute("aria-label")!.startsWith(`Question ${n}:`))!;
     expect(byNumber(1).className).toContain("study-card--feature");
     expect(byNumber(3).className).toContain("study-card--picture");
@@ -260,8 +302,34 @@ describe("the library", () => {
     // The tints take turns on the cards with no picture.
     expect(byNumber(2).className).toContain("study-card--blue");
     expect(byNumber(5).className).toContain("study-card--orange");
-    // The AI illustration (and its label) is never in the library.
-    expect(document.body.innerHTML).not.toContain(AI.caption);
+  });
+  it("a reviewed AI illustration is a picture card (never a feature card) with its visible label", () => {
+    const drawn = new Set(["2008-001", "2008-002"]);
+    library({ pictureFor: (id) => (id === "2008-003" ? PHOTO : null), illustrationFor: (id) => (drawn.has(id) ? AI : null) });
+    const byNumber = (n: number) => cards().find((c) => c.getAttribute("aria-label")!.startsWith(`Question ${n}:`))!;
+    for (const n of [1, 2]) {
+      const card = byNumber(n);
+      expect(card.className, `card ${n}`).toContain("study-card--picture");
+      expect(card.querySelector("img")!.getAttribute("src")).toContain(AI.file);
+      expect(card.querySelector("img")!.getAttribute("alt")).toBe("");
+      const label = card.querySelector(".illustration-chip")!;
+      expect(label.textContent).toBe(EN["illustration.label"]);
+      expect(card.getAttribute("aria-describedby")).toBe(label.id);
+    }
+    // The first federal picture (card 3, first column) is the feature card; illustrations never are.
+    expect(byNumber(3).className).toContain("study-card--feature");
+    expect(byNumber(4).className).toContain("study-card--plain");
+    // "With pictures" keeps the illustrated questions.
+    fireEvent.click(chip(EN["study.lib.filter.pictures"]));
+    expect(cards().map((c) => c.getAttribute("aria-label")!.split(":")[0])).toEqual(["Question 1", "Question 2", "Question 3"]);
+  });
+  it("an unreviewed AI illustration stays a plain card, with no picture and no label", () => {
+    library({ illustrationFor: () => UNREVIEWED_AI });
+    expect(document.querySelectorAll(".study-card--picture, .study-card--feature")).toHaveLength(0);
+    expect(document.querySelector(".study-card img")).toBeNull();
+    expect(document.querySelector(".illustration-chip")).toBeNull();
+    fireEvent.click(chip(EN["study.lib.filter.pictures"]));
+    expect(cards()).toHaveLength(0);
   });
 
   it("shows 24 cards, then 'Show more questions' adds 24 at a time", async () => {
@@ -291,16 +359,16 @@ describe("the library", () => {
     await study("2008");
     const box = screen.getByLabelText(EN["study.go.label"]) as HTMLInputElement;
     expect(box.getAttribute("inputmode")).toBe("numeric");
-    for (const bad of ["0", String(static2008.length + 1), "abc"]) {
+    for (const bad of ["0", String(key2008.size + 1), "abc"]) {
       fireEvent.change(box, { target: { value: bad } });
       fireEvent.submit(box.closest("form")!);
-      expect(screen.getByText(EN["study.go.invalid"].replace("{total}", String(static2008.length)), { exact: false })).toBeTruthy();
+      expect(screen.getByText(EN["study.go.invalid"].replace("{total}", String(key2008.size)), { exact: false })).toBeTruthy();
       expect(box.getAttribute("aria-invalid")).toBe("true");
     }
     fireEvent.change(box, { target: { value: "12" } });
     fireEvent.click(button(EN["study.go.submit"]));
-    expect(prompt()).toBe(static2008[11]!.questionText);
-    expect(screen.getByText(`12 / ${static2008.length}`)).toBeTruthy();
+    expect(prompt()).toBe(key2008.get("2008-012")!.questionText);
+    expect(screen.getByText(`12 / ${key2008.size}`)).toBeTruthy();
   });
 });
 
@@ -424,15 +492,15 @@ describe("Test myself", () => {
   it("switching the mode keeps the question; nothing is fetched or stored", async () => {
     await study("2008");
     const fetchesBefore = fetchSpy.mock.calls.length;
-    fireEvent.change(screen.getByLabelText(EN["study.go.label"]), { target: { value: "20" } });
+    fireEvent.change(screen.getByLabelText(EN["study.go.label"]), { target: { value: "21" } });
     fireEvent.click(button(EN["study.go.submit"]));
     fireEvent.click(screen.getByLabelText(EN["study.mode.test"]));
-    expect(prompt()).toBe(static2008[19]!.questionText);
+    expect(prompt()).toBe(key2008.get("2008-021")!.questionText);
     fireEvent.change(document.querySelector("textarea")!, { target: { value: "anything" } });
     fireEvent.click(button(EN["study.check"]));
     await screen.findByRole("heading", { name: (n) => n === EN["civics.correct"] || n === EN["civics.notYet"] });
     fireEvent.click(screen.getByLabelText(EN["study.mode.see"]));
-    expect(prompt()).toBe(static2008[19]!.questionText);
+    expect(prompt()).toBe(key2008.get("2008-021")!.questionText);
     expect(document.querySelector("main .result-headline")).toBeNull();
     expect(fetchSpy.mock.calls.length).toBe(fetchesBefore);
     expect(localStorage.length + sessionStorage.length).toBe(0);

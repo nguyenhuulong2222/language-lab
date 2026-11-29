@@ -196,3 +196,19 @@ html.ll-picture-open body {
 .question-hero:focus:not(:focus-visible) {
   outline: none;
 }
+
+/* The visible label of an AI illustration on a cover (Study library card): a solid navy chip
+   (white on navy 15.6:1, AAA), at the bottom of the picture, wrapping on narrow cards. */
+.illustration-chip {
+  position: absolute;
+  bottom: var(--space-2);
+  left: var(--space-2);
+  max-width: calc(100% - 2 * var(--space-2));
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 16px; /* the minimum: the chip should cover as little of the picture as it can */
+  font-weight: 700;
+  line-height: 1.25;
+}

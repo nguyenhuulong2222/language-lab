@@ -47,8 +47,9 @@ export interface StudyOpen {
 /** One question for the "random question" tile: the English question and its official answers. */
 export interface RandomQuestion {
   id: string;
-  /** 1-based position in the study list of its test. */
+  /** Its official USCIS number (2025-024 is 24). */
   number: number;
+  /** Questions in the whole bank (e.g. 128). */
   total: number;
   questionText: string;
   answers: readonly string[] | null;

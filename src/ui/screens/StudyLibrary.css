@@ -344,3 +344,8 @@
   /* The uscis.gov address is one long word; let it break on narrow screens. */
   overflow-wrap: anywhere;
 }
+/* "Go to" a question Study does not show (answers that change): the note, in the flow of the form. */
+.study-lib__go-note {
+  margin-top: var(--space-2);
+  overflow-wrap: anywhere;
+}

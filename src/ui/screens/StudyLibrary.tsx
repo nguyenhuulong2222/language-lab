@@ -6,9 +6,10 @@
  * question (Detail). The first 24 cards are shown, "Show more questions" adds 24.
  *
  * Cards: a picture card (federal picture or diagram, cropped, the number on a white chip); a feature
- * card across two columns (and two rows from 720px); a question with no picture, or only an AI
- * illustration (it needs its visible label, which only Detail shows), is a tinted card with its
- * number. The 1st, 8th, 15th... picture card is a feature card only where it starts in the grid's
+ * card across two columns (and two rows from 720px); a question whose only picture is a reviewed AI
+ * illustration is a picture card too (never a feature card), with the visible "AI-generated
+ * illustration" chip on the picture; a question with no picture is a tinted card with its number.
+ * Numbers are the official USCIS numbers (2025-024 is 24). The 1st, 8th, 15th... picture card is a feature card only where it starts in the grid's
  * first column and the cells beside it will be filled; otherwise the next picture card is tried. So
  * the cards stay in number order and no cell is left empty (cardKinds follows the grid's placement). Pictures are decorative (alt=""):
  * the card's name is "Question {n}: {question}". Nothing is stored.
@@ -16,27 +17,33 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useSettings } from "../settings";
 import type { CivicsAnswerEntry } from "../../engine/civics-answer-key";
+import type { IllustrationEntry } from "../../engine/illustrations";
 import type { PictureEntry } from "../../engine/question-images";
 import type { CivicsTestVersion } from "../../engine/version-selector";
 import { useT } from "../../i18n/react";
 import { EnglishNotice } from "../components/EnglishNotice";
 import { ReviewIcon, StarIcon } from "../components/icons";
 import { LegalText } from "../components/LegalText";
-import { QuestionCover } from "../components/QuestionPicture";
+import { IllustrationCover, QuestionCover } from "../components/QuestionPicture";
 import { SpecialLanguageLine } from "../components/SpecialConsiderationNote";
 import "../components/Screen.css";
 import "./StudyLibrary.css";
 
 export type LibraryFilter = "all" | "pictures" | "star";
 
-/** One question in the library. `number`: its place in the whole test (1-based). */
+/** One question in the library. `number`: its official USCIS number (2025-024 is 24). */
 export interface LibraryItem {
   entry: CivicsAnswerEntry;
   number: number;
   /** A federal picture or a diagram (never an AI illustration). */
   picture: PictureEntry | null;
+  /** A reviewed AI illustration, only when there is no picture; optional in tests. */
+  illustration?: IllustrationEntry | null;
   star: boolean;
 }
+
+/** "Go to question number": opened, not a question number of this test, or a question Study does not show. */
+export type GoToResult = "open" | "invalid" | "dynamic";
 
 /** Cards shown at first, and added by "Show more questions". */
 export const PAGE_SIZE = 24;
@@ -48,10 +55,12 @@ export type CardKind = "picture" | "feature" | "plain";
  * order, no dense packing): a feature card is 2 columns wide, and 2 rows tall with 4 columns. The
  * 1st, 8th, 15th... picture card asks for a feature card; it gets one only where it starts in the
  * first column and enough cards follow to fill the cells beside it; otherwise the next picture card
- * is tried. One column: no feature cards.
+ * is tried. One column: no feature cards. An AI illustration card is a picture card, never a feature
+ * card, and does not count towards the feature cards.
  */
 export function cardKinds(items: readonly LibraryItem[], columns: number): CardKind[] {
-  if (columns < 2) return items.map((item) => (item.picture === null ? "plain" : "picture"));
+  const drawn = (item: LibraryItem) => item.picture === null && (item.illustration ?? null) !== null;
+  if (columns < 2) return items.map((item) => (item.picture !== null || drawn(item) ? "picture" : "plain"));
   const tall = columns >= 4 ? 2 : 1;
   const taken = new Set<string>();
   const free = (r: number, c: number) => !taken.has(`${r},${c}`);
@@ -67,7 +76,7 @@ export function cardKinds(items: readonly LibraryItem[], columns: number): CardK
         row++;
       }
     }
-    let kind: CardKind = item.picture === null ? "plain" : "picture";
+    let kind: CardKind = item.picture !== null || drawn(item) ? "picture" : "plain";
     if (item.picture !== null) {
       if (pictures % 7 === 0) wanted = true;
       pictures++;
@@ -138,8 +147,8 @@ interface StudyLibraryProps {
   leftOut: { count: number; bank: number };
   query: string;
   onQuery: (query: string) => void;
-  /** Open a question by its number in the whole test; false when there is no such number. */
-  onGoTo: (number: number) => boolean;
+  /** Open a question by its official number. */
+  onGoTo: (number: number) => GoToResult;
   onOpen: (questionId: string) => void;
   shown: number;
   onMore: () => void;
@@ -178,11 +187,13 @@ export function StudyLibrary({
   const searchId = useId();
   const numberId = useId();
   const messageId = useId();
+  const cardIdBase = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const numberBox = useRef<HTMLInputElement>(null);
   const cards = useRef(new Map<string, HTMLButtonElement>());
   const [typed, setTyped] = useState("");
-  const [invalid, setInvalid] = useState(false);
+  const [goTo, setGoTo] = useState<GoToResult>("open");
+  const invalid = goTo === "invalid";
 
   // First focus: the number box (from "Go to #"), the card the learner came back from, or the title.
   useEffect(() => {
@@ -261,9 +272,9 @@ export function StudyLibrary({
           onSubmit={(event) => {
             event.preventDefault();
             const trimmed = typed.trim();
-            const ok = /^\d+$/.test(trimmed) && onGoTo(Number(trimmed));
-            setInvalid(!ok);
-            if (ok) setTyped("");
+            const result = /^\d+$/.test(trimmed) ? onGoTo(Number(trimmed)) : "invalid";
+            setGoTo(result);
+            if (result === "open") setTyped("");
           }}
         >
           <label className="field__label" htmlFor={numberId}>
@@ -283,16 +294,18 @@ export function StudyLibrary({
               aria-describedby={messageId}
               onChange={(event) => {
                 setTyped(event.target.value);
-                setInvalid(false);
+                setGoTo("open");
               }}
             />
             <button type="submit" className="btn btn--secondary">
               {t("study.go.submit")}
             </button>
           </div>
-          <p id={messageId} className={invalid ? "status status--attention" : "ll-sr-only"} role="status">
+          {/* A number outside 1..bank: try again. A question with answers that change: why it is not here. */}
+          <p id={messageId} className={invalid ? "status status--attention" : goTo === "dynamic" ? "note study-lib__go-note" : "ll-sr-only"} role="status">
             {invalid && <ReviewIcon className="icon-inline icon-inline--attention" />}
-            {invalid ? ` ${t("study.go.invalid", { total })}` : ""}
+            {invalid ? ` ${t("study.go.invalid", { total: leftOut.bank })}` : ""}
+            {goTo === "dynamic" && <LegalText messageKey="study.special.dynamic" params={{ count: leftOut.count, bank: leftOut.bank }} />}
           </p>
         </form>
       </div>
@@ -339,6 +352,8 @@ export function StudyLibrary({
           {visible.map((item, i) => {
             const kind = kinds[i]!;
             const tint = kind === "plain" ? (plain++ % 2 === 0 ? "blue" : "orange") : null;
+            const drawn = item.picture === null ? (item.illustration ?? null) : null;
+            const aiLabelId = `${cardIdBase}-${item.entry.id}-ai`;
             return (
               <li key={item.entry.id} className={`study-card-cell study-card-cell--${kind}`}>
                 <button
@@ -349,11 +364,20 @@ export function StudyLibrary({
                   }}
                   className={`study-card study-card--${kind}${tint === null ? "" : ` study-card--${tint}`}`}
                   aria-label={t("study.lib.cardName", { n: item.number, text: item.entry.questionText })}
+                  {...(drawn !== null ? { "aria-describedby": aiLabelId } : {})}
                   onClick={() => onOpen(item.entry.id)}
                 >
                   {item.picture !== null ? (
                     <span className="study-card__media" aria-hidden="true">
                       <QuestionCover picture={item.picture} className="study-card__picture" />
+                      <span className="study-card__badge">
+                        {item.number}
+                        {item.star && <StarIcon className="study-card__star" />}
+                      </span>
+                    </span>
+                  ) : drawn !== null ? (
+                    <span className="study-card__media" aria-hidden="true">
+                      <IllustrationCover illustration={drawn} className="study-card__picture" labelId={aiLabelId} />
                       <span className="study-card__badge">
                         {item.number}
                         {item.star && <StarIcon className="study-card__star" />}

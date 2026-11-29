@@ -235,6 +235,35 @@ export function QuestionThumb({ picture, size = 56 }: { picture: PictureEntry; s
 }
 
 /**
+ * A reviewed AI illustration as a cover (a Study library card): the same file, cropped, always with
+ * its visible label "AI-generated illustration" on a solid navy chip over the picture. The picture
+ * and the label come together or not at all, and an unreviewed illustration never renders.
+ * Decorative (alt=""): the question is printed beside it. `labelId`: the chip's id, so the card can
+ * point to it (aria-describedby).
+ */
+export function IllustrationCover({ illustration, className, labelId }: { illustration: IllustrationEntry; className?: string; labelId?: string }) {
+  // Defence in depth: the library is only given reviewed entries.
+  if (illustration.reviewed !== true) return null;
+  const classes = ["question-cover", illustration.height > illustration.width ? "question-cover--portrait" : "", className ?? ""].filter((c) => c !== "").join(" ");
+  return (
+    <>
+      <img
+        className={classes}
+        src={illustrationUrl(illustration)}
+        alt=""
+        width={illustration.width}
+        height={illustration.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <span className="illustration-chip" {...(labelId === undefined ? {} : { id: labelId })}>
+        <LegalText messageKey="illustration.label" />
+      </span>
+    </>
+  );
+}
+
+/**
  * A cover picture: the same file, cropped to fill its box (object-fit: cover). Used by the Home
  * tiles, the Study library cards, its hero and mosaic. Decorative (alt=""): the question or the
  * title is printed beside it.

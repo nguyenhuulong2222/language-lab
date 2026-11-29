@@ -32,6 +32,7 @@ import {
   type PracticeState,
 } from "../engine/practice-flow";
 import { useT } from "../i18n/react";
+import { officialNumber } from "./question-number";
 import { HelpSessionProvider } from "./help-session";
 import { useSettings } from "./settings";
 import { OfficerVoiceProvider } from "./voice/officer-voice";
@@ -294,7 +295,7 @@ export function Screen({
       // Never the question shown now (unless it is the only one).
       const all = questions.flatMap((entry, i) => {
         const picture = pictureForQuestion(entry.id);
-        return picture === null ? [] : [{ entry, number: i + 1, picture }];
+        return picture === null ? [] : [{ entry, number: officialNumber(entry.id) ?? i + 1, picture }];
       });
       const withPicture = all.length > 1 ? all.filter((q) => q.entry.id !== exclude) : all;
       if (withPicture.length === 0) return null;
@@ -303,7 +304,7 @@ export function Screen({
       return {
         id: pick.entry.id,
         number: pick.number,
-        total: questions.length,
+        total: loaded.key.size,
         questionText: pick.entry.questionText,
         answers: officialAnswerLines("2025", pick.entry.id),
         picture: pick.picture,
