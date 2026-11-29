@@ -546,6 +546,106 @@
     "2025-114"
    ],
    "wanted": "The Persian Gulf War (returning home)"
+  },
+  {
+   "id": "roosevelt-oath-house-1901",
+   "locItem": "89708594",
+   "alt": "The Wilcox house in Buffalo, New York, with people outside, where Vice President Theodore Roosevelt took the oath of office as President in September 1901.",
+   "caption": "The house where Vice President Theodore Roosevelt became President, 1901",
+   "questions": [
+    "2025-040"
+   ],
+   "wanted": "Theodore Roosevelt sworn in after McKinley's death (the Vice President becomes President)",
+   "crop": {
+    "x": 0.08,
+    "y": 0.115,
+    "w": 0.86,
+    "h": 0.75,
+    "why": "the photo inside the magazine page, leaving out its printed title and captions"
+   }
+  },
+  {
+   "id": "fdr-signs-navy-bill-1934",
+   "locItem": "2016883439",
+   "alt": "President Franklin D. Roosevelt seated at his desk, signing a bill, with three men standing behind him, 1934.",
+   "caption": "President Franklin D. Roosevelt signs a bill into law, 1934",
+   "questions": [
+    "2025-041",
+    "2025-043"
+   ],
+   "wanted": "A President signing a bill into law"
+  },
+  {
+   "id": "lincoln-antietam-1862",
+   "locItem": "98504543",
+   "alt": "President Abraham Lincoln, tall in a top hat, standing with army officers at Antietam, Maryland, 1862.",
+   "caption": "President Lincoln with army officers at Antietam, 1862",
+   "questions": [
+    "2025-042"
+   ],
+   "wanted": "A President with the military as Commander in Chief"
+  },
+  {
+   "id": "fdr-veto-bonus-bill-1935",
+   "locItem": "2016883550",
+   "alt": "A full House chamber seen from the gallery, as President Franklin D. Roosevelt reads his veto of the bonus bill to Congress, 1935.",
+   "caption": "President Roosevelt reads his veto of the bonus bill to Congress, 1935",
+   "questions": [
+    "2025-044"
+   ],
+   "wanted": "A President vetoing a bill",
+   "crop": {
+    "x": 0.06,
+    "y": 0.03,
+    "w": 0.7,
+    "h": 0.78,
+    "why": "leave out the broken corner of the glass negative and its dark edges"
+   }
+  },
+  {
+   "id": "coolidge-cabinet-1923",
+   "locItem": "95512738",
+   "alt": "President Calvin Coolidge and the members of his Cabinet, seated and standing in rows on the White House lawn, 1923.",
+   "caption": "President Coolidge and his Cabinet, 1923",
+   "questions": [
+    "2025-046",
+    "2025-048"
+   ],
+   "wanted": "A Cabinet meeting"
+  },
+  {
+   "id": "draft-registration-1917",
+   "locItem": "2014704755",
+   "alt": "Men in hats and suits on a city sidewalk outside a draft registration place, June 1917.",
+   "caption": "Men after registering for the draft, 1917",
+   "questions": [
+    "2025-072"
+   ],
+   "wanted": "Registering for the draft (Selective Service)",
+   "crop": {
+    "x": 0.025,
+    "y": 0.13,
+    "w": 0.95,
+    "h": 0.84,
+    "why": "leave out the caption and number scratched into the top of the glass negative and its dark edges"
+   }
+  },
+  {
+   "id": "memorial-day-parade-1925",
+   "locItem": "2016850430",
+   "alt": "A Memorial Day parade of the American Legion passing a large stone building in Washington, D.C., with marchers and an open car, 1925.",
+   "caption": "A Memorial Day parade, 1925",
+   "questions": [
+    "2025-126"
+   ],
+   "wanted": "A national holiday parade",
+   "crop": {
+    "x": 0.06,
+    "y": 0.04,
+    "w": 0.91,
+    "h": 0.9,
+    "why": "leave out the edges of the glass negative"
+   }
   }
  ]
 }

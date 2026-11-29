@@ -1,5 +1,140 @@
 {
- "_note": "Picture class of every civics question. Generated with docs/image-plan.md; the reasons are there. AI illustrations may only be paired with CONCEPT questions.",
+ "_note": "Picture class of every civics question. Generated with docs/image-plan.md; the reasons are there. AI illustrations may only be paired with CONCEPT questions. Every change of class after the plan is listed in _changes, with its reason.",
+ "_changes": [
+  {
+   "question": "2025-007",
+   "from": "NONE",
+   "to": "NUMBER",
+   "on": "2026-11-28",
+   "reason": "the 27 amendments can be shown as 27 pages to count; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture"
+  },
+  {
+   "question": "2025-021",
+   "from": "NONE",
+   "to": "NUMBER",
+   "on": "2026-11-28",
+   "reason": "the 100 seats can be shown as two seats for each state, to count; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture"
+  },
+  {
+   "question": "2025-022",
+   "from": "NONE",
+   "to": "NUMBER",
+   "on": "2026-11-28",
+   "reason": "a 6-year term can be shown as six equal blocks, one for each year; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture"
+  },
+  {
+   "question": "2025-024",
+   "from": "NONE",
+   "to": "NUMBER",
+   "on": "2026-11-28",
+   "reason": "the 435 voting seats can be shown as a half circle of 435 seats; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture"
+  },
+  {
+   "question": "2025-025",
+   "from": "NONE",
+   "to": "NUMBER",
+   "on": "2026-11-28",
+   "reason": "a 2-year term can be shown as two equal blocks, one for each year; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture"
+  },
+  {
+   "question": "2025-027",
+   "from": "NONE",
+   "to": "NUMBER",
+   "on": "2026-11-28",
+   "reason": "two seats for each state can be shown with one state's pair in red; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture"
+  },
+  {
+   "question": "2025-036",
+   "from": "NONE",
+   "to": "NUMBER",
+   "on": "2026-11-28",
+   "reason": "a 4-year term can be shown as four equal blocks, one for each year; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture"
+  },
+  {
+   "question": "2025-053",
+   "from": "NONE",
+   "to": "NUMBER",
+   "on": "2026-11-28",
+   "reason": "the 9 seats can be shown as nine chairs behind one bench; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture"
+  },
+  {
+   "question": "2025-054",
+   "from": "NONE",
+   "to": "NUMBER",
+   "on": "2026-11-28",
+   "reason": "5 justices can be shown as five red chairs among the Court's chairs; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture"
+  },
+  {
+   "question": "2025-055",
+   "from": "NONE",
+   "to": "NUMBER",
+   "on": "2026-11-28",
+   "reason": "\"for life\" can be shown as a line from the appointment that has no end; a diagram drawn by code from the official answer only (tools/images/number-diagrams.mjs), never an AI picture"
+  },
+  {
+   "question": "2025-040",
+   "from": "NONE",
+   "to": "EVENT",
+   "on": "2026-11-28",
+   "reason": "a historical moment that shows the rule: the house where Vice President Theodore Roosevelt became President in 1901: a federal public-domain photo from the Library of Congress (`roosevelt-oath-house-1901`), with no living private person as its subject; not an AI picture"
+  },
+  {
+   "question": "2025-041",
+   "from": "NONE",
+   "to": "EVENT",
+   "on": "2026-11-28",
+   "reason": "a historical bill signing (President Franklin D. Roosevelt, 1934) shows one power of the President: a federal public-domain photo from the Library of Congress (`fdr-signs-navy-bill-1934`), with no living private person as its subject; not an AI picture"
+  },
+  {
+   "question": "2025-042",
+   "from": "NONE",
+   "to": "EVENT",
+   "on": "2026-11-28",
+   "reason": "a historical visit of a President to the army (Lincoln at Antietam, 1862): a federal public-domain photo from the Library of Congress (`lincoln-antietam-1862`), with no living private person as its subject; not an AI picture"
+  },
+  {
+   "question": "2025-043",
+   "from": "NONE",
+   "to": "EVENT",
+   "on": "2026-11-28",
+   "reason": "a historical bill signing (President Franklin D. Roosevelt, 1934): a federal public-domain photo from the Library of Congress (`fdr-signs-navy-bill-1934`), with no living private person as its subject; not an AI picture"
+  },
+  {
+   "question": "2025-044",
+   "from": "NONE",
+   "to": "EVENT",
+   "on": "2026-11-28",
+   "reason": "a historical veto read to Congress by the President (1935): a federal public-domain photo from the Library of Congress (`fdr-veto-bonus-bill-1935`), with no living private person as its subject; not an AI picture"
+  },
+  {
+   "question": "2025-046",
+   "from": "NONE",
+   "to": "EVENT",
+   "on": "2026-11-28",
+   "reason": "a historical photo of a President and his Cabinet (1923): a federal public-domain photo from the Library of Congress (`coolidge-cabinet-1923`), with no living private person as its subject; not an AI picture"
+  },
+  {
+   "question": "2025-048",
+   "from": "NONE",
+   "to": "EVENT",
+   "on": "2026-11-28",
+   "reason": "a historical photo of a President and his Cabinet (1923): a federal public-domain photo from the Library of Congress (`coolidge-cabinet-1923`), with no living private person as its subject; not an AI picture"
+  },
+  {
+   "question": "2025-072",
+   "from": "NONE",
+   "to": "EVENT",
+   "on": "2026-11-28",
+   "reason": "a historical draft registration day (1917): a federal public-domain photo from the Library of Congress (`draft-registration-1917`), with no living private person as its subject; not an AI picture"
+  },
+  {
+   "question": "2025-126",
+   "from": "NONE",
+   "to": "SYMBOL",
+   "on": "2026-11-28",
+   "reason": "a historical national holiday parade (Memorial Day, 1925); national holidays are SYMBOL in the plan: a federal public-domain photo from the Library of Congress (`memorial-day-parade-1925`), with no living private person as its subject; not an AI picture"
+  }
+ ],
  "classes": {
   "2008-001": "DOCUMENT",
   "2008-002": "DOCUMENT",
@@ -107,7 +242,7 @@
   "2025-004": "DOCUMENT",
   "2025-005": "CONCEPT",
   "2025-006": "DOCUMENT",
-  "2025-007": "NONE",
+  "2025-007": "NUMBER",
   "2025-008": "DOCUMENT",
   "2025-009": "DOCUMENT",
   "2025-010": "CONCEPT",
@@ -121,13 +256,13 @@
   "2025-018": "PLACE",
   "2025-019": "PLACE",
   "2025-020": "PLACE",
-  "2025-021": "NONE",
-  "2025-022": "NONE",
+  "2025-021": "NUMBER",
+  "2025-022": "NUMBER",
   "2025-023": "DYNAMIC",
-  "2025-024": "NONE",
-  "2025-025": "NONE",
+  "2025-024": "NUMBER",
+  "2025-025": "NUMBER",
   "2025-026": "CONCEPT",
-  "2025-027": "NONE",
+  "2025-027": "NUMBER",
   "2025-028": "CONCEPT",
   "2025-029": "DYNAMIC",
   "2025-030": "DYNAMIC",
@@ -136,26 +271,26 @@
   "2025-033": "CONCEPT",
   "2025-034": "CONCEPT",
   "2025-035": "CONCEPT",
-  "2025-036": "NONE",
+  "2025-036": "NUMBER",
   "2025-037": "CONCEPT",
   "2025-038": "DYNAMIC",
   "2025-039": "DYNAMIC",
-  "2025-040": "NONE",
-  "2025-041": "NONE",
-  "2025-042": "NONE",
-  "2025-043": "NONE",
-  "2025-044": "NONE",
+  "2025-040": "EVENT",
+  "2025-041": "EVENT",
+  "2025-042": "EVENT",
+  "2025-043": "EVENT",
+  "2025-044": "EVENT",
   "2025-045": "NONE",
-  "2025-046": "NONE",
+  "2025-046": "EVENT",
   "2025-047": "CONCEPT",
-  "2025-048": "NONE",
+  "2025-048": "EVENT",
   "2025-049": "CONCEPT",
   "2025-050": "PLACE",
   "2025-051": "CONCEPT",
   "2025-052": "PLACE",
-  "2025-053": "NONE",
-  "2025-054": "NONE",
-  "2025-055": "NONE",
+  "2025-053": "NUMBER",
+  "2025-054": "NUMBER",
+  "2025-055": "NUMBER",
   "2025-056": "CONCEPT",
   "2025-057": "DYNAMIC",
   "2025-058": "CONCEPT",
@@ -172,7 +307,7 @@
   "2025-069": "CONCEPT",
   "2025-070": "CONCEPT",
   "2025-071": "CONCEPT",
-  "2025-072": "NONE",
+  "2025-072": "EVENT",
   "2025-073": "EVENT",
   "2025-074": "NONE",
   "2025-075": "NONE",
@@ -226,7 +361,7 @@
   "2025-123": "SYMBOL",
   "2025-124": "CONCEPT",
   "2025-125": "SYMBOL",
-  "2025-126": "NONE",
+  "2025-126": "SYMBOL",
   "2025-127": "SYMBOL",
   "2025-128": "SYMBOL"
  }

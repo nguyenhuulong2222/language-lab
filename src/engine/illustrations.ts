@@ -17,10 +17,11 @@
  */
 import CLASSES_JSON from "../../data/images/question-classes.json" with { type: "json" };
 import ILLUSTRATIONS_JSON from "../../data/images/illustrations-manifest.json" with { type: "json" };
-export type PictureClass = "PERSON" | "PLACE" | "DOCUMENT" | "EVENT" | "SYMBOL" | "CONCEPT" | "DYNAMIC" | "NONE";
-export const PICTURE_CLASSES: readonly PictureClass[] = ["PERSON", "PLACE", "DOCUMENT", "EVENT", "SYMBOL", "CONCEPT", "DYNAMIC", "NONE"];
+/** NUMBER: the answer is a number or a length of time; only a diagram drawn by code from the official answer. */
+export type PictureClass = "PERSON" | "PLACE" | "DOCUMENT" | "EVENT" | "SYMBOL" | "CONCEPT" | "NUMBER" | "DYNAMIC" | "NONE";
+export const PICTURE_CLASSES: readonly PictureClass[] = ["PERSON", "PLACE", "DOCUMENT", "EVENT", "SYMBOL", "CONCEPT", "NUMBER", "DYNAMIC", "NONE"];
 /** Classes that must never get an AI illustration. */
-export const NO_AI_CLASSES: readonly PictureClass[] = ["PERSON", "EVENT", "DOCUMENT", "DYNAMIC"];
+export const NO_AI_CLASSES: readonly PictureClass[] = ["PERSON", "EVENT", "DOCUMENT", "NUMBER", "DYNAMIC"];
 export interface QuestionClasses {
   classes: Record<string, PictureClass>;
 }
