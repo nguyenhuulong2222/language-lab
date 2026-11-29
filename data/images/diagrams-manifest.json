@@ -262,7 +262,7 @@
    "width": 1200,
    "height": 598,
    "bytes": 19182,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "senate-100-seats",
@@ -285,7 +285,7 @@
    "width": 1200,
    "height": 568,
    "bytes": 40058,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "senate-term-6-years",
@@ -308,7 +308,7 @@
    "width": 1200,
    "height": 520,
    "bytes": 8558,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "house-435-seats",
@@ -331,7 +331,7 @@
    "width": 1200,
    "height": 760,
    "bytes": 91360,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "house-term-2-years",
@@ -354,7 +354,7 @@
    "width": 1200,
    "height": 520,
    "bytes": 7126,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "senators-per-state",
@@ -377,7 +377,7 @@
    "width": 1200,
    "height": 568,
    "bytes": 29502,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "president-term-4-years",
@@ -400,7 +400,7 @@
    "width": 1200,
    "height": 520,
    "bytes": 8814,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "supreme-court-9-seats",
@@ -423,7 +423,7 @@
    "width": 1200,
    "height": 620,
    "bytes": 7706,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "supreme-court-5-justices",
@@ -446,7 +446,7 @@
    "width": 1200,
    "height": 620,
    "bytes": 7894,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "justices-for-life",
@@ -469,7 +469,7 @@
    "width": 1200,
    "height": 480,
    "bytes": 6142,
-   "reviewed": false
+   "reviewed": true
   }
  ]
 }

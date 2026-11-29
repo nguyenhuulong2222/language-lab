@@ -112,7 +112,7 @@ describe("checkDiagramData refuses", () => {
 describe("the NUMBER diagrams (seats and terms, drawn from the official answer)", () => {
   const answers = new Map(ANSWERS_2025.entries.map((e) => [e.id, e.acceptedAnswers]));
   const numbersIn = (text: string) => text.match(/\d+/g) ?? [];
-  it("are paired with NUMBER questions only, start unreviewed and credit the USCIS answer", () => {
+  it("are paired with NUMBER questions only and credit the USCIS answer", () => {
     for (const n of NUMBER_DIAGRAMS) {
       const d = DIAGRAMS.images.find((x) => x.id === n.id)!;
       expect(d, n.id).toBeDefined();
@@ -121,8 +121,23 @@ describe("the NUMBER diagrams (seats and terms, drawn from the official answer)"
       expect(d.creditLine).toBe("Drawn from the official USCIS answer");
       expect(d.drawnFrom?.[0]).toContain("https://www.uscis.gov/");
     }
-    // Owner review: none is shown before it is approved, so none is reviewed in this commit.
-    expect(NUMBER_DIAGRAMS.map((n) => DIAGRAMS.images.find((x) => x.id === n.id)!.reviewed)).toEqual(NUMBER_DIAGRAMS.map(() => false));
+  });
+  it("are approved by the owner (2026-11-29), and each file is still the approved one", async () => {
+    // The files' bytes, as base64 data URLs (Vite's ?inline), hashed with Web Crypto.
+    const inline = import.meta.glob("../../../public/images/diagrams/*.webp", { eager: true, query: "?inline", import: "default" }) as Record<string, string>;
+    const bytesOf = (file: string) => {
+      const url = Object.entries(inline).find(([k]) => k.endsWith(`/${file}`))?.[1] ?? "";
+      return Uint8Array.from(atob(url.slice(url.indexOf(",") + 1)), (c) => c.charCodeAt(0));
+    };
+    for (const n of NUMBER_DIAGRAMS) {
+      const d = DIAGRAMS.images.find((x) => x.id === n.id)!;
+      expect(d.reviewed, n.id).toBe(true);
+      // A redrawn file would need a new review: its SHA-256 must be the one recorded in the manifest.
+      const bytes = bytesOf(d.file);
+      expect(bytes.length, n.id).toBe(d.bytes);
+      const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+      expect(hash, n.id).toBe(d.sha256);
+    }
   });
   it("use no number that is not in the question's official answer, in the picture or its texts", () => {
     for (const n of NUMBER_DIAGRAMS) {

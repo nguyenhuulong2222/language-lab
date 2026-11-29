@@ -32,7 +32,7 @@ import {
   type PracticeState,
 } from "../engine/practice-flow";
 import { useT } from "../i18n/react";
-import { officialNumber } from "./question-number";
+import { randomTileCandidates } from "./random-question";
 import { HelpSessionProvider } from "./help-session";
 import { useSettings } from "./settings";
 import { OfficerVoiceProvider } from "./voice/officer-voice";
@@ -291,12 +291,9 @@ export function Screen({
       const loaded = env.answerKey("2025");
       if (loaded.status !== "ready") return null;
       const questions = studyQuestions(loaded.key);
-      // Only questions that have a picture (a federal picture or a reviewed diagram).
-      // Never the question shown now (unless it is the only one).
-      const all = questions.flatMap((entry, i) => {
-        const picture = pictureForQuestion(entry.id);
-        return picture === null ? [] : [{ entry, number: officialNumber(entry.id) ?? i + 1, picture }];
-      });
+      // Only questions that have a picture (a federal picture or a reviewed diagram), never one whose
+      // picture states the answer (NUMBER diagrams). Never the question shown now (unless it is the only one).
+      const all = randomTileCandidates(questions);
       const withPicture = all.length > 1 ? all.filter((q) => q.entry.id !== exclude) : all;
       if (withPicture.length === 0) return null;
       // Not the practice's seed: this tile is not part of a practice, and must not change its officer or questions.

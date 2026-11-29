@@ -743,3 +743,8 @@ without loosening the rights rules. Each change of class is in `data/images/ques
   the Europeans, the people taken and sold as slaves, a U.S. military conflict after September 11, 2001,
   and American Indian tribes are sensitive subjects: no AI picture and no quick pick. 2025-116 keeps its
   class EVENT and its open note in `docs/image-todo.md`; the other three stay NONE.
+- **Owner review (Long, 2026-11-29):** the 10 NUMBER diagrams are approved (`reviewed: true`; a test
+  checks each file's SHA-256 against the manifest, so a redrawn file would need a new review) and the 9
+  new photo pairings are marked OK in `docs/image-review.md`; `needsHumanReview` of the mapping is
+  unchanged. The Home random-question tile never picks a NUMBER question (`src/ui/random-question.ts`),
+  because its diagram states the answer and the tile keeps the answers hidden until asked.

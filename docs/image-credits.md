@@ -630,7 +630,7 @@ Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Ce
 - **Credit line:** Drawn from the official USCIS answer
 - **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
 - **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 7 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
-- **Reviewed by the owner:** not yet (not shown)
+- **Reviewed by the owner:** yes (shown in the app)
 - **Used for questions:** 2025-007
 
 ## The seats of the U.S. Senate
@@ -639,7 +639,7 @@ Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Ce
 - **Credit line:** Drawn from the official USCIS answer
 - **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
 - **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 21 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
-- **Reviewed by the owner:** not yet (not shown)
+- **Reviewed by the owner:** yes (shown in the app)
 - **Used for questions:** 2025-021
 
 ## The term of a U.S. senator
@@ -648,7 +648,7 @@ Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Ce
 - **Credit line:** Drawn from the official USCIS answer
 - **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
 - **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 22 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
-- **Reviewed by the owner:** not yet (not shown)
+- **Reviewed by the owner:** yes (shown in the app)
 - **Used for questions:** 2025-022
 
 ## The voting seats of the House of Representatives
@@ -657,7 +657,7 @@ Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Ce
 - **Credit line:** Drawn from the official USCIS answer
 - **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
 - **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 24 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
-- **Reviewed by the owner:** not yet (not shown)
+- **Reviewed by the owner:** yes (shown in the app)
 - **Used for questions:** 2025-024
 
 ## The term of a member of the House of Representatives
@@ -666,7 +666,7 @@ Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Ce
 - **Credit line:** Drawn from the official USCIS answer
 - **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
 - **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 25 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
-- **Reviewed by the owner:** not yet (not shown)
+- **Reviewed by the owner:** yes (shown in the app)
 - **Used for questions:** 2025-025
 
 ## The senators of each state
@@ -675,7 +675,7 @@ Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Ce
 - **Credit line:** Drawn from the official USCIS answer
 - **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
 - **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 27 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
-- **Reviewed by the owner:** not yet (not shown)
+- **Reviewed by the owner:** yes (shown in the app)
 - **Used for questions:** 2025-027
 
 ## The term of the President
@@ -684,7 +684,7 @@ Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Ce
 - **Credit line:** Drawn from the official USCIS answer
 - **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
 - **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 36 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
-- **Reviewed by the owner:** not yet (not shown)
+- **Reviewed by the owner:** yes (shown in the app)
 - **Used for questions:** 2025-036
 
 ## The seats of the Supreme Court
@@ -693,7 +693,7 @@ Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Ce
 - **Credit line:** Drawn from the official USCIS answer
 - **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
 - **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 53 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
-- **Reviewed by the owner:** not yet (not shown)
+- **Reviewed by the owner:** yes (shown in the app)
 - **Used for questions:** 2025-053
 
 ## The justices usually needed to decide a case
@@ -702,7 +702,7 @@ Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Ce
 - **Credit line:** Drawn from the official USCIS answer
 - **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
 - **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 54 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
-- **Reviewed by the owner:** not yet (not shown)
+- **Reviewed by the owner:** yes (shown in the app)
 - **Used for questions:** 2025-054
 
 ## How long Supreme Court justices serve
@@ -711,7 +711,7 @@ Maps and the 50-star flag drawn by `tools/images/draw-diagrams.mjs` from U.S. Ce
 - **Credit line:** Drawn from the official USCIS answer
 - **Legal basis:** U.S. Government work, public domain (17 U.S.C. §105)
 - **Drawn from:** USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 55 (https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf)
-- **Reviewed by the owner:** not yet (not shown)
+- **Reviewed by the owner:** yes (shown in the app)
 - **Used for questions:** 2025-055
 
 # AI-generated illustrations
