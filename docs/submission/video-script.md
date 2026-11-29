@@ -1,13 +1,21 @@
 # Demo video — script and shot list
 
 Version 2, 2026-11-29 (replaces the version of 2026-11-20, written before the redesign, the Study
-library and the new pictures). Target length **2:40** (hard cap for this script 2:45; Devpost limit
-3:00). The app is recorded on an iPhone in Safari at <https://lab.formn400.org> (backup
-<https://language-lab-ade.pages.dev>). The last 28 seconds are a screen recording of the GitHub
+library and the new pictures), synced with the final video on 2026-11-29. Planned length **2:40**
+(hard cap for this script 2:45; Devpost limit 3:00); the final video is 2:43. The plan was to record
+the app on an iPhone in Safari at <https://lab.formn400.org>; the final video used automated
+iPhone-sized captures instead (see below). The last 31 seconds are a screen recording of the GitHub
 repository on a computer. Labels in quotes are the exact English text of the app, taken from
 `src/i18n/locales/en.json`; the key is given where it helps. The narration alone, in short lines for
 reading aloud, is in `docs/submission/video-narration.txt`; the YouTube text is in
 `docs/submission/video-youtube.md`.
+
+**The final video** (<https://youtu.be/rgqDDvORAFg>, 2:43.3) was assembled
+with scripts outside this repository (`kiroween-video/`). The screens are automated captures of the
+live app in WebKit (Safari's engine) at iPhone size, 390 × 844; **no clips filmed on an iPhone were
+used**. Headless WebKit has no microphone, so **every answer in the demo is typed** (the screens show
+"You typed" and "What you typed"). The narration is Google Gemini text-to-speech (AI-generated,
+disclosed on YouTube). The shot list below is the plan; the narration section is the final text.
 
 Every claim below was checked on 2026-11-29 against the code on `main` (39bf682) and the live site.
 The live site serves the same build: lab.formn400.org and the backup both load
@@ -16,7 +24,7 @@ in "Claims and evidence" below. Where a shot depends on speech recognition, the 
 question, "Fallbacks" says what to do if it does not happen.
 
 **Edit order is not recording order.** Record the full practice test in one go (setup, N-400,
-reading, writing, civics, report) and cut it into the shots at 0:50, 1:05, 1:16 and 1:47. Record the
+reading, writing, civics, report) and cut it into the shots at 0:50, 1:05, 1:16 and 1:49. Record the
 exceptions (1:31) and the AI coach (1:55) afterwards, each from Home.
 
 ## Shot list
@@ -26,55 +34,63 @@ exceptions (1:31) and the AI coach (1:55) afterwards, each from Home.
 | 0:00–0:14 | A printed copy of the public USCIS civics questions on a table (no faces, no hands with rings or tattoos, no real documents), then the phone on Home: "Welcome to Language Lab" | "Practicing for the citizenship interview, alone" |
 | 0:14–0:30 | Home, top: "Choose a language" lists each language under its own name. Tap "Tiếng Việt": the interface changes at once and the notice "Giao diện dịch bằng AI" shows with the English line "Translated by AI. It may have mistakes. The English is correct." Tap "English" to switch back. Scroll once over the tiles: "Practice test", "Study" (the figure 120 and four small pictures, "See all"), "65/20 questions", "Go to #", "Random question" | "10 interface languages, each translation marked as AI" |
 | 0:30–0:50 | Tap "Study". The library: "Civics test 2025", "120 questions", "Official USCIS answers, with pictures", and the line "8 of the 128 questions have answers that change… They are not shown here." Chips "All 120", "With pictures". Scroll slowly through the cards to 21, 22 and 24 (number badges; there is no card 23). Tap card 24: Detail shows "QUESTION 24", the pill "24 / 128" and the seats diagram. Tap "‹ 120 questions" | "Official USCIS numbers. 115 of 120 questions have a picture" |
-| 0:50–1:05 | Home, "Practice test". "Set up your practice": "Choose a practice person": "Aurora Thistlewood" ("Fictional practice profile"); "Practice as if the N-400 was filed…": "On or after October 20, 2025"; "Who is practicing?": "Most people"; "Start practice". "Would you like to use the AI coach?": "No, practice without AI". First N-400 question: "Play the question" (the line "AI-generated voice · Officer …" shows); "Tap to speak", answer aloud as Aurora; "We heard you. Check the words, change them if you like, then send."; "Save answer and continue". Next question: type the answer in "Your answer, as Aurora Thistlewood"; "Save answer and continue" | "Speak or type. Typing always works" |
+| 0:50–1:05 | Home, "Practice test". "Set up your practice": "Choose a practice person": "Aurora Thistlewood" ("Fictional practice profile"); "Practice as if the N-400 was filed…": "On or after October 20, 2025"; "Who is practicing?": "Most people"; "Start practice". "Would you like to use the AI coach?": "No, practice without AI". First N-400 question: "Play the question" (the line "AI-generated voice · Officer …" shows); "Tap to speak", answer aloud as Aurora; "We heard you. Check the words, change them if you like, then send."; "Save answer and continue". Next question: type the answer in "Your answer, as Aurora Thistlewood"; "Save answer and continue" | "Type or speak. Typing always works" |
 | 1:05–1:16 | Reading: "Read this sentence". Read it aloud with one word's ending changed (for "A citizen can vote." say "citizens"; for "Who elects the President?" say "elect"). "Check my reading": "This counts." and the note "You said “citizens”. The sentence says “citizen”. This still counts." | "A near miss is explained, and still counts" |
 | 1:16–1:31 | Civics (after writing, cut): "Question 1 of 20". Answer aloud, "Check my answer": "This counts", "Your answer matches an official answer.", "Official answers", then the picture appears under them with its caption | "Checked against the USCIS answer key. AI never scores civics" |
-| 1:31–1:47 | Home, scroll to "Who is practicing?": four cards, "Most people", "50 or older, green card for 20 years or more (50/20)", "55 or older, green card for 15 years or more (55/15)", "65 or older, green card for 20 years or more (65/20)". Tap 65/20: the Reading and Writing tiles now say "Not required for 65/20". Tap "Civics": setup has 65/20 chosen and says it "asks 10 of the 20 questions marked with a star (*)"; "Start practice": "Question 1 of 10" | "50/20, 55/15 and 65/20: the USCIS exceptions" |
-| 1:47–1:55 | The report of the full practice test from 0:50: "Practice report", the title ("Well done. Each part reached the practice goal." or "A few things to review"), "How each part went" with "You reached the practice goal" or "Practice this again" on each part, then the disclaimer | "A practice report, never pass or fail" |
-| 1:55–2:12 | Home, "N-400 interview" (badge "AI"). Choose "Juniper Hale", "Start practice". "Would you like to use the AI coach?": "Use the AI coach". The notice "Before you turn on the AI coach" opens; hold on its title and the two buttons, then "Turn on the AI coach". Type a short answer as Juniper, "Save answer and continue", "Getting AI feedback…", then the feedback marked "AI-generated feedback": the clarity label (for example "Easy to understand"), "Tip about your English:" and "A practice follow-up question:" | "Optional AI coach: nothing is sent before you agree" |
-| 2:12–2:40 | Computer screen recording of <https://github.com/nguyenhuulong2222/language-lab>, zoomed so the file view fills the frame: `.kiro/steering/` then `content-safety.md`; `.kiro/specs/interview-coach/requirements.md` scrolled to the heading "Analyze Requirements"; `.kiro/hooks/`; `.kiro/agents/`. End on the live address <https://lab.formn400.org> as a caption | "Built with Kiro: steering, specs, hooks and custom agents" |
+| 1:31–1:49 | Home, scroll to "Who is practicing?": four cards, "Most people", "50 or older, green card for 20 years or more (50/20)", "55 or older, green card for 15 years or more (55/15)", "65 or older, green card for 20 years or more (65/20)". Tap 65/20: the Reading and Writing tiles now say "Not required for 65/20". Tap "Civics": setup has 65/20 chosen and says it "asks 10 of the 20 questions marked with a star (*)"; "Start practice": "Question 1 of 10" | "50/20, 55/15 and 65/20: the USCIS exceptions" |
+| 1:49–1:57 | The report of the full practice test from 0:50: "Practice report", the title ("Well done. Each part reached the practice goal." or "A few things to review"), "How each part went" with "You reached the practice goal" or "Practice this again" on each part, then the disclaimer | "A practice report, never pass or fail" |
+| 1:57–2:12 | Home, "N-400 interview" (badge "AI"). Choose "Juniper Hale", "Start practice". "Would you like to use the AI coach?": "Use the AI coach". The notice "Before you turn on the AI coach" opens; hold on its title and the two buttons, then "Turn on the AI coach". Type a short answer as Juniper, "Save answer and continue", "Getting AI feedback…", then the feedback marked "AI-generated feedback": the clarity label (for example "Easy to understand"), "Tip about your English:" and "A practice follow-up question:" | "Optional AI coach: nothing is sent before you agree" |
+| 2:12–2:43 | Computer screen recording of <https://github.com/nguyenhuulong2222/language-lab>, zoomed so the file view fills the frame: `.kiro/steering/` then `content-safety.md`; `.kiro/specs/interview-coach/requirements.md` scrolled to the heading "Analyze Requirements"; `.kiro/hooks/`; `.kiro/agents/`. End on the live address <https://lab.formn400.org> as a caption | "Built with Kiro: steering, specs, hooks and custom agents" |
 
-## Narration (about 370 words at a calm pace)
+## Narration (as in the final video: 364 words, 2:43)
 
 **0:00** Many older immigrants prepare for the citizenship interview alone, with a printed list of
 questions. What they need is practice out loud: hear a question, answer it, and know if the answer
 counts.
 
-**0:14** Language Lab is a free practice booth on your phone, with no account. The interface comes in
-ten languages, and every translation is marked as made by AI. The questions stay in English, as in
-the real interview.
+**0:14** Language Lab is a free practice booth on your phone, with no account. The interface comes
+in ten languages, and every translation is marked as made by AI. The questions stay in English, as
+in the real interview.
 
 **0:30** The study library lists every question of the 2025 test with its official USCIS number. One
-hundred fifteen of the one hundred twenty have a picture: public-domain photos from federal
-archives, diagrams drawn from official data, or illustrations labelled as AI. Four sensitive
-questions have none, on purpose.
+hundred fifteen of the one hundred twenty have a picture: federal public-domain photos, diagrams
+from official data, or illustrations labelled as AI.
 
 **0:50** The practice test follows the real interview. You practice as a made-up person, so you
-never share your own details. Listen to the question, then answer by voice, or by typing.
+never share your own details. Listen to the question, then say your answer or type it. In this demo
+the answers are typed.
 
-**1:05** For reading, the app compares your words with the sentence. Here I changed the ending of one
-word. The app explains the difference, and it still counts.
+**1:05** For reading, the app compares your words with the sentence. Here I typed one word with a
+different ending. The app explains it, and it still counts.
 
-**1:16** Civics answers are checked against the USCIS answer key. AI never decides if a civics answer
-is right. The picture comes only after you answer, so it cannot give the answer away.
+**1:16** Civics answers are checked against the USCIS answer key. AI never decides if a civics
+answer is right. The picture comes only after you answer, so it cannot give the answer away.
 
-**1:31** USCIS has three age exceptions: fifty with twenty years as a permanent resident, fifty-five
-with fifteen, and sixty-five with twenty. Each skips the English test. At sixty-five with twenty
-years, civics asks ten of the twenty starred questions.
+**1:31** USCIS has three age exceptions: fifty and twenty years with a green card, fifty-five and
+fifteen, sixty-five and twenty. Each skips the English test. At sixty-five and twenty, civics asks
+ten starred questions.
 
-**1:47** At the end comes a practice report. It never says pass or fail. It shows what to practice
+**1:49** At the end comes a practice report. It never says pass or fail. It shows what to practice
 next.
 
-**1:55** The N-400 part has an optional AI coach. A notice first explains that only the words of your
-answer are sent, and only after you agree. The coach gives one tip on your English. It never scores
-you.
+**1:57** The N-400 part has an optional AI coach. A notice first explains that only the words of
+your answer are sent, and only after you agree. The coach gives one tip on your English. It never
+scores you.
 
-**2:12** We built Language Lab with Kiro. Steering files set the rules first: fictional profiles only,
-and AI never scores civics. Each feature began as a spec, and the requirements review caught problems,
-such as earlier answers being sent to the AI. Hooks ran the checks on every save and
+**2:12** We built Language Lab with Kiro. Steering files set the rules first: fictional profiles
+only, and AI never scores civics. Each feature began as a spec, and the requirements review caught a
+privacy problem early: earlier answers would have gone to the AI. Hooks ran checks on every save and
 blocked secret files. Two custom agents reviewed each change.
 
-**2:36** Language Lab. Practice out loud, at your own pace.
+**2:39** Language Lab. Practice out loud, at your own pace.
+
+The five changes from version 2 of this script (owner-approved, recorded in
+`kiroween-video/narration/changes.md`): 0:30 shortened (the "four sensitive questions" sentence
+was cut); 0:50 "say your answer or type it. In this demo the answers are typed."; 1:05 "Here I
+typed one word with a different ending. The app explains it"; 1:31 shortened ("fifty and twenty
+years with a green card…", "ten starred questions"); 2:12 "the requirements review caught a
+privacy problem early: earlier answers would have gone to the AI". The 0:50 caption became "Type or
+speak. Typing always works".
 
 ## Claims and evidence
 
@@ -88,7 +104,7 @@ Each claim the video makes, on screen or in the narration, with where it was che
 | Study library: "120 questions", official USCIS numbers, "24 / 128", no card 23 | 2025 key has 128 entries, 8 with answers that change (2025-023, 029, 030, 038, 039, 057, 061, 062), so Study lists 120 (`studyQuestions()` in `src/ui/screens/StudyScreen.tsx`). Numbers come from the id (`src/ui/question-number.ts`). Tests in `src/ui/__tests__/study-library.test.tsx`: "card 24 shows 24 and the 2025-024 question, though 23 is left out" and "Go to 23 explains why…; Go to 24 opens 2025-024, '24 / 128'" |
 | 115 of the 120 listed 2025 questions have a picture | Counted with the app's own `pictureForQuestion()` and `illustrationForQuestion()` over `studyQuestions()` (a throwaway test, deleted after the count): 72 federal photos, 12 diagrams, 31 AI illustrations, 5 with none. The brief's "about 119" was too high |
 | The three kinds of picture | Federal public-domain photos: `data/images/manifest.json` (rights line of each record, accepted by `acceptableRights()` in `src/engine/question-images.ts`); of the 72 questions with one, the photos come from the Library of Congress (40 questions), the Smithsonian, CC0 (15), the National Archives (14) and the National Park Service (3). Diagrams drawn by code: `data/images/diagrams-manifest.json`, 10 from the official USCIS answers (seats, terms; `tools/images/number-diagrams.mjs`) and, for 2025, the 13-states map (Census Bureau data) and the 50-star flag (the flag code); all reviewed. AI illustrations: `data/images/illustrations-manifest.json`, CONCEPT questions only, each shown with the visible label "AI-generated illustration" (`illustration.label`, `QuestionPicture.tsx`) |
-| "Four sensitive questions have none, on purpose" | 2025-074 (who lived in America before the Europeans), 2025-075 (the people taken and sold as slaves), 2025-116 (a conflict after September 11, 2001) and 2025-117 (an American Indian tribe): `docs/decisions-log.md` section U, "Left without a picture on purpose". The fifth question without one, 2025-045 (who appoints federal judges), has none because no fitting federal photo was found (same section); the narration does not call it deliberate |
+| "Four sensitive questions have none, on purpose" (in version 2 of the narration; cut from the final video for length) | 2025-074 (who lived in America before the Europeans), 2025-075 (the people taken and sold as slaves), 2025-116 (a conflict after September 11, 2001) and 2025-117 (an American Indian tribe): `docs/decisions-log.md` section U, "Left without a picture on purpose". The fifth question without one, 2025-045 (who appoints federal judges), has none because no fitting federal photo was found (same section); the narration does not call it deliberate |
 | Practice as a made-up person | `data/practice/profiles.json` (`isFictional: true`: Aurora Thistlewood, Juniper Hale, Rowan Pike); each shows "Fictional practice profile" (`common.fictional`); `home.lead`; content-safety rule 1. The optional "Use my name" card is not shown in the video |
 | Listen, then speak or type; typing always works | `audio.play` "Play the question", `audio.aiVoice.officer1/2/3`; `voice.say` "Tap to speak"; `home.how.2.text` "Say your answer, or type it. Typing always works."; every speech error message ends with "type your answer" (`voice.unsupported`, `voice.nothingHeard`, `voice.error`) |
 | A reading near miss is explained and still counts | `sameInflection()` in `src/engine/sentence-compare.ts` (plural and -s endings, words of 3 letters or more, `pluralMinLetters` in `data/practice/practice-config.json`); message `compare.note.variant.said` "You said “{said}”. The sentence says “{expected}”. This still counts." |

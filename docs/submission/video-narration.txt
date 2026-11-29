@@ -1,92 +1,82 @@
-LANGUAGE LAB - NARRATION (read slowly; about 370 words; 2:40)
-Pause at each blank line. Each [time] is where the line starts in the edit.
+LANGUAGE LAB - NARRATION, as in the final video (2:43; https://youtu.be/rgqDDvORAFg)
+Synced 2026-11-29 with the final cut: the text of kiroween-video/narration/segments.json and the
+start times of kiroween-video/out/timeline.json. The voice in the video is Google Gemini
+text-to-speech (AI-generated). Every answer in the demo is typed; no iPhone clips were used.
+Pause at each blank line. Each [time] is where the line starts in the video.
 
 [0:00]
-Many older immigrants prepare
-for the citizenship interview alone,
-with a printed list of questions.
+Many older immigrants prepare for the citizenship
+interview alone, with a printed list of questions.
 What they need is practice out loud:
-hear a question, answer it,
-and know if the answer counts.
+hear a question, answer it, and know if the answer
+counts.
 
 [0:14]
-Language Lab is a free practice booth
-on your phone, with no account.
-The interface comes in ten languages,
-and every translation is marked as made by AI.
-The questions stay in English,
-as in the real interview.
+Language Lab is a free practice booth on your phone,
+with no account.
+The interface comes in ten languages, and every
+translation is marked as made by AI.
+The questions stay in English, as in the real interview.
 
 [0:30]
-The study library lists every question
-of the 2025 test
+The study library lists every question of the 2025 test
 with its official USCIS number.
-One hundred fifteen of the one hundred twenty
-have a picture:
-public-domain photos from federal archives,
-diagrams drawn from official data,
-or illustrations labelled as AI.
-Four sensitive questions have none, on purpose.
+One hundred fifteen of the one hundred twenty have a
+picture:
+federal public-domain photos, diagrams from official
+data, or illustrations labelled as AI.
 
 [0:50]
 The practice test follows the real interview.
-You practice as a made-up person,
-so you never share your own details.
-Listen to the question,
-then answer by voice,
-or by typing.
+You practice as a made-up person, so you never share
+your own details.
+Listen to the question, then say your answer or type it.
+In this demo the answers are typed.
 
 [1:05]
-For reading, the app compares your words
-with the sentence.
-Here I changed the ending of one word.
-The app explains the difference,
-and it still counts.
+For reading, the app compares your words with the
+sentence.
+Here I typed one word with a different ending.
+The app explains it, and it still counts.
 
 [1:16]
-Civics answers are checked
-against the USCIS answer key.
-AI never decides
-if a civics answer is right.
-The picture comes only after you answer,
-so it cannot give the answer away.
+Civics answers are checked against the USCIS answer key.
+AI never decides if a civics answer is right.
+The picture comes only after you answer, so it cannot
+give the answer away.
 
 [1:31]
 USCIS has three age exceptions:
-fifty with twenty years as a permanent resident,
-fifty-five with fifteen,
-and sixty-five with twenty.
+fifty and twenty years with a green card, fifty-five and
+fifteen, sixty-five and twenty.
 Each skips the English test.
-At sixty-five with twenty years,
-civics asks ten of the twenty starred questions.
+At sixty-five and twenty, civics asks ten starred
+questions.
 
-[1:47]
+[1:49]
 At the end comes a practice report.
 It never says pass or fail.
 It shows what to practice next.
 
-[1:55]
+[1:57]
 The N-400 part has an optional AI coach.
-A notice first explains
-that only the words of your answer are sent,
-and only after you agree.
+A notice first explains that only the words of your
+answer are sent, and only after you agree.
 The coach gives one tip on your English.
 It never scores you.
 
 [2:12]
 We built Language Lab with Kiro.
 Steering files set the rules first:
-fictional profiles only,
-and AI never scores civics.
-Each feature began as a spec,
-and the requirements review caught problems,
-such as earlier answers being sent to the AI.
-Hooks ran the checks on every save
-and blocked secret files.
+fictional profiles only, and AI never scores civics.
+Each feature began as a spec, and the requirements
+review caught a privacy problem early:
+earlier answers would have gone to the AI.
+Hooks ran checks on every save and blocked secret files.
 Two custom agents reviewed each change.
 
-[2:36]
+[2:39]
 Language Lab.
 Practice out loud, at your own pace.
 
-[2:40] END
+[2:43] END
