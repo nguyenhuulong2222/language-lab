@@ -4,33 +4,45 @@
 
 Live: <https://lab.formn400.org> (backup: <https://language-lab-ade.pages.dev>, the same Cloudflare
 Pages project; features of a branch appear there after it is merged and deployed). The full guide is [`docs/judge-guide.md`](docs/judge-guide.md).
+Demo video (2:43): <https://youtu.be/rgqDDvORAFg>.
 
-A 3-minute path:
-
-1. **Home**: the welcome, "How it works" and the disclaimer.
-2. **AI coach**: "Practice the N-400 interview with an AI coach", pick a fictional profile, "Start
-   practice". The consent notice opens first; nothing is sent until you press "Turn on the AI coach".
-   Without AI: "Cancel", then "No, practice without AI".
-3. **Full interview**: from Home, "Full practice interview": profile, filing date (2008 or 2025 test),
-   then N-400, reading, writing ("Show the sentence" if you cannot listen) and civics.
-4. **Report**: "Practice score reached" or "Worth reviewing" per part, never pass or fail, with the
-   disclaimer.
-5. **Study first**: page through the civics questions with official answers and pictures; not scored.
-6. **65/20**: "65/20 civics practice": 10 of the 20 starred questions, 6 correct for the practice
-   score (USCIS Policy Manual, Vol. 12, Part E, Ch. 2), with a link to the USCIS interpreter rule.
-7. **Language menu**: the globe button in the header; for example Tiếng Việt. Disclaimers, legal lines
-   and civics questions stay in English.
-
-Microphone: only "Say it" (speech recognition, in browsers that support it, such as Chrome, Edge or
-Safari) and "Record and compare" on the reading screen need one. Everything else, and every answer,
-works by typing. The AI coach is off by default and sends nothing until you confirm its notice.
-
+A 3-minute path (labels as the app shows them in English):
+1. **Home**: "Welcome to Language Lab". At the top, "Choose a language" lists each language under its
+   own name (10 in production; "More languages are in review."). Pick "Tiếng Việt" to see the AI
+   translation notice, then "English" again. From any screen, the globe button in the header (it
+   shows the current language, such as "EN") brings back the same list; "Aa" opens "Text size and
+   voice". Disclaimers, legal lines and civics questions stay in English.
+2. **Practice test** (the large tile): "Set up your practice": "Choose a practice person" (each one is a
+   "Fictional practice profile"), "Practice as if the N-400 was filed…" ("Before October 20, 2025" for
+   the 2008 test, "On or after October 20, 2025" for the 2025 test), "Start practice". At "Would you
+   like to use the AI coach?" choose "No, practice without AI". Then the N-400 questions ("Play the
+   question", "Tap to speak" or type, "Save answer and continue"), reading ("Check my reading"),
+   writing ("Check my writing"; "Show the sentence" if you cannot listen) and civics ("Check my
+   answer"; the picture appears only after the answer).
+3. **Report**: "Practice report", with "You reached the practice goal" or "Practice this again" for
+   each part, never pass or fail, and the disclaimer.
+4. **Study** (tile with the number of questions, "See all"): the library of every question with its
+   official USCIS number, "With pictures", "Go to question number"; open a card for "See the answers"
+   or "Test myself" ("Check"). Not scored. Home also has "Go to #" and "Random question".
+5. **AI coach**: under "Or practice one part", the "N-400 interview" tile (marked "AI"): choose a
+   person, "Start practice", then "Use the AI coach". The notice "Before you turn on the AI coach"
+   opens first; nothing is sent until you press "Turn on the AI coach" ("Cancel" goes back). The
+   feedback is marked "AI-generated feedback".
+6. **50/20, 55/15 and 65/20**: on Home, "Who is practicing?". With "65 or older, green card for 20 years
+   or more (65/20)", Reading and Writing say "Not required for 65/20", the "65/20 questions" tile opens
+   the starred questions, and "Civics" asks "Question 1 of 10": 10 of the 20 starred questions, 6
+   correct for the practice score (USCIS Policy Manual, Vol. 12, Part E, Ch. 2), with the link
+   "Exceptions and accommodations on uscis.gov".
+Microphone: only "Tap to speak" (speech recognition, in browsers that support it, such as Chrome, Edge
+or Safari) and "Record and compare" on the reading result need one. Everything else, and
+every answer, works by typing. The AI coach is off by default and sends nothing until you confirm its
+notice.
 ---
 
 **Free, voice-first practice for the U.S. naturalization interview.**
 
-The language-lab method (listen, speak, compare, repeat), in the clean navy-and-white style of
-formN400.org, the owner's separate site. Served at lab.formn400.org.
+The language-lab method (listen, speak, compare, repeat). Served at lab.formn400.org, a subdomain
+used only to host this app; formN400.org is the owner's separate, earlier project.
 
 Live: <https://lab.formn400.org> (backup: <https://language-lab-ade.pages.dev>; the production build, it
 shows this branch's work only after a deploy).
@@ -256,6 +268,6 @@ The MIT licence covers **this repository's code and its own text only**. Other m
 | Dependencies | Their own licences (runtime: React, React DOM, Scheduler, all MIT) |
 
 **Nothing in this repository grants any right to formN400.org or its content.** Language Lab contains no
-text, translation, data or design from formN400.org or the owner's separate N400 project. An earlier
+code, text, translation, data or images from formN400.org or the owner's separate N400 project. An earlier
 version of this repository imported civics translations from that project; they were removed (history
 still contains them, and they are not covered by this licence).

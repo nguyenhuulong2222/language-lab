@@ -1,5 +1,9 @@
 # Demo video — YouTube upload
 
+**Link:** <https://youtu.be/rgqDDvORAFg> (2:43). Checked 2026-11-29: YouTube's oEmbed answers with the
+title below, so the video is reachable; oEmbed answers for unlisted videos too, so the owner
+confirms that Visibility is Public.
+
 ## Title
 
 Language Lab: naturalization interview practice (Kiroween 2026)
