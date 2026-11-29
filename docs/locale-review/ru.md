@@ -427,6 +427,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.lib.more` | Show more questions | Показать ещё вопросы |
 | `study.lib.back` | {count} questions | {count} вопросов |
 | `study.lib.cardName` | Question {n}: {text} | Вопрос {n}: {text} |
+| `civics.youTyped` | You typed: {text} | Вы ввели: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

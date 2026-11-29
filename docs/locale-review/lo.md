@@ -427,6 +427,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.lib.more` | Show more questions | ສະແດງຄຳຖາມເພີ່ມ |
 | `study.lib.back` | {count} questions | {count} ຂໍ້ |
 | `study.lib.cardName` | Question {n}: {text} | ຂໍ້ {n}: {text} |
+| `civics.youTyped` | You typed: {text} | ທ່ານພິມວ່າ: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

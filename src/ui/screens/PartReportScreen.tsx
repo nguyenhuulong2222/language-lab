@@ -160,7 +160,8 @@ function PartBody({
           <section key={i} className="panel">
             <p className="progress-line">{t("partReport.sentence")}</p>
             <p lang="en">{item.sentence}</p>
-            <p className="progress-line">{report.part === "reading" ? t("partReport.said") : t("partReport.typed")}</p>
+            {/* How this attempt was given: reading can be spoken or typed; writing is always typed. */}
+            <p className="progress-line">{item.input === "voice" ? t("partReport.said") : t("partReport.typed")}</p>
             <p lang="en">{item.transcript === "" ? "…" : item.transcript}</p>
             <p>
               <Icon className={item.isCorrect ? "icon-inline" : "icon-inline icon-inline--attention"} />{" "}

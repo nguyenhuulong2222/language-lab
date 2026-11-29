@@ -30,6 +30,8 @@ export interface PartSentenceItem {
   sentence: string;
   /** What the user said or typed. */
   transcript: string;
+  /** How it was given: spoken ("voice") or typed. The report labels the row "You said" or "You typed". */
+  input: "voice" | "typed";
   /** 0 to 1. */
   accuracy: number;
   isCorrect: boolean;

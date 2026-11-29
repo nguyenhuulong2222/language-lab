@@ -427,3 +427,4 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.lib.more` | Show more questions | और प्रश्न दिखाएँ |
 | `study.lib.back` | {count} questions | {count} प्रश्न |
 | `study.lib.cardName` | Question {n}: {text} | प्रश्न {n}: {text} |
+| `civics.youTyped` | You typed: {text} | आपने टाइप किया: {text} |

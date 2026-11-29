@@ -686,6 +686,7 @@ export function createPracticeEngine(env: PracticeEnv): PracticeEngine {
           items: attempts.map((a) => ({
             sentence: byId.get(a.sentenceId)?.text ?? a.sentenceId,
             transcript: a.transcript,
+            input: a.input,
             accuracy: a.accuracy,
             isCorrect: a.isCorrect,
             assisted: a.assisted,

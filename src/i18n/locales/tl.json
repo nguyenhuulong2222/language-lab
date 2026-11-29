@@ -408,5 +408,6 @@
   "study.lib.filter.pictures": "May larawan",
   "study.lib.more": "Ipakita ang higit pang tanong",
   "study.lib.back": "{count} na tanong",
-  "study.lib.cardName": "Tanong {n}: {text}"
+  "study.lib.cardName": "Tanong {n}: {text}",
+  "civics.youTyped": "In-type ninyo: {text}"
 }

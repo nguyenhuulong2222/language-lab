@@ -408,5 +408,6 @@
   "study.lib.filter.pictures": "С картинками",
   "study.lib.more": "Показать ещё вопросы",
   "study.lib.back": "{count} вопросов",
-  "study.lib.cardName": "Вопрос {n}: {text}"
+  "study.lib.cardName": "Вопрос {n}: {text}",
+  "civics.youTyped": "Вы ввели: {text}"
 }

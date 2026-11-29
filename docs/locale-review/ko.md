@@ -427,6 +427,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.lib.more` | Show more questions | 질문 더 보기 |
 | `study.lib.back` | {count} questions | {count}개 질문 |
 | `study.lib.cardName` | Question {n}: {text} | {n}번 질문: {text} |
+| `civics.youTyped` | You typed: {text} | 입력하신 내용: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

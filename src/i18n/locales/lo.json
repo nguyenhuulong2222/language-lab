@@ -408,5 +408,6 @@
   "study.lib.filter.pictures": "ມີຮູບ",
   "study.lib.more": "ສະແດງຄຳຖາມເພີ່ມ",
   "study.lib.back": "{count} ຂໍ້",
-  "study.lib.cardName": "ຂໍ້ {n}: {text}"
+  "study.lib.cardName": "ຂໍ້ {n}: {text}",
+  "civics.youTyped": "ທ່ານພິມວ່າ: {text}"
 }

@@ -408,5 +408,6 @@
   "study.lib.filter.pictures": "ပုံပါသည်",
   "study.lib.more": "မေးခွန်းများ ထပ်ပြရန်",
   "study.lib.back": "မေးခွန်း {count} ခု",
-  "study.lib.cardName": "မေးခွန်း {n}: {text}"
+  "study.lib.cardName": "မေးခွန်း {n}: {text}",
+  "civics.youTyped": "သင်ရိုက်ထည့်ခဲ့သည်- {text}"
 }
