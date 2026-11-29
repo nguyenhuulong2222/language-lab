@@ -408,5 +408,6 @@
   "study.lib.filter.pictures": "Ak foto",
   "study.lib.more": "Montre plis kesyon",
   "study.lib.back": "{count} kesyon",
-  "study.lib.cardName": "Kesyon {n}: {text}"
+  "study.lib.cardName": "Kesyon {n}: {text}",
+  "civics.youTyped": "Ou te tape: {text}"
 }

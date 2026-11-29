@@ -427,6 +427,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.lib.more` | Show more questions | Xem thêm câu |
 | `study.lib.back` | {count} questions | {count} câu |
 | `study.lib.cardName` | Question {n}: {text} | Câu {n}: {text} |
+| `civics.youTyped` | You typed: {text} | Bạn đã gõ: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

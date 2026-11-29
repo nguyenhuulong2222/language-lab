@@ -105,7 +105,8 @@ export function CivicsScreen({
               {correct ? t("civics.correct") : t("civics.notYet")}
             </h2>
             <p className="result-reason">{correct ? t("civics.why.correct") : t("civics.why.notYet")}</p>
-            <p>{tEnglish("civics.youSaid", { text: progress.lastResponse === "" ? "…" : (progress.lastResponse ?? "") })}</p>
+            {/* "You said" for a spoken answer, "You typed" for a typed one (as "What we heard" / "What you typed" in reading and writing). */}
+            <p>{tEnglish(progress.lastInput === "voice" ? "civics.youSaid" : "civics.youTyped", { text: progress.lastResponse === "" ? "…" : (progress.lastResponse ?? "") })}</p>
             {progress.lastResponse !== "" && (
               <p className="note">
                 {progress.lastInput === "voice" ? t("compare.honest.heard") : t("compare.honest.typed")}

@@ -427,3 +427,4 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.lib.more` | Show more questions | Montre plis kesyon |
 | `study.lib.back` | {count} questions | {count} kesyon |
 | `study.lib.cardName` | Question {n}: {text} | Kesyon {n}: {text} |
+| `civics.youTyped` | You typed: {text} | Ou te tape: {text} |

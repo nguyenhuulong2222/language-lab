@@ -408,5 +408,6 @@
   "study.lib.filter.pictures": "그림 있음",
   "study.lib.more": "질문 더 보기",
   "study.lib.back": "{count}개 질문",
-  "study.lib.cardName": "{n}번 질문: {text}"
+  "study.lib.cardName": "{n}번 질문: {text}",
+  "civics.youTyped": "입력하신 내용: {text}"
 }

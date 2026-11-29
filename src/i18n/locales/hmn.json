@@ -408,5 +408,6 @@
   "study.lib.filter.pictures": "Muaj duab",
   "study.lib.more": "Qhia ntxiv cov lus nug",
   "study.lib.back": "{count} lo lus nug",
-  "study.lib.cardName": "Lo lus nug {n}: {text}"
+  "study.lib.cardName": "Lo lus nug {n}: {text}",
+  "civics.youTyped": "Koj ntaus tias: {text}"
 }

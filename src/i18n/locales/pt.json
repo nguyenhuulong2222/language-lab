@@ -408,5 +408,6 @@
   "study.lib.filter.pictures": "Com imagens",
   "study.lib.more": "Mostrar mais perguntas",
   "study.lib.back": "{count} perguntas",
-  "study.lib.cardName": "Pergunta {n}: {text}"
+  "study.lib.cardName": "Pergunta {n}: {text}",
+  "civics.youTyped": "Você digitou: {text}"
 }

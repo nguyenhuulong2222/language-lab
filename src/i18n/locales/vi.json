@@ -408,5 +408,6 @@
   "study.lib.filter.pictures": "Có hình",
   "study.lib.more": "Xem thêm câu",
   "study.lib.back": "{count} câu",
-  "study.lib.cardName": "Câu {n}: {text}"
+  "study.lib.cardName": "Câu {n}: {text}",
+  "civics.youTyped": "Bạn đã gõ: {text}"
 }

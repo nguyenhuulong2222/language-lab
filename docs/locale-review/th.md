@@ -427,6 +427,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.lib.more` | Show more questions | แสดงคำถามเพิ่ม |
 | `study.lib.back` | {count} questions | {count} ข้อ |
 | `study.lib.cardName` | Question {n}: {text} | ข้อ {n}: {text} |
+| `civics.youTyped` | You typed: {text} | คุณพิมพ์ว่า: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

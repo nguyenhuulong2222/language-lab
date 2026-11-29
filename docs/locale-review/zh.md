@@ -427,3 +427,4 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.lib.more` | Show more questions | 顯示更多問題 |
 | `study.lib.back` | {count} questions | {count} 題 |
 | `study.lib.cardName` | Question {n}: {text} | 第 {n} 題：{text} |
+| `civics.youTyped` | You typed: {text} | 您輸入的是：{text} |

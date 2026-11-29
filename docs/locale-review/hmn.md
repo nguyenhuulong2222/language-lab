@@ -427,6 +427,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.lib.more` | Show more questions | Qhia ntxiv cov lus nug |
 | `study.lib.back` | {count} questions | {count} lo lus nug |
 | `study.lib.cardName` | Question {n}: {text} | Lo lus nug {n}: {text} |
+| `civics.youTyped` | You typed: {text} | Koj ntaus tias: {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

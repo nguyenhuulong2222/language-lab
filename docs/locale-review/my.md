@@ -427,6 +427,7 @@ To record a review, fill `reviewedBy` and `reviewedOn` in `_meta` of `src/i18n/l
 | `study.lib.more` | Show more questions | မေးခွန်းများ ထပ်ပြရန် |
 | `study.lib.back` | {count} questions | မေးခွန်း {count} ခု |
 | `study.lib.cardName` | Question {n}: {text} | မေးခွန်း {n}: {text} |
+| `civics.youTyped` | You typed: {text} | သင်ရိုက်ထည့်ခဲ့သည်- {text} |
 
 ## Lines marked ⚠ (meaning differs a little)
 

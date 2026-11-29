@@ -478,7 +478,7 @@ function StudyDetail({ version, item, total, bank, answerKey, mode, onMode, onBa
               <Icon className={correct ? "icon-inline" : "icon-inline icon-inline--attention"} /> {correct ? t("civics.correct") : t("civics.notYet")}
             </h2>
             <p className="result-reason">{correct ? t("civics.why.correct") : t("civics.why.notYet")}</p>
-            <p>{tEnglish("civics.youSaid", { text: checked.response === "" ? "…" : checked.response })}</p>
+            <p>{tEnglish(checked.input === "voice" ? "civics.youSaid" : "civics.youTyped", { text: checked.response === "" ? "…" : checked.response })}</p>
             {checked.response !== "" && (
               <p className="note">
                 {checked.input === "voice" ? t("compare.honest.heard") : t("compare.honest.typed")}

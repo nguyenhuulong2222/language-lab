@@ -408,5 +408,6 @@
   "study.lib.filter.pictures": "มีภาพ",
   "study.lib.more": "แสดงคำถามเพิ่ม",
   "study.lib.back": "{count} ข้อ",
-  "study.lib.cardName": "ข้อ {n}: {text}"
+  "study.lib.cardName": "ข้อ {n}: {text}",
+  "civics.youTyped": "คุณพิมพ์ว่า: {text}"
 }

@@ -408,5 +408,6 @@
   "study.lib.filter.pictures": "चित्र वाले",
   "study.lib.more": "और प्रश्न दिखाएँ",
   "study.lib.back": "{count} प्रश्न",
-  "study.lib.cardName": "प्रश्न {n}: {text}"
+  "study.lib.cardName": "प्रश्न {n}: {text}",
+  "civics.youTyped": "आपने टाइप किया: {text}"
 }

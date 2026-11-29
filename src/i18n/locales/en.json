@@ -401,5 +401,6 @@
   "study.lib.filter.pictures": "With pictures",
   "study.lib.more": "Show more questions",
   "study.lib.back": "{count} questions",
-  "study.lib.cardName": "Question {n}: {text}"
+  "study.lib.cardName": "Question {n}: {text}",
+  "civics.youTyped": "You typed: {text}"
 }
